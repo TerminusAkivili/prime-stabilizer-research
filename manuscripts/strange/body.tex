@@ -1,0 +1,545 @@
+\section{Measuring four Strange states}
+Consider the two qutrit states
+\[
+ \ket S=\frac{\ket1-\ket2}{\sqrt2},\qquad
+ \ket R=\frac{\ket0+\ket1-\ket2}{\sqrt3}.
+\]
+Each of the sixteen strings in $S^{\otimes4}$ has squared amplitude
+$1/16$. Measure the sum of its four coordinates modulo three without
+learning the individual coordinates. Six strings have sum zero and
+five have each of the other two sums.
+
+On the two nonzero outcomes the same two further Pauli measurements
+give six successful records, each of probability $1/16$. Every one
+can be corrected to $R$ by a Clifford. Retaining the zero outcome
+and using a different pair of measurements on it gives four more
+successful records of the same probability. Section~\ref{lower}
+specifies the two choices. We ask whether either total can be
+improved if arbitrary ancillas and Pauli measurements are available.
+
+\subsection{The output condition}
+Write $\omega=\exp(2\pi i/3)$, $X\ket j=\ket{j+1}$ and
+$Z\ket j=\omega^j\ket j$. We call a pure qutrit \emph{equatorial}
+if it is a nonstabilizer and its coordinates have the same modulus
+in some Pauli eigenbasis. A one-qutrit stabilizer is an eigenstate
+of a nonidentity Pauli. A flat state in the computational basis is
+a stabilizer exactly when both relative phases are powers of $\omega$.
+Indeed every function on $\mathbb F_3$ is quadratic or of smaller degree.
+
+Besides the reflection state $R$, put
+\[
+ \xi=\frac{-3-8\omega}{7},\qquad
+ \ket{T_z}=\frac{\ket0+z\ket1+\ket2}{\sqrt3}\quad(|z|=1).
+\]
+Since $\bar\omega=-1-\omega$, we have $\bar\xi=(5+8\omega)/7$,
+$|\xi|=1$ and $\xi+\bar\xi=2/7$. A root of unity and its
+inverse are algebraic integers. Their sum, if rational, must be an
+integer. Thus $\xi$ has infinite multiplicative order.
+
+\subsection{The measurement model}
+The input is $S^{\otimes n}$. We ask for one output qutrit, with a
+flag for success. We allow stabilizer ancillas, Clifford operations,
+Pauli measurements of any weight and discards. Success may depend
+on the full classical record. A specified target means its Clifford
+orbit, since the last qutrit may be corrected according to that record.
+
+In a \emph{fixed} protocol the quantum circuit through reduction to
+one qutrit is chosen in advance. In particular the intermediate
+Cliffords, measured observables and choice of retained wire are fixed.
+Equivalently, one can measure a fixed commuting family on the input
+and decode its eigenspaces, as we show in Section~\ref{normal}.
+An \emph{adaptive} protocol can also choose operations according to
+earlier outcomes. Both models charge all $n$ inputs at the start.
+
+\begin{thm}\label{main}
+Through three copies no equatorial output is possible with positive
+probability. With four or five copies the only such orbit is that of
+$R$. With six copies the complete list consists of $R,T_\xi$ and
+$T_{\bar\xi}$, in three distinct Clifford orbits. The maximum
+probabilities are as follows.
+\begin{center}
+\upshape
+\begin{tabular}{@{}clcc@{}}
+\toprule
+Inputs & Accepted outputs up to Clifford & Fixed & Adaptive\\ \midrule
+$4,5$ & $R$ & $3/8$ & $5/8$\\
+$6$ & $R$ & $5/12$ & $83/96$\\
+$6$ & $T_\xi$ & $7/96$ & $21/32$\\
+$6$ & $T_{\bar\xi}$ & $7/96$ & $21/32$\\
+$6$ & $T_\xi$ or $T_{\bar\xi}$ & $7/48$ & $21/32$\\
+$6$ & Any equatorial state & $41/96$ & $83/96$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{thm}
+
+Thus with feedback one may prescribe the orientation of the
+infinite-order phase without a loss in probability. With fixed
+measurements doing so costs a factor of two. The two columns optimize
+over different sets of protocols, and different rows need not have
+the same optimizer.
+
+\subsection{Earlier projections}
+Anwar, Campbell and Browne~\cite[Sec.~V.B]{ACB} give a two-input
+equatorialization step. Prakash~\cite[Appendix A]{Prakash} applies
+a two-input projection twice to $S$, preparing two Norrell-type
+states with probability $(1/2)^2$. A specified further outcome of
+conditional probability $1/4$ gives the reflection orbit. These
+choices have joint probability $1/16$ in one batch. The appendix
+asks whether larger projections use the input resource more efficiently.
+See also the implementation~\cite{factory} and the discussion
+in~\cite[Theorem~6 and Sec.~5]{LR}.
+
+We count every accepted record of one experiment. An optimization
+of expected cost with recycling would have to say which residual
+states are available after failure. Preparing the state also leaves
+open the cost of injecting a gate on data. Finally, the unknown-input
+question in~\cite{HH} requires a Norrell state for every pure
+nonstabilizer. Here the input ray is fixed throughout.
+
+\section{Attaining the bounds}\label{lower}
+\subsection{Encoding convention}
+A string encodes pairs $(q_1,r_1),\ldots,(q_m,r_m)$, in that order, for the displacement
+\[
+ W_d=\omega^{q\cdot r/2}X^q Z^r.
+\]
+The outcome $s$ has eigenvalue $\omega^{-s}$. Normalize every projective direction $d$ to have first nonzero digit one. Let $i$ be the site of that digit. If it is an $r_i$, apply the inverse Fourier transform on site $i$ and replace $(q_i,r_i)$ by $(1,0)$. Now $q_i=1$. For computational amplitudes $f$ after this preliminary transform, the decoded vector for outcome $s$, indexed by the remaining positions, is
+\begin{equation}\label{amp}
+ f_s(y)=3^{-1/2}\sum_{t\in\mathbb F_3}
+ \omega^{-st-t\,r\cdot u-t^2 q\cdot r/2} f(u+tq),
+\end{equation}
+where $u$ inserts zero at $i$ into $y$. Indeed the summation runs over one orbit of the shift $q$ and the conjugate coefficients give the desired eigenvector by the one-step recurrence. The decoder is implementable by a linear change of computational variables, a quadratic phase and a one-site Fourier measurement. The order of the surviving sites is preserved. The formula fixes a logical frame, so a later direction refers to these decoded coordinates.
+
+\pagebreak[2]\subsection{The four-copy protocol}
+Measure \texttt{01010101}. The result $s_1$ selects the following two measurements. No second feedback step is needed.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+First result & Second direction & Third direction & Accept if\\ \midrule
+$s_1=0$ & \texttt{000110} & \texttt{1002} & $s_2,s_3\ne0$\\
+$s_1=1,2$ & \texttt{000102} & \texttt{1020} & $s_2=0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+To check the claim it suffices to evaluate the three sums
+in~\eqref{amp} at each accepted record. A correction $(c,l,k,j)$ means to apply the chirp $\omega^{c x^2}$ followed by the positive Fourier transform when $c\ge0$, to omit both for $c=-1$, then apply the phase $\omega^{l x+k x^2}$ and shift by $-j$. For each indicated outcome string the corrected vector from~\eqref{amp} is proportional to $(1,1,-1)$ and its squared norm is $1/16$.
+\begin{center}
+\begin{tabular}{@{}cc@{\hspace{30pt}}cc@{}}
+\toprule
+Record & Correction & Record & Correction\\ \midrule
+011 & $(1,0,0,0)$ & 101 & $(-1,2,1,2)$\\
+012 & $(1,0,2,2)$ & 102 & $(-1,1,2,2)$\\
+021 & $(1,0,2,0)$ & 200 & $(-1,0,0,0)$\\
+022 & $(1,0,0,2)$ & 201 & $(-1,2,2,0)$\\
+100 & $(-1,0,0,2)$ & 202 & $(-1,1,1,0)$\\ \bottomrule
+\end{tabular}
+\end{center}
+For example, on result $s_1=1$, solving the first constraint gives
+the unnormalized ray
+\[
+          \ket{111}+\ket{112}+\ket{121}+\ket{211}-\ket{222}.
+\]
+On $s_2=0$ the remaining vector is proportional to
+$\ket{11}+\ket{21}-\ket{22}$. Each term is in a different orbit of
+the last shift. For record $100$ the output before the final
+correction is proportional to $(1,-1,1)$.
+
+
+The ten listed branches give $5/8$. To get a fixed protocol use the second row of the measurement table for all $s_1$ and accept only $s_1\ne0,s_2=0$. These six records give $3/8$.
+
+\subsection{Six copies}
+Two fixed lists of directions are given in execution order. For an equatorial optimum use
+\[
+ \texttt{010100000000}\mid\texttt{0001010100}\mid
+ \texttt{10202000}\mid\texttt{100101}\mid\texttt{1220}.
+\]
+For a reflection optimum use
+\[
+ \texttt{010100000000}\mid\texttt{0001010000}\mid
+ \texttt{10100000}\mid\texttt{010101}\mid\texttt{1010}.
+\]
+The first list has 54 reflection records of probability $243/46656$
+and twelve other equatorial records of probability $567/46656$.
+Six give $T_\xi$ and six give $T_{\bar\xi}$, up to known Cliffords.
+For instance, on the record \texttt{01010} the ray is
+$(1,\omega,-3-5\omega)$. The correction $(1,2,1,0)$ in the convention
+above gives $(7,-3-8\omega,7)$. In particular the two contributions
+to the first list's success probability are
+\[
+       54\frac{243}{46656}+12\frac{567}{46656}=\frac{41}{96}.
+\]
+The second list gives $5/12$ for the specified reflection.
+
+For the adaptive protocol the first direction is \texttt{010101010101}. On outcome zero use \texttt{0000011020}, and otherwise use \texttt{0000010102}. The full tree is supplied as \texttt{protocols.csv}. For any partial record, read the next direction on any row with that prefix in the selected protocol. The replay program checks that all such rows agree. Its 166 successful leaves all give $R$ after correction and each has
+probability $243/46656$.
+
+For the prescribed phase $T_\xi$ one can start with the same first
+measurement. A successful example is the path \texttt{01000} with
+successive directions
+\[
+ \texttt{010101010101}\mid\texttt{0000010101}\mid
+ \texttt{10001010}\mid\texttt{102022}\mid\texttt{1000}.
+\]
+Its ray is $(3,3\omega,-2-\omega)$ and its correction is $(1,0,2,0)$.
+There are 54 accepted records of probability $567/46656$ in this
+tree, giving $21/32$. The full phase protocols and their corrections
+are in \texttt{phase\_protocols.csv}. Conjugating a circuit for
+$T_\xi$ gives one for $T_{\bar\xi}$ with equal success probability
+because the input is real and the conjugate of each allowed
+operation is allowed.
+
+\section{Reduction to a finite decision problem}\label{normal}
+We must exclude a possible gain from auxiliary qutrits and from
+measuring Paulis which do not commute with earlier ones. Represent the current logical input by a stabilizer encoding with isotropic code group $H$. Adding stabilizer ancillas and applying Cliffords preserves this form. 
+
+A Pauli label in $H$ gives a forced outcome. A label outside $H^\perp$ gives a uniform random outcome and a new Clifford encoding of the same number of logical qutrits. To see the latter, take a generator of $H$ that pairs with the measured label to one. Complete this pair to a symplectic basis, absorbing its components in the other generators. In that frame the measurement replaces a fixed clock eigenstate by a shift eigenstate, leaving the logical input intact. 
+
+Only a label in $H^\perp\setminus H$ measures a nontrivial logical Pauli, removing one logical qutrit. These statements follow also from the usual stabilizer update rules~\cite{Gross,LG}.
+
+Independent coins cannot improve a maximum expected payoff. A trace-out can be refined by computational measurement, keeping the outcomes. A pure output on a declared success remains the same ray in every positive-probability refinement. At the end, a single output wire is either fixed to a stabilizer or encodes one remaining logical qutrit up to a Clifford. On a one-qutrit logical input any further informative measurement leaves a stabilizer, so it suffices to stop there. This proves the adaptive reduction, allowing intermediate ancillas and postselection. All directions are available by Clifford conjugation. A possible change of logical frame only permutes the remaining choices and their labels.
+
+In a fixed schedule the informative directions can be fixed independently of all outcomes. Keep measured wires until they can be discarded and apply the
+update rule successively. Refine each fixed discard by a fixed
+computational measurement. The stabilizer label space and the label map for the logical Paulis depend on the measured direction, irrespective of the eigenvalue. A random replacement has a fixed symplectic update with an outcome-dependent Pauli frame. It can change a later outcome label by an offset but does not change its direction. Thus the informative measurements lift to a fixed isotropic flag in the original input.
+
+ Conversely, the quotient decoder in~\eqref{amp} has a fixed
+symplectic action for a given direction. It realizes such a flag
+without making a conditional choice of basis. Any change in the
+final one-qutrit frame can be absorbed into the allowed correction.
+
+
+\section{An integer search in phase space}\label{phase}
+For $m$ qutrits take phase space $V=\mathbb F_3^{2m}$ with
+$[d,z]=\sum_i(q_i z_{r_i}-r_i z_{q_i})$. Use the discrete Wigner representation~\cite{Gross} with the convention
+\[
+ \tr(W_d\rho)=\sum_z w(z)\,\omega^{-[d,z]} .
+\]
+Fourier inversion gives existence and uniqueness and $\sum_z w(z)=\tr\rho$. The measure may be signed. For $S$, every nonidentity Weyl expectation is $-1/2$, obtained by substituting the two nonzero amplitudes. Thus $6w$ is $-2$ at the origin and one elsewhere. For $n$ copies use the product array scaled by $6^n$ and keep this denominator at every stage.
+
+\subsection{One update}
+For a direction $d$ choose a partner $e$ with $[d,e]=1$ supported at the pivot $i$ of Section~\ref{lower}. Take its pair of digits to be $(0,1)$ if $q_i=1$ is the pivot digit and $(-1,0)$ if $r_i=1$ is the pivot digit. Write $L_d$ for the linear embedding of the other sites into $\langle d,e\rangle^\perp$, keeping their coordinates unchanged. The pivot condition is
+\[
+ (L_d u)_i=-\left(\sum_{j\ne i}[d_j,u_j]\right)e_i .
+\]
+The map is symplectic since its added pair lies on a fixed line. Every $z$ has a unique form $L_d u+s e+t d$. The integer array for the branch with outcome $s$ is
+\begin{equation}\label{update}
+ B_{d,s}(w)(u)=\sum_{t=0}^2 w(L_du+s e+t d).
+\end{equation}
+Indeed the expectation of a logical Weyl with label $v$ in this unnormalized branch is
+\[
+ \tfrac13\sum_{a=0}^2\omega^{as}\tr(W_{L_dv+ad}\rho).
+\]
+This is the commuting projector formula, with no Weyl cocycle on orthogonal labels. Substituting the Fourier representation retains $[d,z]=s$ and gives precisely~\eqref{update}. For the decoder~\eqref{amp}, free coordinate shifts and clocks lift to $L_d v$ by commuting them through the quadratic phase. More explicitly, for $q_i=1$, a logical displacement $(h,k)$ has pivot shift zero and pivot clock $r_{\ne i}\cdot h-q_{\ne i}\cdot k$. The preliminary inverse Fourier covers the other case.
+
+For a one-site array take the four directions up to sign and sum each of their three parallel lines. These give the four triples of unnormalized Pauli probabilities. A branch of positive mass $m_0$ qualifies if one triple has all entries $m_0/3$ and no entry of any triple equals $m_0$. The second test excludes exactly the stabilizer rays for a pure state. Give a qualifying branch score $m_0$, and every other branch score zero.
+
+\subsection{Decision rule and enumeration}
+With unnormalized integer masses the adaptive recurrence is
+\begin{equation}\label{dp}
+ V_m(w)=\max_{[d]}\sum_{s=0}^2 V_{m-1}(B_{d,s}(w)).
+\end{equation}
+Here $[d]$ ranges over projective directions, with $(9^m-1)/2$ choices. A fixed flag instead sums all terminal scores for one sequence of directions before maximizing. Equivalently, keep the whole tuple of outcome arrays at each depth and require a common direction for the tuple. The recurrence is exact by conditioning, since all later actions available in the decoded coordinates may be chosen on the realized branch. For a fixed protocol, changing the basis of a commuting measured subspace just permutes the joint outcomes, up to a Clifford frame on the output. The same reasoning applies to every specified orbit in
+Theorem~\ref{main} because all the objectives are Clifford invariant.
+
+The last two steps are small enough to enumerate without a group reduction. For three remaining qutrits enumerate 364 directions and three first outcomes. For each of those, enumerate 40 directions on the remaining two sites and evaluate all three last outcomes. For an adaptive continuation maximize over the 40 directions separately at each previous outcome, then sum and maximize over the 364 choices. For a fixed continuation choose a common pair from the $364\cdot40$ possibilities. This gives zero at one through three copies of $S$, including all the three-input flags. The symmetry $w(z)=w(-z)$ of the input identifies opposite full prefix syndromes, since inverting every phase point is a Clifford operation.
+
+\subsection{The first two directions}
+Every local determinant-one linear map on the two phase coordinates is a symplectic Clifford symmetry of $S$ up to phase. This also follows from the constant nonzero-point Wigner value. One may lift
+the local linear maps using a Fourier transform and quadratic phases,
+chosen without a translation in phase space. Permutations of sites are symmetries as well. The first direction is therefore specified by its weight $w$, with representative $d=(0,1)^w(0,0)^{n-w}$. At four inputs enumerate the last two steps directly. At five or six inputs further reduce the second direction as follows.
+
+Lift it to a commuting physical vector $f$. On a site in the first support the subgroup fixing $(0,1)$ reduces $f_i$ to one of
+\[
+ (0,0),\quad (0,1),\quad(0,2),\quad(1,0),\quad(2,0).
+\]
+For a nonzero shift this uses a shear to set the clock component to zero. Sort this multiset by permutations of the first support. Outside, only zero or $(0,1)$ is needed, again in sorted order. The shift components must sum to zero for commutation. Subtract the first clock component of $f$ times $d$, delete the pivot pair, discard the zero vector and normalize up to sign. This lists a covering set of second directions in the quotient. Adding a multiple of the first generator only relabels the second outcomes at a fixed first outcome. The local transformations used here preserve the first generator. Consequently this reduction is valid even if the second choice depends on the first result.
+
+\subsection{Three measured directions for six inputs}\label{triples}
+For six inputs there remain $3,280$ possible third directions for each of the 256 listed second prefixes. Each lift gives an ordered three-row matrix $M$ of commuting physical Weyl labels. Its two columns at site $i$ are $q_i,r_i\in\mathbb F_3^3$. Under local determinant-one column operations the site is completely classified by
+\begin{enumerate}
+\item zero if both columns vanish,
+\item the unoriented line they span if proportional and nonzero as a pair,
+\item the nonzero oriented cross product $q_i\times r_i$ otherwise.
+\end{enumerate}
+For rank one this is transitivity on nonzero two-component coefficients. For rank two the cross product fixes the column plane and its area form, so the change of basis has determinant one. This gives $1+13+26=40$ types. Unordering the six sites leaves a sorted list of types. A left change of row basis $A\in\mathrm{GL}_3(\mathbb F_3)$ acts on the line by $A$ and on the cross product by $\det(A)A^{-T}$. It acts on the three-component outcome vector by $s\mapsto As$. Indeed, the eigenvalue of a product is the product of the
+eigenvalues and the Weyl phase of two orthogonal labels vanishes.
+
+Use the $11,232$ invertible row matrices to classify these lists. For each representative compute all 27 continuation values by the direct three-site search, along with one fixed score obtained by maximizing over a common pair of remaining directions after summing all previous outcomes. The choice of representative preserves the set of logical directions by symplectic equivalence of the quotients. The resulting reduction has 234 classes.
+
+\subhead{Order of decisions}
+A general row operation may mix the times of the first three measurements. It is used only to look up continuation values of a fully specified three-generator measurement and to transport them back to its original syndrome labels. In particular, for each first and second result we sum the three transported third-result values \emph{before} maximizing over third directions. We then sum over the second result and maximize over second directions separately at each first result. For fixed schedules we only transport the score summed over the entire prefix and optimized over one common continuation. No decision can use the value of a future outcome.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ccrrrrr@{}}
+\toprule
+Inputs & First weight & Second choices & $s_1=0$ & $s_1=1$ & $s_1=2$ & Fixed maximum\\ \midrule
+4&1&364&0&0&0&0\\
+4&2&364&486&0&0&486\\
+4&3&364&0&324&324&486\\
+4&4&364&324&243&243&486\\ \midrule
+5&1&4&0&2430&2430&2916\\
+5&2&14&3402&0&0&2916\\
+5&3&29&0&2187&2187&2916\\
+5&4&39&1944&1458&1458&2916\\
+5&5&32&1458&1701&1701&2916\\ \midrule
+6&1&5&0&14580&14580&17496\\
+6&2&18&23166&7290&7290&19926\\
+6&3&40&7290&16281&16281&19926\\
+6&4&62&16038&11907&11907&19926\\
+6&5&74&11664&14094&14094&19926\\
+6&6&57&14094&13122&13122&19926\\ \bottomrule
+\end{tabular}
+\end{center}
+\noindent{\small\textbf{Table 1.} Integer equatorial scores. Sum the three middle outcome columns for an adaptive policy with that first weight. Divide the adaptive sum or the fixed maximum by $6^n$ for a probability. For example $(14094+13122+13122)/46656=83/96$. The second-choice counts for $n=5,6$ count the enumerated covering sets, which can contain equivalent choices.}
+
+
+\section{Distinguishing the output orbits}\label{weyl}
+For a normalized one-qutrit state let $P$ be the ordered list of squared
+Pauli expectation magnitudes in the directions $Z,X,XZ,XZ^2$. These
+are independent of the phases chosen for the Pauli representatives.
+Direct substitution gives
+\begin{align*}
+ P(R)&=(0,1,4,4)/9,\\
+ P(T_\xi)&=(0,9,4,36)/49,\qquad
+ P(T_{\bar\xi})=(0,9,36,4)/49 .
+\end{align*}
+We will need the order of these entries as well as their values.
+
+\begin{lem}\label{classification}
+If two equatorial qutrits have the same unordered list $P$, then
+one is Clifford equivalent to the other or to its complex conjugate.
+For distinct entries, the parity of the permutation sorting $P$ is a
+Clifford invariant and changes under conjugation.
+\end{lem}
+\begin{proof}
+Move a flat basis to the computational basis by a Clifford. Write the
+three coordinates as $u_j/\sqrt3$, with $|u_j|=1$. The squared
+magnitudes of the three remaining expectations are the squared
+moduli of
+\[
+         \frac13\sum_{j=0}^2 a_j\omega^{hj},
+        \qquad a_j=\bar u_{j+1}u_j,\qquad h=0,1,2 .
+\]
+Here $a_0a_1a_2=1$. A quadratic phase cycles the three Fourier
+magnitudes and complex conjugation interchanges the last two.
+We can thus put the three magnitudes in the same order for both
+states.
+
+Inverting the three-point Fourier transform of the squared magnitudes
+determines $L=\sum_j a_j\bar a_{j+1}$. The three unit numbers
+$r_j=a_j\bar a_{j+1}$ have product one, so their multiset is the
+multiset of roots of
+\[
+                         X^3-LX^2+\bar L X-1 .
+\]
+A cyclic permutation of the $u_j$ cycles the $r_j$. Replacing $u_j$
+by $u_{-j}$ replaces $a_j$ by $\bar a_{-j-1}$, hence $r_j$ by
+$r_{-j-2}$. Both operations are Clifford permutations. Together they
+give every ordering of the three roots. Once the $r_j$ agree,
+the two lists of $a_j$ differ by a common cube root of unity.
+A power of $Z$ removes this factor, leaving only a global phase
+between the original vectors.
+
+On the four direction lines a Clifford acts by a determinant-one
+matrix over $\mathbb F_3$. The elementary shears generate this group
+and act by even permutations, since each has order three. Conjugation
+negates the clock component and interchanges exactly two of the
+four lines. This proves the parity assertion.
+\end{proof}
+
+Consequently the displayed lists recognize all three target orbits
+as soon as the finite computation excludes other unordered lists.
+In particular no antiunitary operation is permitted in the corrections.
+The inversion just used works for a single flat basis even if there is
+more than one zero entry in $P$.
+
+\subsection{A second calculation}
+Start with $2^n a_v$ for $a_v=\tr(W_v\rho)$ on the input state.
+These integers are products of local factors $2$ for a zero pair
+and $-1$ otherwise. At each measurement form
+\[
+                 A'_u=\sum_{t=0}^2\omega^{st} A_{L_du+t d}.
+\]
+The entries remain in $\mathbb Z[\omega]$. Omitting $1/3$ at each
+step gives denominator $2^n3^{n-1}$ at a leaf. Multiply the
+zero-label entry there by three to obtain the mass in units
+of $6^{-n}$. Squared moduli use $|a+b\omega|^2=a^2-ab+b^2$.
+
+At a nonzero leaf divide the four squared moduli by the square of
+the zero-label entry $m$. There is a flat Pauli basis exactly when
+one of the four entries vanishes. Indeed the two nonconstant Fourier
+coefficients of the probabilities in this basis are conjugates.
+An entry equal to one means a Pauli eigenstate and excludes success.
+
+There is also a direct test using the phase space array. If the three
+unnormalized line sums of a Pauli measurement are $a,b,c$ and sum
+to $m$, the corresponding squared modulus before division by $m^2$ is
+\[
+              a^2+b^2+c^2-ab-bc-ca .
+\]
+In each calculation all positive equatorial leaves have one of the
+two unordered lists above. This is a test at every leaf of every
+representative, before any maximizing operation. Through five inputs
+only the first list occurs. At six we use the sorting parity to record
+the two conjugate orbits separately.
+
+\subsection{What the first measurement can achieve}
+Here are the best adaptive numerators at six copies, in units of
+$1/46656$, when the weight of the first direction is prescribed.
+The last column applies to either one of the two specified targets.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Weight & Equatorial & Reflection & Either phase & Specified phase\\ \midrule
+1 & 29160 & 29160 & 0 & 0\\
+2 & 37746 & 36936 & 13608 & 13608\\
+3 & 39852 & 39852 & 22680 & 22680\\
+4 & 39852 & 39852 & 30618 & 28350\\
+5 & 39852 & 39852 & 30618 & 28350\\
+6 & 40338 & 40338 & 30618 & 30618\\ \bottomrule
+\end{tabular}
+\end{center}
+For fixed flags the four column maxima are $19926,19440,6804,3402$.
+For example, the last fixed maximum divided by $46656$ is $7/96$.
+For the same target the gain from feedback is $30618/3402=9$.
+
+\section{Finite verification}\label{checks}
+The computation has three parts. We describe separately the coverage of
+the search space, the values in the recursion and the protocols attaining
+the bounds. All the scores are integers. The initial absolute Wigner
+mass sum is at most $10^6$ at the sizes considered here. A Weyl
+coefficient has modulus at most $2^6 3^5$ even at depth five.
+Both computations use signed 64-bit integers for squares and their
+comparisons.
+
+\paragraph{Coverage.}
+The programs \texttt{wigner.py} and \texttt{flags.py} construct the
+arrays and reduced lists. To check the lists, \texttt{coverage.py}
+enumerates all second directions for each first weight, $16400$ at
+five copies and $177144$ at six. For the third step it checks
+$256\cdot3280=839680$ lifted frames. It uses all 24 determinant-one
+local matrices to classify column pairs. A swap, a cycle and a
+transvection generate the row operations, since their conjugates
+and powers give all elementary additions and the swap supplies
+the other determinant. Traversal by these generators covers
+$318864$ sorted signatures. The checker compares values under
+multiple visits to the same signature and reconstructs the five
+tables of six-input bounds.
+
+\paragraph{Values.}
+The file \texttt{certificates.py} regenerates the equatorial tables
+including the $234$ three-plane representatives. For all five
+objectives \texttt{phase\_orbits.py} computes the line probabilities
+and \texttt{character.cpp} computes Pauli expectations.
+The comparison script \texttt{weyl\_check.py} compares a fixed optimum
+and the array of adaptive continuation values at every prefix in
+\texttt{orbit\_values.csv}. The number of adaptive entries per objective is
+\[
+                  1+4\cdot3+118\cdot9+234\cdot27=7393.
+\]
+These programs use the same representatives and logical coordinates.
+The separate coverage check is needed precisely because an omission in
+the list could affect both calculations.
+
+\paragraph{Attainment.}
+The program \texttt{replay.py} starts with $S^{\otimes n}$ and evaluates
+\eqref{amp} in $\mathbb Z[\omega]$, keeping the exact normalization
+in rational branch probabilities. It checks every path, including those
+of zero probability, in the seven schedules of \texttt{protocols.csv}.
+There are 945 paths. For the two conjugate orbits and their union the
+file \texttt{phase\_replay.py} checks another $6\cdot243=1458$ paths
+from \texttt{phase\_protocols.csv}. Each prefix must determine a
+single next direction. For a fixed schedule the direction must also
+be constant at each depth. Successful records for a specified target
+include a Clifford correction which is applied to the actual amplitudes.
+
+The file \texttt{StrangeFour.lean} checks the finite sums, corrections
+and two probability ratios for the four-copy construction by kernel
+reduction. This check starts with the decoded equations. An additional
+amplitude search in \texttt{strange.py} uses nonsymmetric Paulis and a
+different pivot convention through four inputs.
+
+By the reduction of Section~\ref{normal} and the exhaustive scores,
+no admissible protocol can exceed the table in Theorem~\ref{main}.
+The corrected paths give equality, and Lemma~\ref{classification}
+identifies all the equatorial outputs. This completes the
+computer-assisted argument.
+
+For one through three inputs the Lean proof works directly with
+amplitudes. In the last case it visits all $364\cdot3\cdot40\cdot3$
+records and tests each of the four output bases. For four inputs,
+\texttt{FourOptimal} checks the maxima on 47 representatives of
+the second direction, running through all 40 final directions and
+27 outcome strings. The representative list covers the signatures
+of all 364 second directions at each first weight. The transport
+of a general continuation by the local symmetries is still used
+in interpreting this calculation.
+
+All thirteen policies are checked from the input amplitudes, including
+the indicated corrections. For the larger searches the theorem about
+the $4301$ nodes of the reduced games in \texttt{StrangeTable} is
+conditional on those games. The proof preserves the distinction
+between choosing a direction before and after learning an outcome.
+The classification of a triple of phases in a common flat basis
+and the infinite order of $\xi$ are proved separately. The complete
+enumeration and transport of five- and six-input orbits, and the
+reduction of arbitrary physical circuits, are outside the kernel checks.
+
+\section{Powers of the phase}
+A successful six-input record for $T_\xi$ also gives a direct
+postselected implementation of a gate of infinite order. For clarity,
+let $U=\operatorname{diag}(1,\xi,1)$. Given a data register and
+one copy of $T_\xi$, subtract the data index from the resource
+index and measure the latter. Outcome zero acts on the data by
+$U/\sqrt3$, also when the data are entangled with a reference.
+Thus the adaptive construction followed by this particular injection
+implements $U$ with probability $7/32$. This is a lower bound for
+gate implementation. Our optimization concerns the state.
+
+For $k$ copies of $T_\xi$, project the computational indices to be
+equal by measuring their differences, accepting only zero
+differences. The accepted state is $T_{\xi^k}$ after erasing the
+zero registers. Its conditional probability is $3^{1-k}$.
+Consequently the rays attainable from finitely many Strange states
+are dense in the circle of rays $T_z$. Indeed the positive powers of
+an infinite-order element of the unit circle are dense there. To
+see this, two of the first $N+1$ powers occupy one of $N$ equal
+arcs. Their quotient, ordered to give a positive power, has a
+nonzero angle of absolute value at most $2\pi/N$. Its forward
+multiples approximate every angle to within that distance.
+
+Neither observation supplies a lower bound uniform in $k$ on the
+success probability. The finite tables also leave open the first
+input size at which another equatorial Clifford orbit occurs.
+
+\section*{Contributions and status}
+zhong, xun zhe selected the problem area and guided the research
+direction. OpenAI Codex derived the orbit argument, designed and
+executed the searches, checked the witnesses, reviewed prior work
+and wrote the paper and software. There has been no independent
+human review or peer review. The computation uses no tensor
+geometry hypothesis.
+
+\begin{thebibliography}{9}\small
+\bibitem{ACB}
+H. Anwar, E. T. Campbell and D. E. Browne.
+\href{https://arxiv.org/abs/1202.2326}{Qutrit magic state distillation}. 2012.
+\bibitem{Prakash}
+S. Prakash.
+\href{https://arxiv.org/abs/2003.02717v2}{Magic state distillation with the ternary Golay code}. 2020. See Appendix A.
+\bibitem{factory}
+\texttt{wilcompute/W33-Theory}.
+\href{https://github.com/wilcompute/W33-Theory/blob/e5cb1403415133f63e60f65f220642ae0f0e8d61/analysis/w33_pass10942_strange_metaplectic_factory.py}{Strange to Norell to metaplectic reflection resource factory}. Public implementation at revision \texttt{e5cb1403}. See the selected-branch probabilities.
+\bibitem{LR}
+F. Labib and V. Russo.
+\href{https://arxiv.org/abs/2605.28586v1}{Stabilizer rank bounds for magic-state orbits}. 2026.
+\bibitem{HH}
+OpenAI Codex, submitted by R. Clarke.
+\href{https://projectdiderot.com/papers/0533ff62-b963-441b-b3df-ef7c4453589c}{A sharp Haar--Hesse tradeoff for universal six-copy qutrit magic concentration}. Diderot, December 2026.
+\bibitem{Gross}
+D. Gross. \href{https://arxiv.org/abs/quant-ph/0602001}{Hudson's theorem for finite-dimensional quantum systems}. 2006.
+\bibitem{LG}
+S. Y. Looi and R. B. Griffiths.
+\href{https://arxiv.org/abs/1107.1761}{Tripartite entanglement in qudit stabilizer states and application in quantum error correction}. 2011.
+\end{thebibliography}

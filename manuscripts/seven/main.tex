@@ -1,0 +1,34 @@
+\documentclass[11pt]{amsart}
+\input{layout}
+\newtheorem{thm}[theorem]{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\B}{\mathbb F_2}
+\newcommand{\CCZ}{\mathrm{CCZ}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\subhead}[1]{\paragraph{#1.}}
+\PaperHeading{Optimal universal CCZ concentration from seven copies}%
+  {Seven-copy CCZ concentration}{zhong, xun zhe}{December 17, 2026}
+
+\begin{document}
+\begin{abstract}
+A stabilizer protocol receives seven copies of an unknown pure qubit
+and announces whether it has prepared a three-qubit CCZ state.
+If $x,y,z$ are the Bloch coordinates of the input, the largest
+success probability is $(1-x^6-y^6-z^6)/4$. One protocol attains
+this bound at every input. It measures two Paulis and uses the
+results to select the last two measurements.
+
+Fixing the measured subspace in advance reduces the optimum to
+$(1-x^6-y^6-z^6)/6$. We give the two constructions explicitly.
+For the upper bounds we enumerate the possible final codes and
+compare Hermitian matrices of order two. The calculation also
+determines exactly which first measurements can attain the
+adaptive optimum.
+\end{abstract}
+\MakePaperTitle
+
+\input{body}
+\end{document}

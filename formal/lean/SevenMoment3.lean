@@ -1,0 +1,70 @@
+import SevenMoment
+namespace SevenMoment
+set_option maxRecDepth 120000
+set_option maxHeartbeats 0
+theorem clock192 : row 192 = true := by decide +kernel
+theorem clock193 : row 193 = true := by decide +kernel
+theorem clock194 : row 194 = true := by decide +kernel
+theorem clock195 : row 195 = true := by decide +kernel
+theorem clock196 : row 196 = true := by decide +kernel
+theorem clock197 : row 197 = true := by decide +kernel
+theorem clock198 : row 198 = true := by decide +kernel
+theorem clock199 : row 199 = true := by decide +kernel
+theorem clock200 : row 200 = true := by decide +kernel
+theorem clock201 : row 201 = true := by decide +kernel
+theorem clock202 : row 202 = true := by decide +kernel
+theorem clock203 : row 203 = true := by decide +kernel
+theorem clock204 : row 204 = true := by decide +kernel
+theorem clock205 : row 205 = true := by decide +kernel
+theorem clock206 : row 206 = true := by decide +kernel
+theorem clock207 : row 207 = true := by decide +kernel
+theorem clock208 : row 208 = true := by decide +kernel
+theorem clock209 : row 209 = true := by decide +kernel
+theorem clock210 : row 210 = true := by decide +kernel
+theorem clock211 : row 211 = true := by decide +kernel
+theorem clock212 : row 212 = true := by decide +kernel
+theorem clock213 : row 213 = true := by decide +kernel
+theorem clock214 : row 214 = true := by decide +kernel
+theorem clock215 : row 215 = true := by decide +kernel
+theorem clock216 : row 216 = true := by decide +kernel
+theorem clock217 : row 217 = true := by decide +kernel
+theorem clock218 : row 218 = true := by decide +kernel
+theorem clock219 : row 219 = true := by decide +kernel
+theorem clock220 : row 220 = true := by decide +kernel
+theorem clock221 : row 221 = true := by decide +kernel
+theorem clock222 : row 222 = true := by decide +kernel
+theorem clock223 : row 223 = true := by decide +kernel
+theorem clock224 : row 224 = true := by decide +kernel
+theorem clock225 : row 225 = true := by decide +kernel
+theorem clock226 : row 226 = true := by decide +kernel
+theorem clock227 : row 227 = true := by decide +kernel
+theorem clock228 : row 228 = true := by decide +kernel
+theorem clock229 : row 229 = true := by decide +kernel
+theorem clock230 : row 230 = true := by decide +kernel
+theorem clock231 : row 231 = true := by decide +kernel
+theorem clock232 : row 232 = true := by decide +kernel
+theorem clock233 : row 233 = true := by decide +kernel
+theorem clock234 : row 234 = true := by decide +kernel
+theorem clock235 : row 235 = true := by decide +kernel
+theorem clock236 : row 236 = true := by decide +kernel
+theorem clock237 : row 237 = true := by decide +kernel
+theorem clock238 : row 238 = true := by decide +kernel
+theorem clock239 : row 239 = true := by decide +kernel
+theorem clock240 : row 240 = true := by decide +kernel
+theorem clock241 : row 241 = true := by decide +kernel
+theorem clock242 : row 242 = true := by decide +kernel
+theorem clock243 : row 243 = true := by decide +kernel
+theorem clock244 : row 244 = true := by decide +kernel
+theorem clock245 : row 245 = true := by decide +kernel
+theorem clock246 : row 246 = true := by decide +kernel
+theorem clock247 : row 247 = true := by decide +kernel
+theorem clock248 : row 248 = true := by decide +kernel
+theorem clock249 : row 249 = true := by decide +kernel
+theorem clock250 : row 250 = true := by decide +kernel
+theorem clock251 : row 251 = true := by decide +kernel
+theorem clock252 : row 252 = true := by decide +kernel
+theorem clock253 : row 253 = true := by decide +kernel
+theorem clock254 : row 254 = true := by decide +kernel
+theorem clock255 : row 255 = true := by decide +kernel
+#print axioms clock255
+end SevenMoment

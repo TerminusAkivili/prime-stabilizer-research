@@ -1,0 +1,5 @@
+first,flip_all,second,third,fourth,positive_weight,negative_weight,factor,pivots,free,slice
+-ZZZZZZZ,0,+YYZXXII,+IIZIIII,+ZZIIIXX,1,5,2,q1.6,q2.4.5,8 4 4 0 4 0 0 4
+-ZZZZZZZ,0,-YYZXXII,+ZIIZIZI,-XIXIXXI,1,5,1,q1.2,q3.4.5,4 4 0 0 4 0 4 0
++ZZZZZZZ,1,+YYZXXII,+IIZIIII,+ZZIIIXX,6,2,2,q1.6,q2.4.5,8 4 4 0 4 0 0 4
++ZZZZZZZ,1,-YYZXXII,+ZIIZIZI,-XIXIXXI,6,2,1,q1.2,q3.4.5,4 4 0 0 4 0 4 0

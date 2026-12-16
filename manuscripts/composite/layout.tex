@@ -1,0 +1,65 @@
+% Independent adaptation of layout code in openai/math, Apache-2.0.
+% See LICENSE-openai-math.txt. Modified for local author data, optional
+% dates, portable theorem definitions, headings and standalone compilation.
+% https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex
+% Load after \documentclass[11pt]{amsart}.
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\providecommand{\DoNotLoadEpstopdf}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb,mathtools,amsthm,mathrsfs,bm}
+\usepackage{booktabs,array,color,graphicx}
+\definecolor{ink}{RGB}{0,0,0}
+\usepackage[hidelinks]{hyperref}
+\usepackage[depth=3]{bookmark}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\renewcommand{\thepart}{\Roman{part}}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\makeatletter
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}%
+  {.5\baselineskip \@plus .25\baselineskip \@minus .15\baselineskip}%
+  {-.5em}{\normalfont\bfseries\boldmath}}
+\let\manuscript@title\@settitle
+\renewcommand{\@settitle}{\global\topskip18pt\relax\manuscript@title}
+\g@addto@macro\@maketitle{\vskip-10pt}
+\newcommand{\PaperHeading}[4]{%
+  \title[#2]{\large #1}%
+  \def\manuscript@byline{#3}\def\manuscript@date{#4}%
+  \ifx\manuscript@byline\@empty
+    \ifx\manuscript@date\@empty\else\author{\strut}\fi
+  \else\author{#3}\fi
+  \let\@date\@empty
+  \hypersetup{pdftitle={#1},pdfauthor={#3}}}
+\renewcommand{\@setauthors}{%
+  \begingroup\centering
+  \ifx\manuscript@byline\@empty\else\large\authors\par\fi
+  \ifx\manuscript@date\@empty\else
+    \vskip4pt\normalfont\normalsize\manuscript@date\par
+  \fi\endgroup}
+\newcommand{\MakePaperTitle}{%
+  \begingroup
+    \let\uppercasenonmath\@gobble
+    \maketitle
+    \markboth{\shorttitle}{\shorttitle}%
+  \endgroup}
+\makeatother
+
+% One sequence for results within a section. Equations have their own.
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\ifdefined\ManuscriptPi\theoremstyle{remark}\fi
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\numberwithin{equation}{section}

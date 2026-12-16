@@ -1,0 +1,92 @@
+"""Compile from an empty directory and examine the kernel dependency graph.
+
+Example: python3 audit_sources.py /path/to/mathlib formal/lean code
+The source directories should be flat, with one Lean module per file.
+The final check includes compiler-generated theorem declarations, so the
+reported count is not the number of mathematical results in the papers.
+"""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import hashlib,os,re,subprocess,sys,time
+def invoke(args,cwd,env=None):
+    p=subprocess.run(args,cwd=cwd,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+    if p.returncode:raise RuntimeError(f'{args[0]} returned {p.returncode}\n{p.stdout}')
+    return p.stdout.strip()
+if len(sys.argv)<3:raise SystemExit('Usage: python3 audit_sources.py MATHLIB SRCDIR [SRCDIR ...]')
+lib=Path(sys.argv[1]).resolve()
+bin=invoke(['lake','env','which','lean'],lib)
+paths=invoke(['lake','env','printenv','LEAN_PATH'],lib)
+print(invoke([bin,'--version'],lib),flush=True)
+print('mathlib',invoke(['git','rev-parse','HEAD'],lib),flush=True)
+mods={}
+for folder in sys.argv[2:]:
+    fs=sorted(Path(folder).glob('*.lean'))
+    if not fs:raise SystemExit(f'Empty source directory {folder}')
+    for f in fs:
+        if f.stem in mods:raise RuntimeError(f'Conflicting module {f.stem}')
+        if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*',f.stem):raise RuntimeError(f'Unexpected module name {f.stem}')
+        s=f.read_text()
+        code=s
+        # Avoid false positives such as "matrices admit rational ..." in prose.
+        while True:
+            cleaned=re.sub(r'/-(?:(?!/-|-/)[\s\S])*-/', ' ',code)
+            if code == cleaned:break
+            code=cleaned
+        code=re.sub(r'--[^\n]*','',code)
+        if re.search(r'\b(sorry|admit|native_decide|implemented_by|unsafe|run_tac|skipKernelTC)\b|^\s*(axiom|opaque)\s',code,re.M):
+            raise RuntimeError(f'Flagged source {f.name}')
+        mods[f.stem]=s
+imports={name:[x for x in re.findall(r'^import\s+([A-Za-z0-9_]+)\s*$',src,re.M) if x in mods] for name,src in mods.items()}
+order=[]
+def visit(n,stack=()):
+    if n in stack:raise RuntimeError(f'Cycle {stack}')
+    if n in order:return
+    for x in imports[n]:visit(x,stack+(n,))
+    order.append(n)
+for n in mods:visit(n)
+print('Source modules',len(mods),flush=True)
+trace="""
+open Lean Elab Command
+set_option maxHeartbeats 0 in
+run_cmd do
+  let env ← getEnv
+  let files : List Name := [NAMES]
+  let mut state : Lean.CollectAxioms.State := {}
+  let mut total := 0
+  for name in files do
+    let some idx := env.getModuleIdx? name | throwError "missing {name}"
+    let data := env.header.moduleData[idx.toNat]!
+    let mut n := 0
+    for d in data.constants do
+      match d with
+      | .thmInfo v =>
+        n := n+1
+        let (_,s) := ((Lean.CollectAxioms.collect v.name).run env).run state
+        state := s
+      | .axiomInfo v => throwError "declared an axiom {v.name}"
+      | _ => pure ()
+    total := total+n
+    logInfo m!"module {name} theorem declarations {n}"
+  logInfo m!"theorem declarations {total}, axioms {state.axioms}"
+  for a in state.axioms do
+    unless a == `propext || a == `Classical.choice || a == `Quot.sound do
+      throwError "Unexpected axiom {a}"
+"""
+with TemporaryDirectory() as tmp:
+    root=Path(tmp)
+    env=dict(os.environ, LEAN_PATH=tmp+os.pathsep+paths)
+    for name in order:
+        src=mods[name];sha=hashlib.sha256(src.encode()).hexdigest()
+        print('SHA256',sha,name+'.lean',flush=True)
+        (root/(name+'.lean')).write_text(src)
+        start=time.monotonic()
+        output=invoke([bin,'-j','1','-s','128000','-o',name+'.olean',name+'.lean'],root,env)
+        if re.search(r'warning:|sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler|error:',output):
+            raise RuntimeError(output)
+        print('kernel checked',name,'time',round(time.monotonic()-start,2),'s',flush=True)
+    body='import Lean\n'+''.join('import '+n+'\n' for n in order)
+    body+=trace.replace('NAMES',','.join('`'+n for n in order))
+    (root/'CheckProjectAxioms.lean').write_text(body)
+    print(invoke([bin,'-j','1','-s','128000','CheckProjectAxioms.lean'],root,env),flush=True)
+print('PASS',len(mods),'modules and the transitive dependencies of their theorem declarations')
+

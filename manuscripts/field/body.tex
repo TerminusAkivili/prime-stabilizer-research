@@ -1,0 +1,402 @@
+\section{What happens on a failed attempt?}
+Suppose that we have a supply of CCZ states and wish to prepare a
+qubit proportional to $(1,\sqrt2)$. Borrow one qubit in this very
+state. A successful branch can produce a second copy and return
+the first. There is a catch. No such protocol can guarantee that
+the original qubit will be returned if the attempt fails.
+
+One can remove this difficulty by borrowing a different qubit,
+proportional to $(1,1+\sqrt2)$. To see the distinction, consider
+the two matrices
+\[
+             \begin{pmatrix}0&1\\2&0\end{pmatrix},
+       \qquad\begin{pmatrix}-1&1\\1&1\end{pmatrix}.
+\]
+They take the respective columns to $\sqrt2$ times themselves.
+Only the second is normal. The two return requirements turn out to
+be distinguished by precisely this property of multiplication on
+a space determined by the borrowed state.
+
+\subsection{The model}
+Let $p$ be a prime. All registers consist of finitely many $p$-level
+sites, with the usual shifts and clocks over $\F$. Put
+\[
+ \zeta=\begin{cases}i&p=2,\\ e^{2\pi i/p}&p>2,\end{cases}
+ \qquad K=\Q(\zeta),\qquad R=\Z[\zeta,1/p].
+\]
+Write $K_\psi=K(\psi_b/\psi_{b_0}:b)$, with $\psi_{b_0}\ne0$.
+The choice of pivot has no effect. A ray is defined over a field
+if some nonzero representative has its entries there. We write
+the target in coordinates $t_a$ with $t_0=1$ after relabeling and
+rescaling.
+
+We allow stabilizer ancillas, Clifford operations, Pauli measurements,
+classical control and discard. A protocol on finitely many identical
+copies of a pure nonstabilizer $\psi$ must announce success with
+positive probability and give the exact target on success.
+A universal protocol works for every such input of a specified
+size, using the same number of copies and the same circuit.
+
+A catalyst is one further pure state $c$. We require its return on
+success and distinguish whether we also require it on failure.
+Return means that the state is exactly the same ray, uncorrelated
+with the other outputs. A pure marginal implies this factorization.
+
+\clearpage
+\begin{thm}\label{summary}
+For universal conversion the following conditions are necessary
+and sufficient. In the last two rows one may choose a finite
+pure catalyst.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Resource & Condition on the ratios $t_a$ \\ \midrule
+No catalyst & All belong to $K$ \\
+Return on success & All are algebraic over $\Q$ \\
+Return on every outcome & All lie in a Kroneckerian number field \\
+\bottomrule
+\end{tabular}
+\end{center}
+The same conditions apply to a known nonstabilizer defined over $K$.
+For an arbitrary known nonstabilizer the first two conditions become
+membership in $K_\psi$ and algebraicity over $K_\psi$, respectively.
+\end{thm}
+
+Following Amy et al.~\cite[Definition 1]{Amy}, call a number field
+$L\subset\CC$ Kroneckerian if it is closed under conjugation and
+each embedding $\sigma:L\to\CC$ satisfies
+$\sigma(\bar z)=\overline{\sigma(z)}$. This property is preserved
+by finite composita, as one checks on generators. Every real element
+has only real conjugates. The positive cube root of two therefore
+separates the last two rows of the table.
+
+\subsection{Earlier work and proof}
+Beverland et al.~\cite{BCH} and Gidney and Fowler~\cite{GF} exhibit
+the effect of a catalyst on conversion from CCZ to $T$ states.
+Rizzo and Leone~\cite{RL} give a protocol for universal CCZ concentration
+and ask about other targets and other local dimensions.
+The six-copy qutrit analysis in~\cite{Six} uses a field obstruction.
+Here the copy count is unrestricted subject to finiteness.
+
+For a single successful branch, the main point is a converse to
+the field obstruction. Clearing common denominators lets a successful
+branch realize a prescribed matrix. The gate supply follows from
+the qubit construction of~\cite[Theorem 5]{RL}, the reduction
+of~\cite[Theorem 1.1]{Composite} and the odd-prime filter
+of~\cite[Section 5]{Prime}. None of these steps uses tensor geometry.
+
+For complete return we use the relation between catalytic embeddings
+and normal representations developed in~\cite{Amy}. The new issue
+for a measurement protocol is that its unsuccessful outcomes must
+complete the successful map while fixing the specified catalyst.
+Section~\ref{all} shows how to do this by polynomial squares.
+Section~\ref{synthesis} supplies the circuit. Only this last step
+for $p\ge5$ uses Deaconu's synthesis theorem~\cite[Corollary 7.3]{Deaconu}.
+
+
+\section{Matrices of a successful branch}\label{maps}
+Refine discards by measuring the discarded systems in a computational
+basis. An outcome required to have a given pure marginal still has
+that marginal after every refinement of positive probability.
+Independent random choices can be fixed to a choice permitting success
+on the input under consideration. In proving a necessary condition
+for a universal circuit, we can test it on $(1,2,0,\ldots,0)$ on one
+site with all other sites in the zero state. This ray is defined
+over $K$ and is a nonstabilizer for every $p$.
+
+\begin{lem}[Field of a branch]\label{branch}
+Before inserting the source, each nonzero branch matrix is proportional
+to a matrix over $K$.
+\end{lem}
+\begin{proof}
+Apply the branch to halves of maximally entangled pairs. The resulting
+vector lists all entries with one common scalar and is a stabilizer
+or zero. It remains to check ratios within a stabilizer.
+
+Suppose the diagonal labels have rank $r$ on $n$ sites. Their equations
+give an affine space of dimension $n-r$. The shifts in the stabilizer
+have rank $n-r$ by the kernel formula and preserve this space, so
+they act transitively on it. Each ratio of nonzero amplitudes is
+therefore a quotient of a Pauli matrix entry and an eigenvalue.
+In the conventional representatives both are $p$-th roots of unity
+for odd $p$ and fourth roots for $p=2$.
+\end{proof}
+
+\begin{lem}[A supply of multiplication gates]\label{gates}
+For any fixed finite number of desired gates, a finite preparation stage on the source alone can, with positive probability, supply that many gates
+\[
+ \ket{a,b,z}\longmapsto\ket{a,b,z+ab}.
+\]
+After the stage succeeds, each gate can be applied deterministically to arbitrary data. The preparation can be universal.
+\end{lem}
+\begin{proof}
+Use the resource $C_p=p^{-3/2}\sum_{a,b,u}\exp(2\pi i abu/p)\ket{a,b,u}$. For odd $p$ the direct filter and two square graphs of~\cite{Prime} obtain it using $2p^2(p-2)$ copies per attempt.
+
+For qubits first use a fixed finite menu to project one block to one qubit~\cite{Composite}. Some branch gives a nonstabilizer. Repeat the same proposed branch on six independent blocks. For an identical output $(a,b)$ the two commuting minus projections of $Z^{\otimes6}$ and $X^{\otimes6}$ produce the difference of weight-one and weight-five sums times a nonzero constant times $ab(a^4-b^4)$~\cite{RL}. The scalar vanishes exactly on stabilizers among the single-qubit rays. Contract two sites with zero and one with plus. The remaining support $000,100,010,001$ is uniform up to global phase. Add the first bit into the other two, then Hadamard the first bit, giving $C_2$. Randomly guessing the proposed branch with full support suffices.
+
+Repeat on disjoint copies as needed, before acting on any borrowed state.
+
+For injection subtract the three data coordinates from the resource coordinates and measure the latter. Conditional on the result $w$, the phase on the data is the cubic evaluated at the data plus $w$. The difference from the intended polynomial has degree at most two and is removed by a diagonal Clifford for every result.
+
+Conjugating this corrected gate by a Fourier transform on the third site, with positive sign first and inverse last, implements the addition. In particular no bad injection outcome can damage a catalyst.
+\end{proof}
+
+Using these gates and linear arithmetic, any function between finite strings over $\F$ can be computed reversibly into a fresh register with all auxiliary data cleared. Each coordinate is a polynomial, for example by the indicators $\prod_i(1-(x_i-a_i)^{p-1})$.
+
+Compute the polynomial with fresh workspace, add the answer to the destination and reverse. Any permutation can then be implemented by computing it and clearing the old input using the inverse permutation. This argument accounts for clean ancillas and does not require an efficient decomposition.
+
+\begin{lem}[Projective synthesis]\label{matrix}
+For a fixed nonstabilizer source $\psi$ a finite protocol using copies of it has a designated branch proportional to any prescribed rectangular matrix over $K_\psi$, with a nonzero proportionality scalar. For a matrix over $K$ the protocol may be universal. For the zero matrix we mean an identically zero branch. Scalar changes common to the whole matrix are immaterial.
+\end{lem}
+\begin{proof}
+First take a matrix over $K$. Clear denominators to make its entries sums of powers of $\zeta$ with nonnegative integer multiplicities. This is possible because the powers span $K$ over $\Q$ and the negative of a root is a sum of other roots.
+
+Prepare a uniform output index and a uniform auxiliary index with enough values to enumerate every sum. Reversibly compute, from the input column, output row and auxiliary index, whether the index is used and which phase it contributes. Apply that phase by a clock or the qubit phase gate, undo the work and postselect that the index is used.
+
+Concretely the used bit can be copied before reversing and measured afterwards. Erase the auxiliary index and old input by plus bras. This sums the entries coherently with one common scaling. The requested map can act on a subsystem of an entangled input.
+
+Now suppose the entries lie in $K_\psi$. Write them as fractions of
+polynomials in the amplitude ratios and multiply the entire matrix
+by the product of the nonzero denominators. The result has polynomial
+entries over $K$.
+
+Homogenize to a common degree $m$ with the pivot coordinate. Every monomial is then an entry of $\psi^{\otimes m}$. A single matrix over $K$ applied to these fresh copies and the old input realizes the desired polynomial matrix up to the common nonzero factor. The gate supply uses other copies. This construction makes no promises about the borrowed state on failed postselections.
+\end{proof}
+
+
+\section{No return requirement on failures}\label{post}
+The branch lemma gives a field obstruction, and projective synthesis
+shows that there is no further obstruction at the level of a single
+branch. Write $B=K_\psi$ for a fixed source and $B=K$ for a universal
+protocol. For a proposed pure catalyst $c\in\CC^D$ define the finite-dimensional $B$-space
+\[
+ V=\Span_B\{c_1,\ldots,c_D\}\subset\CC,\qquad
+ E=\{z\in\CC:zV\subset V\}.
+\]
+This is the multiplier field of the coordinate span. It does not change when $c$ is rescaled. It is a field because a nonzero multiplier acts injectively on $V$ and thus surjectively. Also $E/B$ is finite, since multiplication embeds it in $\operatorname{End}_B(V)$.
+
+\begin{thm}[Postselected conversion]\label{posttest}
+If the catalyst need only be returned on success, the exact test for a specified catalyst is $t_a\in E$ for every $a$. With no catalyst it is $t_a\in B$. With a selectable catalyst of dimension $D=p^m$ it is
+\[
+ [B(t_a:a):B]\le D,
+\]
+with infinite extensions excluded.
+\end{thm}
+\begin{proof}
+By Lemma~\ref{branch}, after inserting source copies a successful branch is proportional to a matrix over $B$. In the universal case take the input defined over $K$ described above. Its row blocks $A_a$ acting on the catalyst satisfy $A_ac=\lambda t_a c$ for a common $\lambda\ne0$. The pivot gives $\lambda V\subset V$, hence $\lambda V=V$. For each $a$ we now have $t_a V=\lambda t_a V\subset V$.
+
+Conversely for $t_a\in E$ express each $t_a c_i$ as a $B$-linear combination of the $c_j$. Stack these rows and use Lemma~\ref{matrix}. The output on $c$ is proportional to $t\otimes c$. With no catalyst take $D=1$ and $c=1$.
+
+If $L=B(t_a:a)$ acts on $V$, this nonzero space is also an $L$-vector space. Thus $[L:B]\le\dim_B V\le D$. Conversely a basis of $L$ over $B$, arranged as a column and padded by zeros, is a valid catalyst up to normalization.
+\end{proof}
+
+There is a reason to work with amplitude ratios alone. Ket amplitudes enter the branch matrix linearly in each copy.
+
+For example a transcendental $z$ need not allow exact conversion from $(1,z)$ to $(1,\bar z)$ when $\bar z$ lies outside $K(z)$. One can choose $z=x+iy$ with $x,y$ algebraically independent over the algebraic numbers to obtain this obstruction. Approximate universality does not decide these exact questions.
+
+\section{A normality test for return on every outcome}\label{all}
+From here through Section~\ref{examples}, take $B=K$ and assume either a universal protocol or a fixed pure nonstabilizer source defined over $K$. Let $W\subset\CC^D$ be the smallest complex subspace with a basis over $K$ that contains $c$. More explicitly,
+\[
+ W=\{w:\ell w=0\text{ for every row }\ell\in K^{1\times D}
+                      \text{ with }\ell c=0\}.
+\]
+We give $W$ the usual Hermitian inner product. If a matrix $A$ over $K$ has $Ac=z c$, then $A$ maps $W$ into itself. In fact $\ell A$ is one of the rows in the defining constraints whenever $\ell$ is. Moreover $A|_W$ is uniquely determined by $z$, since every row of a difference of two such matrices vanishes on $c$.
+
+For each $z\in E$ there exists such an $A$, by the row construction in Theorem~\ref{posttest}. Denote its restriction by $M_z$. Uniqueness makes $z\mapsto M_z$ a unital field representation on $W$. When using whole-register matrices we extend $M_z$ by zero on $W^\perp$. These extensions have entries in $K$. Indeed the orthogonal projector onto $W$ has the form $U(U^\dagger U)^{-1}U^\dagger$ for a full-column-rank basis matrix $U$ over $K$, and $K$ is closed under conjugation. Normality always refers to this Hermitian structure, which need not be the standard one in arbitrary basis coordinates.
+
+\begin{thm}[Specified catalyst]\label{normal}
+There is a heralded exact protocol returning $c$ on every outcome if and only if
+\[
+ t_a\in E\quad\text{and}\quad M_{t_a}M_{t_a}^\dagger
+       =M_{t_a}^\dagger M_{t_a}
+ \qquad\text{for all }a.
+\]
+The necessity is independent of the synthesis result for large primes.
+\end{thm}
+
+\subsection{How completeness forces orthogonality}
+Apply the protocol to a fixed source defined over $K$, using a test input of this kind in the universal case. Refine it to pure Kraus branches and expand all unreturned registers in computational coordinates. If those registers include the target on success, expand it too. This is for the analysis only.
+
+Each resulting coefficient matrix from catalyst to catalyst, indexed by $\nu$, is proportional to an $A_\nu$ over $K$ by Lemma~\ref{branch}. Absorb the squared scalar into a positive weight $w_\nu$, omitting zero operators. Completeness and return on every outcome give
+\[
+ \sum_\nu w_\nu A_\nu^\dagger A_\nu=I_D,\qquad
+ A_\nu c=\lambda_\nu c.
+\]
+This includes zero-probability outcomes, with $\lambda_\nu=0$.
+
+Within a successful branch the same overall factor is used for all target coordinates, by taking the factor in Lemma~\ref{branch} for the entire branch. Therefore each $t_a$ is a ratio of two $\lambda_\nu$'s, using a nonzero pivot coefficient.
+
+The field $L=K(\lambda_\nu:\nu)$ is contained in $E$. On $W$ the operators are $M_{\lambda_\nu}$. They commute and each is diagonalizable since its minimal polynomial divides a separable polynomial over $K$. Thus there is a joint eigenspace decomposition.
+
+Take vectors $u,v$ with respective joint tuples $\alpha,\beta$. The completeness relation gives
+\[
+ \sum_\nu w_\nu|\alpha_\nu|^2=\sum_\nu w_\nu|\beta_\nu|^2=1,\qquad
+ \langle u,v\rangle=\langle u,v\rangle
+       \sum_\nu w_\nu\bar\alpha_\nu\beta_\nu .
+\]
+If $\langle u,v\rangle\ne0$, then $\sum w_\nu|\alpha_\nu-\beta_\nu|^2=0$, so the tuples agree.
+
+The distinct common eigenspaces are consequently orthogonal. Every $M_z$ for $z\in L$ is scalar on each of these spaces by field operations, hence normal. This proves necessity. The use of completeness here explains why discarding failed attempts with a damaged borrowed state changes the answer.
+
+\subsection{Completing a successful map}\label{slack}
+We give the linear algebra for the converse first. The ring denominators will be treated in Section~\ref{synthesis}.
+
+\begin{lem}[Polynomial squares]\label{sos}
+If $A$ is Hermitian with entries in $K$, there are a positive integer $N$ and rational polynomials $q_j$ such that
+\[
+ NI-A=\sum_j q_j(A)^2 .
+\]
+\end{lem}
+\begin{proof}
+For every automorphism $\sigma$ of the cyclotomic field $K$, $\sigma(A)$ is Hermitian since $\sigma$ commutes with conjugation. The squarefree part $m$ of the product of their characteristic polynomials has rational coefficients, distinct real roots and $m(A)=0$. The latter follows from diagonalizability. Choose $N$ larger than every root and positive. With $d=\deg m$ and $b(X)=(1,X,\ldots,X^{d-1})^\top$, consider symmetric matrices $G$ satisfying
+\[
+ b(X)^\top G b(X)=N-X\pmod {m(X)}.
+\]
+These are rational linear equations on the entries of $G$. A real positive definite solution exists. For each root $r_i$ prescribe the positive value $N-r_i$ on the basis vector $b(r_i)$ and make these basis vectors orthogonal. They form a basis by the Vandermonde determinant.
+
+The resulting equality at all roots is exactly the required congruence. Rational row reduction and density give a rational positive definite solution.
+
+An $LDL^\top$ decomposition writes its form as a sum of positive rational weights times squares of rational linear forms. Each positive rational $a/b$ with positive integer numerator and denominator is $ab$ copies of $(1/b)^2$. Substitution of $A$ yields the desired identity.
+\end{proof}
+
+\begin{proof}[Sufficiency in Theorem~\ref{normal}]
+Extend $T_a=M_{t_a}$ by zero as above. By normality, $T_a^\dagger c=\bar t_a c$. Thus for $A=\sum T_a^\dagger T_a$, the vector $c$ is an eigenvector of $A$ and of every $q_j(A)$. Stack the $T_a$ in a single success block, and take the $q_j(A)$ as separate failure blocks. Their summed squared operator products equal $NI$ by Lemma~\ref{sos}.
+
+Choose a positive integer $h$ clearing all entries into $\Z[\zeta]$ and multiply every block by $h$. For $k$ with $p^{2k}\ge h^2N$ append $p^{2k}-h^2N$ more failure blocks, each the identity. Divide the whole stack by $p^k$. The resulting matrix $V_*$ is an isometry over $R$.
+
+Pad output labels with zeros so the success rows form a target register at one flag value. Each failure block can use a separate flag and a fixed target word. The padded map is realizable by Section~\ref{synthesis}. Supply all gates before touching $c$ as in Lemma~\ref{gates}. On measuring the flag the catalyst is returned on every outcome. The success probability conditional on the gate supply is
+\[
+ h^2\,\sum_a |t_a|^2 /p^{2k}>0.
+\]
+The stack can be large. The proof is an existence argument with finite resources.
+\end{proof}
+
+
+\section{Isometries with restricted denominators}\label{synthesis}
+It remains to realize a rectangular isometry $V$ over $R$.
+All the gates in this section must work coherently on arbitrary data. On the direct sum of its input and output spaces, form
+\[
+ U=\begin{pmatrix}0&V^\dagger\\ V&I-VV^\dagger\end{pmatrix}.
+\]
+It is a Hermitian involution over $R$ and has determinant $\pm1$.
+
+Extend by the identity to a register of $p$-power dimension, with at least three wires. Reversible permutations before and after can identify the input and output subspaces with the appropriate clean-ancilla sectors. This implements $V$ if we can implement $U$.
+
+For $p\ge5$ this is exactly the determinant case of~\cite[Corollary~7.3]{Deaconu} for Clifford gates and the addition of a product. We only need this specific implication from that preprint. Here are elementary reductions for the two remaining primes. They also detail which relative phases can be controlled.
+
+\subsection{Two levels}
+Write $\pi=1+i$ and $S=\operatorname{diag}(1,i)$. The two-level gate
+\[
+ B_2=S H S H S=\frac{1+i}{2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+\]
+can be controlled. Control just the $S$ gates and let the two Hadamards cancel on nonspecified sectors. A controlled phase is obtained by computing a predicate into a fresh bit, applying $S$ and reversing the predicate. Conjugate by permutations to address any pair of levels. Individual Gaussian unit phases are available in the same way.
+
+\subsection{Three levels}
+Write $\pi=1-\zeta$, let $F$ be the positive Fourier transform and $D\ket{j}=\zeta^{j^2}\ket j$. We have
+\[
+ B_3=D F D F^\dagger D=i F^\dagger .
+\]
+Indeed the matrix entry at $x,y$ is $\zeta^{x^2+y^2}\sum_j\zeta^{j^2+(x-y)j}/3$. Completing the square and using $1+2\zeta=i\sqrt3$ gives the result. Controlled $D$ is obtained by computing the selected exponent into an ancilla, applying a clock and reversing.
+
+Thus $B_3$ can be controlled by the same cancellation argument. Since $B_3^2$ is minus parity, applying it conditionally to a zero ancilla supplies a minus sign. All Eisenstein unit phases and any three-level instance of $B_3$ are available.
+
+\subsection{Column reduction}
+In either case write a unit vector over $R$ as $v/\pi^k$ with $v$ a column over $\Z[\zeta]$ and $k\ge0$. This is possible since $p$ is associated to $\pi^2$. When $k>0$, the number of entries nonzero modulo $\pi$ is divisible by $p$. Indeed conjugation acts trivially on the residue field $\F$, every nonzero element has square one for $p=2,3$, and the squared norm of $v$ is $p^k$.
+
+Group the nonzero residues into sets of $p$ and adjust their entries by unit phases to equal one modulo $\pi^2$. In the Gaussian case the two invertible classes modulo $2$ are represented by $1,i$. In the Eisenstein case the six invertible classes modulo $3$ are represented by $\pm1,\pm\zeta,\pm\zeta^2$, as seen in the basis $1,\zeta$.
+
+Apply $B_p$ on each group. Its scalar factor is a unit divided by $\pi$ in $\Z[\zeta]$. Every Fourier row sum on the adjusted entries vanishes modulo $\pi^2$, because the row sum on ones is zero or $p$. Hence all transformed numerators are divisible by $\pi$. Iterate until $k=0$.
+
+At this point the integer norms of the entries sum to one, so one entry is a unit and the rest are zero. A permutation and a phase give the desired coordinate vector.
+
+Applying the procedure column by column, restricting subsequent operations to the unused rows by unitarity, reduces any unitary over $R$ to identity. Invert the circuit. This completes the synthesis justification for Theorem~\ref{normal}.
+
+\section{Allowing a choice of catalyst}\label{choice}
+\begin{proof}[Proof of the last row of Theorem~\ref{summary}]
+First suppose there is a protocol with complete return. Apply Theorem~\ref{normal}. On the ambient space, let $T_a$ be the normal matrices extending $M_{t_a}$. Their adjoints act on $c$ by $\bar t_a$, so the field $L=K(t_a,\bar t_a:a)$ lies in $E$. Each embedding of $L$ extends to an embedding of the algebraic numbers, and restricts to an automorphism $\sigma_0$ of $K$.
+
+The joint equations
+\[
+ T_a v=t_a v,\qquad T_a^\dagger v=\bar t_a v
+\]
+have a common nonzero solution over $L$ by linear elimination, since $c$ is a nonzero complex solution. This step does not assume $c$ algebraic. Apply any embedding $\sigma$ of $L$ to those equations. The matrices $\sigma_0(T_a)$ are normal, with adjoints $\sigma_0(T_a^\dagger)$, since $\sigma_0$ commutes with conjugation. On the transformed nonzero solution their adjoint eigenvalues are both $\sigma(\bar t_a)$ and $\overline{\sigma(t_a)}$. Thus the two agree. This proves the Kroneckerian property on generators and hence on $L$.
+
+Conversely let $L$ be a Kroneckerian field containing all ratios and $K$. Use its rational vector space with positive definite rational inner product
+\[
+ (x,y)=\operatorname{Tr}_{L/\Q}(x\bar y).
+\]
+It is symmetric and positive because the trace on $(x,x)$ is the sum of squared moduli under the embeddings. Multiplication by $t_a$ has adjoint multiplication by $\bar t_a$.
+
+By the rational sum-of-squares argument for positive definite forms in Lemma~\ref{sos}, isometrically embed this rational inner product space in some $\Q^D$ with ordinary dot product, padding $D$ to a power of $p$. Extend each multiplication operator by zero on the orthogonal complement. These rational matrices are commuting and normal.
+
+On the complexified image, their simultaneous eigenvalues include the tuple $(t_a)$ at the chosen inclusion $L\subset\CC$. For example, in a power basis of a primitive element the matrix of all embeddings is an invertible Vandermonde matrix and turns multiplication into diagonal matrices.
+
+Choose a nonzero joint eigenvector $c$ for that tuple. The adjoints act by the conjugate tuple.
+
+The subspace $W$ defined for this $c$ is invariant under both the matrices and their adjoints, by the defining row equations. Thus their restrictions to $W$ are normal and give $M_{t_a}$. Theorem~\ref{normal} applies. Together with Theorem~\ref{posttest} this proves Theorem~\ref{summary}.
+\end{proof}
+
+\section{Examples and limits}\label{examples}
+Return to the opening example with target $t=(1,\sqrt2)^\top$. With $c=(1,\sqrt2)^\top$, $W=\CC^2$, since the two entries are linearly independent over $\Q(i)$. The multiplier matrix for $\sqrt2$ is
+\[
+ \begin{pmatrix}0&1\\2&0\end{pmatrix}.
+\]
+It is not normal. Thus the given catalyst can be returned on success, but cannot be returned on every outcome.
+
+For $c'=(1,1+\sqrt2)^\top$ the matrix is
+\[
+ J=\begin{pmatrix}-1&1\\1&1\end{pmatrix},\qquad
+ J^\dagger=J,\quad J^2=2I.
+\]
+The isometry stacking $I,J,I$ and dividing by two has its first two blocks on the same success flag and its third on a failure flag. Since $Jc'=\sqrt2 c'$, it produces the target with probability $3/4$ given the required gates, and returns $c'$ also on the outcome of probability $1/4$. This probability is for the displayed trial. Repeating with fresh gate supplies can make success arbitrarily likely. The example does not assert deterministic conversion.
+
+\subhead{Scope}
+The field test does not bound the expected cost of a successful trial, decide the optimal finite-copy probability or treat mixed catalysts. A field containment in the statements is a mathematical criterion. It need not be decidable from arbitrary real-number descriptions. Only the first two rows were proved here for known sources with unrestricted amplitude ratios.
+
+The distinction between the two notions of return persists when
+we forget the gates and retain only the matrices. This is also
+where the formal verification stops. For a single successful
+branch, \texttt{FieldReturn.lean} proves Theorem~\ref{posttest}
+in that model, including the degree bound and padding.
+
+For return on every outcome, \texttt{AllOutcomes.ring\_return}
+proves the equivalence in Theorem~\ref{normal} for an isometry
+over a subring of a conjugation-stable number field. The ring must
+contain $1/p$, and every field element must have a positive integer
+multiple in the ring. The proof extends the operators on $W$ by
+zero, checks that the extensions have entries in the field, constructs
+the failure blocks and pads the stack. In particular the catalyst
+coordinates themselves need not belong to a number field.
+
+The exact synthesis of such isometries, passage from arbitrary
+circuits to branch matrices, and the full assertion for a selectable
+catalyst in the last row of Theorem~\ref{summary} require the
+mathematical arguments above. The example calculations use exact
+Gaussian and Eisenstein arithmetic.
+
+\clearpage
+
+\section*{Contributions and status}
+zhong, xun zhe chose the subject and directed the project.
+OpenAI Codex searched for related work, developed the arguments,
+wrote the manuscript and programs, and ran the checks. The results
+await independent human verification and peer review.
+
+\begin{thebibliography}{9}\small
+\bibitem{Prime}
+\emph{Approximate stabilizer rank in odd prime dimension}. Companion paper in this collection.
+\bibitem{Composite}
+\emph{Pauli projections and stabilizer rank in composite dimension}. Companion paper in this collection.
+\bibitem{RL}
+J. Rizzo and L. Leone. \href{https://arxiv.org/abs/2608.13376v2}{Universal magic state concentration}. 2026.
+\bibitem{Six}
+R. Clarke, research direction, with OpenAI Codex. \href{https://github.com/richardcharlesclarke/six-copy-qutrit-concentration/blob/587ba42cb209b4e21e28a40e954c370e731789ab/README.md}{Optimal copy number and Haar yield for exact qutrit magic concentration}. Version 3, 2026.
+\bibitem{BCH}
+M. Beverland, E. Campbell, M. Howard and V. Kliuchnikov. \href{https://arxiv.org/abs/1904.01124}{Lower bounds on the non-Clifford resources for quantum computations}. 2020.
+\bibitem{GF}
+C. Gidney and A. G. Fowler. \href{https://arxiv.org/abs/1812.01238}{Efficient magic state factories with a catalyzed $\ket{\mathrm{CCZ}}$ to $2\ket T$ transformation}. 2019.
+\bibitem{Amy}
+M. Amy, M. Crawford, A. N. Glaudell, M. L. Macasieb, S. S. Mendelson and N. J. Ross. \href{https://arxiv.org/abs/2305.07720}{Catalytic embeddings of quantum circuits}. 2023.
+\bibitem{Deaconu}
+M. Deaconu. \href{https://arxiv.org/abs/2612.11384v1}{An arithmetic characterization of Clifford-cyclotomic circuits}. 2026. See Corollary~7.3.
+\end{thebibliography}

@@ -1,0 +1,38 @@
+\documentclass[11pt]{amsart}
+\input{layout}
+\newtheorem{thm}[theorem]{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Alg}{\mathcal A}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\subhead}[1]{\paragraph{#1.}}
+\PaperHeading{Deterministic catalytic synthesis in prime dimension}%
+  {Deterministic catalytic synthesis}{zhong, xun zhe}{December 17, 2026}
+
+\begin{document}
+\begin{abstract}
+We study deterministic synthesis with stabilizer operations, finitely
+many cubic phase states and a pure catalyst of our choice. For a pure
+target the criterion is that the entries of its trace-one projector
+be integral over $\Z[1/p]$ and lie in a Kroneckerian number field.
+For an isometric channel the same criterion applies to its normalized
+Choi projector.
+
+The proof realizes the required entries on a common eigenspace.
+A polynomial correction completes the resulting matrix to an isometry
+without changing its action on the singular subspace of value one.
+For a qubit with amplitude ratio $\sqrt d$, where $d>1$ is squarefree,
+the criterion reduces to $d+1$ being a power of two. We determine
+when one borrowed qubit suffices and when two are necessary.
+\end{abstract}
+\MakePaperTitle
+
+\input{body}
+\end{document}

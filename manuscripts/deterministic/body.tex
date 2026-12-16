@@ -1,0 +1,377 @@
+\section{Three target states}
+
+Consider the three qubit rays
+\[
+                (1,\sqrt2),\qquad(1,\sqrt3),\qquad(1,\sqrt7).
+\]
+Suppose we have as many CCZ states as we require, subject to finiteness.
+We may also borrow any finite pure state provided that we return it
+exactly. All three rays can be prepared with positive probability,
+even if the borrowed state must be returned on failure. For certainty
+their behavior differs. The first is impossible, the second requires
+one borrowed qubit and the third requires two.
+
+The obstruction for the first ray is visible in its normalized
+projector. The upper left entry is $1/3$. No extra supply of CCZ
+states and no choice of catalyst can introduce this denominator in
+a deterministic preparation. The lower bound of two qubits for the
+last ray has a different origin. A two-dimensional representation
+would express seven as a sum of three rational squares.
+
+\subsection{Resources}
+Fix a prime $p$. Use registers of $p$-level sites and put
+\[
+ \zeta=\begin{cases}i&p=2,\\ \exp(2\pi i/p)&p>2,\end{cases}
+ \qquad K=\Q(\zeta),\quad \D=\Z[1/p],\quad R=\D[\zeta].
+\]
+A protocol may use a finite supply of cubic phase states
+\[
+ C_p=p^{-3/2}\sum_{a,b,u\in\F}\exp(2\pi i abu/p)\ket{a,b,u},
+\]
+stabilizer ancillas, Cliffords, Pauli measurements, classical control
+and discard. We choose a finite pure catalyst $c$ depending on the
+requested operation. Every possible record must return $c$
+uncorrelated with the other outputs. Protocols are finite, so a
+procedure that repeats trials until success is outside the model.
+
+\subsection{The arithmetic condition}
+An element is integral over $\D$ if it satisfies a monic polynomial
+with coefficients in $\D$. Equivalently, multiplying the element
+by some nonnegative power of $p$ makes it an algebraic integer.
+To see this, clear the coefficients of a monic equation after the
+change of variable $X\mapsto X/p^k$.
+
+Call a finite list \emph{admissible} if its entries are integral
+over $\D$ and lie in a common Kroneckerian number field. Such a
+field is closed under conjugation, and every embedding $\sigma$ into
+$\CC$ satisfies $\sigma(\bar z)=\overline{\sigma(z)}$~\cite[Definition 1]{Amy}.
+This property holds for composita by restricting to the generators.
+
+\begin{thm}\label{main}
+A pure state can be prepared deterministically if and only if
+the entries of its trace-one projector are admissible.
+
+An isometric channel $X\mapsto UXU^\dagger$, with $U^\dagger U=I_n$,
+can be implemented deterministically on arbitrary inputs, including
+inputs with a reference, if and only if the entries of its normalized
+Choi projector are admissible. This is the projector onto
+\[
+ \ket u=\frac1{\sqrt n}\sum_{j=1}^n U\ket j\otimes\ket j.
+\]
+\end{thm}
+
+The test is invariant under global phase. We will implement the
+channel by realizing a larger isometry whose entries are admissible.
+It is unnecessary to choose a phase making $U$ itself admissible.
+
+\subsection{From a catalyst to a matrix and back}
+The normal representations of Amy et al.~\cite{Amy} encode arithmetic
+in catalytic embeddings of circuits. In the present problem an
+isometry may have unused output registers. This permits us to lift
+each entry separately. The lifted matrices satisfy the desired
+relations on the catalyst space, but away from this space they may
+expand norms.
+
+The problem is then to repair those norms without shrinking the
+vectors on which the map is already isometric. Section~\ref{completion}
+gives the correction over $R$. The strict positivity needed for it
+is the subject of Section~\ref{squares}. To find the eigenvalues in
+the first place we use Salez's theorem~\cite{Salez} on totally real
+algebraic integers. We only need a symmetric integral matrix with
+the given eigenvalue.
+
+For the necessity of the field condition, we use the argument
+for return on every outcome from~\cite[Sections 4 and 6]{Field}.
+For the circuit implementation over $R$ we use Deaconu's
+theorem~\cite[Corollary 7.3]{Deaconu} when $p\ge5$ and the elementary
+reductions of~\cite[Section 5]{Field} for $p=2,3$. The argument
+does not use tensor geometry.
+
+\section{The module of a returned state}\label{nec}
+First consider a pure target. The supplied state $C_p$ has ratios
+in $K$. The complete-return argument of~\cite{Field} applies to
+this source. Briefly, the branch matrices, expanded by output
+coordinate, share the catalyst as an eigenvector. On the smallest
+subspace defined over $K$ containing that vector they represent
+multiplication by their eigenvalues. Completeness forces different
+joint eigenspaces to be orthogonal. The resulting normal operators
+and their adjoints put the amplitude ratios and their conjugates
+in a Kroneckerian field. Dividing the products of these ratios and
+their conjugates by the sum of squared moduli gives the projector
+entries in the same field.
+
+For integrality it is useful to keep the catalyst in the output.
+Every allowed operation acts on density entries by a matrix over
+$R$ before conditioning. Indeed a Clifford permutes the Paulis up to
+powers of $\zeta$, and the Pauli expansion divides by a power of $p$.
+The Fourier formula for a specified Pauli outcome gives a projector
+over $R$. The same holds for stabilizer ancilla projectors and
+$C_p C_p^\dagger$. Discard sums entries.
+
+Compose the unnormalized branch maps and sum over the records.
+Any independent random choices can be fixed since the required joint
+output is pure and deterministic. No division by an intermediate
+outcome probability is needed.
+
+Let $z$ be any target projector entry and take the $\D$-module
+\[
+                       N=\sum_{i,j}R\,c_i\bar c_j .
+\]
+It contains one by normalization and is finite over $\D$ since
+$R$ is. Each $z c_i\bar c_j$ is an entry of the joint output
+projector. By the linearity just proved it belongs to $N$. Hence
+$zN\subseteq N$. Write multiplication by $z$ on a finite list of
+generators as a matrix over $\D$. Its monic characteristic polynomial
+annihilates every generator by Cayley--Hamilton, and therefore
+annihilates one. Thus $z$ is integral over $\D$. The coordinates
+of $c$ may be transcendental.
+
+For a channel, apply the operation to halves of maximally entangled
+stabilizer pairs to get the normalized Choi state. The preceding
+argument applies without change.
+
+
+\section{Strict positivity over a ring with one inverted prime}\label{squares}
+A complete isometry leaves no option to postselect away an
+inconvenient denominator. We first give a decomposition of positive
+forms over $\D$, then apply it to the algebra generated by a single
+Hermitian matrix.
+
+\begin{lem}[Positive definite Gram matrices]\label{gram}
+Every positive definite symmetric matrix $G$ with entries in $\D$ is a finite sum of $vv^\top$ with $v$ over $\D$.
+\end{lem}
+\begin{proof}
+Choose $\epsilon>0$ small enough that $G-\epsilon I$ is positive definite. Approximate a real square factor of $G-\epsilon I$ by a matrix $B$ over the dense ring $\D$, so $H=G-BB^\top$ is strictly diagonally dominant with positive diagonal.
+
+For each $i<j$ with $H_{ij}\ne0$ take the outer product of $e_i+\operatorname{sign}(H_{ij})e_j$ with weight $|H_{ij}|$.
+
+The remaining diagonal weights are positive. All weights lie in $\D$, and $a/p^k$ with positive integer $a$ is the sum of $ap^k$ squares of $p^{-k}$.
+\end{proof}
+
+\begin{lem}[Hermitian squares]\label{sos}
+Let $A$ be a finite Hermitian matrix over $R$ and $\Alg=\D[\zeta I,A]$ with involution $*$ given by adjoint. Suppose $g=g^*\in\Alg$ is strictly positive under every homomorphism $\Alg\to\CC$ fixing $\D$ and the identity. Then
+\[
+ g=\sum_j Q_j^*Q_j,\qquad Q_j\in\Alg .
+\]
+\end{lem}
+\begin{proof}
+By Cayley--Hamilton, $\Alg$ is a finite module over $R$ and hence over $\D$. It is free over $\D$ since it is torsion-free over a principal ideal domain.
+
+After extending scalars from $\D$ to $\Q$ it is the algebra $K[A]$. The minimal polynomial over $K$ is squarefree since $A$ is Hermitian. At each embedding $\sigma$ of $K$, the matrix $\sigma(A)$ is Hermitian since $\sigma$ commutes with complex conjugation.
+
+Thus every image of $A$ under a complex homomorphism is real, and $*$ acts by conjugation in each coordinate.
+
+More explicitly, after extension to $\CC$, split the cyclotomic polynomial by the images of $\zeta$, then split the minimal polynomial of $A$ at each embedding by its distinct real roots. Consequently
+\[
+ \Alg\otimes_{\D}\R\cong\prod_{\text{conjugate pairs}}\CC
+\]
+with ordinary conjugation on each factor. There are no real embeddings of $K$.
+
+Let $b$ be the column of a $\D$-basis of $\Alg$. Consider the linear map on symmetric matrices $G\mapsto b^*G b$. First, there is a solution over $\D$ to $b^*G b=g$, possibly indefinite. Choose $h\in R$ with $h+\bar h=1$, using $1/2$ if $p=2$ and
+\[
+ h=-\sum_{j=1}^{(p-1)/2}\zeta^j
+\]
+otherwise. Take the coordinate columns $u,v$ of $I,hg$ in the basis. Then $G=uv^\top+vu^\top$ works.
+
+Second, there is a positive definite solution over $\R$. In the product algebra choose $\epsilon>0$ sufficiently small that $g-\epsilon b^* b$ is positive on every factor. Its coordinatewise positive square root has a real coordinate column $w$ in the same basis. Thus $\epsilon I+ww^\top$ works.
+
+The linear equations have coefficients in $\D$. Starting with the solution over $\D$, add real linear combinations of a rational basis for the kernel, with denominators of the basis vectors cleared.
+
+Approximating the coefficients by elements of $\D$ preserves the equations exactly and gives a positive definite solution over $\D$ by openness. Lemma~\ref{gram} now gives the asserted squares.
+\end{proof}
+
+
+\section{Completing a matrix without changing its isometric part}\label{completion}
+If the desired entries are eigenvalues of commuting normal matrices, the resulting block map may expand vectors outside the intended subspace. Simply multiplying the map by a small scalar also shrinks the vectors that must be preserved. We instead modify it by a polynomial in its squared singular values.
+
+\begin{prop}[Isometric extension over $R$]\label{correct}
+Let $B$ be any rectangular matrix over $R$ and put $A=B^\dagger B$. There is an isometry $V$ over $R$, with the same number of columns, such that
+\[
+       Vv=(Bv,0,\ldots,0)^\top \qquad\text{whenever } Av=v .
+\]
+Here the right side denotes the column obtained by padding $Bv$ by zero blocks.
+\end{prop}
+\begin{proof}
+Use $*$ on polynomials to conjugate their coefficients while fixing the indeterminate. Take $h\in R$ with $h+\bar h=1$ as in Lemma~\ref{sos}. We construct a polynomial
+\[
+ f(X)=1-h(X-1)-C(X-1)^2+(X-1)^3P(X),\qquad P\in R[X].
+\]
+The two leading Taylor coefficients imply that
+\[
+ g(X)=\frac{1-X f^*(X)f(X)}{(X-1)^2}
+\]
+is a polynomial in $R[X]$. Indeed $X f^* f$ takes value one with derivative zero at one, and the divisor is monic.
+
+Moreover $g(1)=1+2C-\bar h h$. Choose a positive integer $C$ so large that this is positive at every embedding of $K$.
+
+For each embedding $\sigma$ consider the finitely many distinct eigenvalues $x\ne1$ of $\sigma(A)$. These are nonnegative reals, since $\sigma$ respects adjoints. By complex interpolation there is a polynomial $P_\sigma$ making the expression for $\sigma(f)(x)$ zero on this list, with $h$ replaced by $\sigma(h)$.
+
+Use conjugate coefficient lists at conjugate embeddings.
+
+A single $P$ over $R$ can approximate all these coefficient lists simultaneously to arbitrary accuracy.
+
+To see this, pad to a common degree. The power basis of $K$ maps by the embedding matrix to a real basis of the subspace of tuples with conjugate coordinates at conjugate embeddings, by the Vandermonde determinant. Approximate the real coefficients in this basis by elements of $\D$.
+
+Do this separately for each polynomial coefficient.
+
+Choose the approximation fine enough that $x|\sigma(f)(x)|^2<1$ at every listed point. Thus $\sigma(g)(x)>0$ for all the eigenvalues, including one by the earlier choice of $C$. In particular $g(A)$ is strictly positive under every homomorphism of $\Alg$ from Lemma~\ref{sos}. Write it as $\sum_j Q_j^*Q_j$ there. Form the vertical stack of the blocks
+\[
+           B f(A),\qquad Q_j(A-I)\quad\text{for all }j.
+\]
+The sum of their squared operator products is
+\[
+ f(A)^\dagger A f(A)+(A-I)^2 g(A)=I .
+\]
+This proves the isometry property. On $Av=v$ every added block vanishes and $f(A)v=v$, as required.
+\end{proof}
+
+\subhead{Two singular values and a kernel}
+Over qubits let $B$ be the row $(1,1,1,1)$ on a four-dimensional summand and the identity on a separate one-dimensional summand, with these outputs kept separate. Then $A$ has eigenvalues $0,1,4$. For $h=1/2$, one can arrange $f(4)=0$ over the reals, but insisting on equality would introduce a factor of three in a denominator for some interpolation choices. A strict inequality is sufficient. For example take
+\[
+ f(X)=1-\tfrac12(X-1)+\tfrac1{64}(X-1)^3 .
+\]
+It has $f(4)=-5/64$, so $4|f(4)|^2<1$ and $g(1)=3/4$.
+
+The verification files give a concrete completion on these two summands. The general argument uses a positive $C$ for convenience, while here $C=0$ works.
+
+\section{From eigenvalues to a deterministic protocol}\label{lift}
+\begin{lem}\label{sim}
+For a finite admissible list $z_1,\ldots,z_s$ there exist pairwise commuting normal matrices $T_j$ over $R$ of a common $p$-power order and a unit vector $c$ such that
+\[
+             T_j c=z_j c,\qquad T_j^\dagger c=\bar z_j c .
+\]
+\end{lem}
+\begin{proof}
+Enlarge the common field to include $K$. The difference $\zeta-\bar\zeta$ is a unit in $R$. For $p=2$ this is $2i$. For odd $p$ it is a root of unity times $\zeta^2-1$, which is a unit after inverting $p$ since $\prod_{j=1}^{p-1}(1-\zeta^j)=p$. Thus for each entry $z$,
+\[
+ b=\frac{z-\bar z}{\zeta-\bar\zeta},\qquad a=z-\zeta b
+\]
+are both integral over $\D$. Here conjugation preserves integrality and integral elements form a ring.
+
+The numbers $a,b$ are real and every embedding sends them to reals by the Kroneckerian property. They are therefore totally real.
+
+For each such number $a$, choose an integer $k\ge0$ making $p^k a$ an algebraic integer. By Salez's theorem~\cite{Salez} there is an integral symmetric matrix having $p^k a$ as an eigenvalue. Divide that matrix by $p^k$ and pad by a zero summand to a power of $p$.
+
+Do this separately for every $a,b$ and let the matrices act on different tensor factors.
+
+A tensor product of their unit eigenvectors supplies $c$. The matrix for $z$ is the sum of its matrix for $a$ and $\zeta$ times that for $b$. The real symmetric matrices commute, giving both normality and the stated joint actions.
+\end{proof}
+
+\begin{prop}\label{isom}
+Every rectangular isometry $L$ between $p$-power dimensions with admissible entries admits an exact implementation with a finite pure catalyst in the stated model.
+\end{prop}
+\begin{proof}
+Replace the individual entries of $L$ by the corresponding matrices of Lemma~\ref{sim} to form a block matrix $B$. For every input $v$ and every output $w$,
+\[
+ B(v\otimes c)=Lv\otimes c,\qquad
+ B^\dagger(w\otimes c)=L^\dagger w\otimes c .
+\]
+It follows that $A=B^\dagger B$ fixes $v\otimes c$. Use Proposition~\ref{correct} and pad the output by additional zeros to a power of $p$, keeping the first block in a fixed zero-flag sector. The padded isometry over $R$ implements $L$ on this subspace with the catalyst returned exactly.
+
+For a padded isometry $V$ use the Hermitian involution
+\[
+ \begin{pmatrix}0&V^\dagger\\ V&I-VV^\dagger\end{pmatrix},
+\]
+padded further by identity. It has entries in $R$, determinant $\pm1$ and acts as $V$ on its input summand.
+
+Use at least three sites. For $p\ge5$ this is covered by Deaconu~\cite[Corollary~7.3]{Deaconu}. For $p=2,3$ use the column reductions in~\cite[Section 5]{Field}.
+
+Each required gate adding a product is obtained deterministically from a fresh $C_p$ by measuring the resource after subtracting the data, removing the known quadratic difference and changing the third site to and from Fourier coordinates~\cite[Section 2]{Field}. Finite reversible permutations with clean ancillas align the summands with the input and output registers. Extra registers are in a fixed state on the intended subspace.
+
+The construction is linear there and so remains valid with an arbitrary reference.
+\end{proof}
+
+\begin{proof}[Sufficiency in Theorem~\ref{main}]
+For a unit target $\psi$, regard its normalized projector as the coefficient array of the unit vector $\psi\otimes\bar\psi$. By Proposition~\ref{isom} one can prepare this vector using a one-dimensional input and discard the second factor. For a channel, take the isometry
+\[
+        v\longmapsto Uv\otimes\overline{\ket u}.
+\]
+Its entries are precisely $\sqrt n$ times the normalized Choi projector entries, up to reindexing.
+
+Since $\sqrt n$ is a totally real algebraic integer, these entries are admissible. Indeed, in row $(i,k,l)$ and column $j$ the entry of this map is
+$U_{ij}\bar U_{kl}/\sqrt n$. Apply Proposition~\ref{isom} and
+discard the last factor. This finishes the proof.
+\end{proof}
+
+
+\section{One borrowed qubit or two?}\label{quadratic}
+This section gives concrete dimension bounds for the heralded model with return on every measurement outcome, and for the deterministic model above. The resource supply in both cases consists of finitely many CCZ states. In particular, success of probability less than one here refers to the conversion after this supply has been given.
+
+\begin{cor}\label{quad}
+Let $d>1$ be a squarefree integer. For a qubit target proportional to $(1,\sqrt d)$ the minimum number of borrowed qubits in the heralded model with return on every outcome is
+\[
+ m(d)=
+ \begin{cases}1,&d\not\equiv7\pmod8,\\
+               2,&d\equiv7\pmod8.\end{cases}
+\]
+Deterministic synthesis is possible exactly when $d+1$ is a power of two. When possible its minimum catalyst size is the same $m(d)$.
+\end{cor}
+\begin{proof}
+With no catalyst, the ratio $\sqrt d$ is outside $\Q(i)$ and is excluded by the branch field argument in~\cite{Field}. For a one-qubit catalyst, the multiplier field test there forces its two entries to be linearly independent over $\Q(i)$. The full two-dimensional multiplier matrix for $\sqrt d$ must be normal.
+
+Its eigenvalues are $\pm\sqrt d$ by irreducibility of $X^2-d$ over $\Q(i)$ and its dimension. It is Hermitian with trace zero, so has the form
+\[
+ J=\begin{pmatrix}x&y+iz\\ y-iz&-x\end{pmatrix},\qquad
+ x,y,z\in\Q,\qquad d=x^2+y^2+z^2.
+\]
+If $d\equiv7\pmod8$ this is impossible.
+
+Clear a common denominator in lowest terms. If it is even, reduction modulo four forces all three numerators even. If it is odd, a sum of three squares cannot equal seven modulo eight.
+
+For all other squarefree $d$, Legendre's three-square theorem gives integer $x,y,z$. In the exceptional class Lagrange's four-square theorem gives integers $a_1,\ldots,a_4$ with $\sum a_j^2=d$~\cite{Squares}. Use the four pairwise anticommuting Hermitian matrices
+\[
+ X\otimes I,\qquad Y\otimes I,\qquad Z\otimes X,\qquad Z\otimes Y
+\]
+where $X,Y,Z$ are the standard qubit Paulis. Their linear combination $J$ with coefficients $a_j$ has $J^2=dI$ and trace zero. In either dimension the trace is zero and $J^2=dI$, so both signs
+of the square root occur. Take a unit eigenvector for $+\sqrt d$ as catalyst.
+
+Choose $\ell$ with $2^\ell\ge d+1$. Stack the success blocks $I,J$ and $2^\ell-d-1$ extra identity failure blocks, multiplying all by $(1+i)^{-\ell}$. This is an isometry over $R$. The same synthesis step as in Proposition~\ref{isom} needs no additional catalyst.
+
+The success probability is $(d+1)/2^\ell$ with the chosen catalyst returned in all cases. If $d+1$ is a power of two there need be no failure block.
+
+Conversely an entry $1/(d+1)$ of the target projector must be integral over $\Z[1/2]$ for deterministic conversion. For a rational number this means that its reduced denominator is a power of two. This proves the corollary.
+\end{proof}
+
+For example $d=2$ permits a trial of success probability $3/4$ with a single borrowed qubit and forbids certainty. The value $d=3$ permits certainty with one borrowed qubit. At $d=7$ certainty needs exactly two. The accompanying table gives integer witnesses and checks the small matrices for squarefree $d$ through $4096$. It does not bound the sizes needed for general targets.
+
+\subhead{Scope}
+The result concerns a chosen pure catalyst and a finite exact circuit. In particular, it does not classify mixed catalysts, noisy operations, general channels with mixed Choi matrices, or deterministic synthesis with a prescribed catalyst.
+
+The Lean proof of necessity on density entries works with the
+finite algebra of Section~\ref{nec}. It permits arbitrary complex
+catalyst coordinates. For the last corollary it also gives the
+denominator obstruction directly from a monic equation, and rules
+out three rational squares by descent when $d\equiv7\pmod8$.
+
+In the proof of sufficiency, \texttt{SplitSquares.extension} takes
+as input a real coordinate isomorphism carrying the order exactly
+to a lattice over $\D$, a trace-one element and the action of this
+order on the register. It constructs the sum of squares and the
+corrected isometry. The proof chooses the correcting polynomial
+by approximating its desired values in split coordinates. The
+theorem \texttt{Catalytic.channel} combines the correction with
+the scaled Choi entries, assuming their simultaneous eigenvalue
+representations. It verifies the reduced channel on matrix units.
+One still needs to construct the split coordinates and the
+representations from the number field data, and to realize the
+isometry by a circuit. Those steps and the full minimum-size
+argument are outside the formal verification.
+
+\section*{Contributions and status}
+zhong, xun zhe chose the topic and guided the project.
+OpenAI Codex developed the proofs, searched for prior results,
+wrote the text and software and executed the checks. These results
+have not received independent human verification or peer review.
+
+\begin{thebibliography}{9}\small
+\bibitem{Field}
+\emph{Exact magic conversion with and without a catalyst}. Companion paper in this collection.
+\bibitem{Amy}
+M. Amy, M. Crawford, A. N. Glaudell, M. L. Macasieb, S. S. Mendelson and N. J. Ross. \href{https://arxiv.org/abs/2305.07720}{Catalytic embeddings of quantum circuits}. 2023.
+\bibitem{Deaconu}
+M. Deaconu. \href{https://arxiv.org/abs/2612.11384v1}{An arithmetic characterization of Clifford-cyclotomic circuits}. 2026. See Corollary~7.3.
+\bibitem{Salez}
+J. Salez. \href{https://arxiv.org/abs/1302.4423}{Every totally real algebraic integer is a tree eigenvalue}. 2013.
+\bibitem{Squares}
+L. Fukshansky. \href{https://www1.claremontmckenna.edu/pages/faculty/lenny/papers/GNT_lecture_notes.pdf}{Geometric number theory}. Lecture notes, Section~3.3. See the three-square and four-square theorems.
+\end{thebibliography}

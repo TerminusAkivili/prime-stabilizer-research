@@ -1,0 +1,40 @@
+\documentclass[11pt]{amsart}
+\input{layout}
+\newtheorem{thm}[theorem]{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\subhead}[1]{\paragraph{#1.}}
+\PaperHeading{Pauli projections and stabilizer rank in composite dimension}%
+  {Pauli projections in composite dimension}{zhong, xun zhe}{December 17, 2026}
+
+\begin{document}
+\begin{abstract}
+A pure nonstabilizer on a finite abelian group can be projected onto
+a nonstabilizer of prime dimension. One copy suffices. A sequence
+of Pauli measurements and logical changes of coordinates implements
+the projection, which also preserves stabilizers in the presence
+of spectator systems.
+
+We give a quantitative version when the exponent of the group divides
+a fixed integer. The rate of exact conversion into cubic phase states,
+measured by an exponential moment of the output count, is bounded
+below by a positive constant times the infidelity to the nearest
+stabilizer. The group order is unrestricted. A stopping argument
+reduces the proof to the case where a single joint outcome has
+positive mass bounded away from zero.
+
+Assuming planar tensor inequalities, we deduce exponential lower
+bounds on exact and approximate stabilizer rank for products of
+pure blocks in any fixed local dimension.
+\end{abstract}
+\MakePaperTitle
+
+\input{body}
+\end{document}
