@@ -1,6 +1,6 @@
 # 稳定子秩与魔态的精确转换
 
-[英文首页](README.md) · [逐项审查](REVIEW.md) · [复现方法](REPRODUCE.md) · [数据字典](DATA.md) · [Lean 逐文件记录](checks/lean.csv)
+[英文首页](README.md) · [逐项审查](REVIEW.md) · [复现方法](REPRODUCE.md) · [数据字典](DATA.md) · [Lean 命题与源码对照](checks/CLAIMS.md) · [逐文件记录](checks/lean.csv)
 
 **2026 年 12 月 17 日，v1.0.0 研究草稿。** 六篇均未经独立人工核验或同行评审。各篇都包含经过 Lean 检查的部分，尚无一篇完成了从物理模型到全部结论的整篇形式化。以下结果是稿件中的主张，使用时应同时阅读条件和验证范围。
 
@@ -40,6 +40,6 @@ python -m pip install -r requirements.txt
 python -B verify.py
 ```
 
-复跑使用 17 项程序。26 份结果表共 21,591 行，另有两份插值输入表。Lean 4.29.1 与 mathlib 版本、38 份生成源码的复查命令及 TeX 构建方法见[复现说明](REPRODUCE.md)。[逐项审查](REVIEW.md)末尾列有相关论文、公开仓库和未解决问题。检索不能证明首创。
+复跑使用 17 项程序。26 份结果表共 21,591 行，另有两份插值输入表。174 个 Lean 源文件均有空目录分批重编记录。合并去重后，依赖检查覆盖 4,224 个定理声明，其中包括编译器自动生成的声明。[命题对照](checks/CLAIMS.md)可展开查看 64 项具体类型。Lean 4.29.1 与 mathlib 版本、38 份生成源码的复查命令及 TeX 构建方法见[复现说明](REPRODUCE.md)。[逐项审查](REVIEW.md)末尾列有相关论文、公开仓库和未解决问题。检索不能证明首创。
 
 **分工**　zhong, xun zhe 负责选题和研究方向指导。OpenAI Codex 承担文献与仓库检索、数学构造和推导、论文写作、程序实现、Lean 证明及运行检查。多次检查可能共有同一个建模错误。本项目没有获得 OpenAI 背书。

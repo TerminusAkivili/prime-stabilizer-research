@@ -1,6 +1,6 @@
 # Stabilizer rank and exact magic-state conversion
 
-[中文导读](README.zh-CN.md) · [Proof audit](REVIEW.md) · [Reproduction](REPRODUCE.md) · [Data dictionary](DATA.md) · [Lean checks](checks/lean.csv)
+[中文导读](README.zh-CN.md) · [Proof audit](REVIEW.md) · [Reproduction](REPRODUCE.md) · [Data dictionary](DATA.md) · [Lean statements](checks/CLAIMS.md) · [Module checks](checks/lean.csv)
 
 **Research drafts for review · 17 December 2026 · v1.0.0.** The rank bounds in the first two papers have explicit external hypotheses. No paper has a complete Lean proof of its full operational statement. The repository contains the arguments, the underlying finite calculations and machine-checked parts of the proofs. There has been no independent human verification or peer review.
 
@@ -38,7 +38,7 @@ The second command checks 26 CSV files with 17 programs. The Lean checks are sep
 python3 -B formal/script/audit_sources.py /path/to/mathlib code formal/lean
 ```
 
-The audit compiles project sources in a new temporary directory, then follows the dependencies of every theorem declaration. A successful run certifies the statements as written in Lean. Read the hypotheses of each statement before using it.
+The audit compiles project sources in a new temporary directory, then follows the dependencies of every theorem declaration. All 174 source modules passed this check in overlapping clean batches. The [statement index](checks/CLAIMS.md) shows 64 selected Lean types and links each to the relevant line of source. A successful run certifies the statements as written in Lean. Read the hypotheses of each statement before using it.
 
 ## Contributions and provenance
 

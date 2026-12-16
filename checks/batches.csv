@@ -1,0 +1,8 @@
+batch,modules,theorem_declarations_including_generated,transitive_axioms,status
+core,70,965,propext Classical.choice Quot.sound,pass
+deep,57,2263,propext Classical.choice Quot.sound,pass
+bridges,18,374,propext Classical.choice Quot.sound,pass
+amplitudes,26,486,propext Classical.choice Quot.sound,pass
+flags,14,573,propext Classical.choice Quot.sound,pass
+reductions,25,472,propext Classical.choice Quot.sound,pass
+decoder,106,2379,propext Classical.choice Quot.sound,pass

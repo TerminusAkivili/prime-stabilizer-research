@@ -2,7 +2,7 @@
 
 **Version 1.0.0, 17 December 2026.** This is a map of the proposed arguments and the limits of the accompanying evidence. The review, including the separate computational passes, was carried out by AI. No independent human referee has certified the results.
 
-A hypothesis in the paper is different from an input to an unfinished formalization. The former is required even to invoke the proposed theorem. The latter may have a proof on paper that still requires mathematical review. A finite search also depends on the argument that reduces the physical problem to that search. These distinctions matter in all six papers.
+A hypothesis in the paper is different from an input to an unfinished formalization. The former is required even to invoke the proposed theorem. The latter may have a proof on paper that still requires mathematical review. A finite search also depends on the argument that reduces the physical problem to that search. These distinctions matter in all six papers. The [statement index](checks/CLAIMS.md) has links to the source and Lean types for 64 selected declarations.
 
 <a id="odd"></a>
 ## 1. Odd primes
@@ -13,7 +13,7 @@ The target is a product of arbitrary pure blocks over one odd prime p. A summand
 
 ### Which geometry enters?
 
-Section 2 uses the [December 11 edition of *Arithmetic tensor geometry*](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf) at revision `d8a83e95`. Here are the three inputs in the order of that section.
+Section 2 uses the [December 11 edition of *Arithmetic tensor geometry*](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf) at revision `d8a83e95`. The title page is dated December 9. The SHA-256 digest of the reference PDF is `532b755b3da3966c6bcca40d8fc0ecbace19c87170c0ee0eb41456185f763a68`. Theorem 1.1 is on page 2, Theorem 4.2 on page 10, Theorem 5.8 on page 16, Theorem 8.3 on page 31 and Theorem A.1 on page 92. Here are the three inputs in the order of Section 2.
 
 1. A nonempty family of ordinary spectral systems on the entire plane, with the local map, tensor product, diagonal and sum laws. The cited sources are the first part of Theorem 1.1 and Theorem 4.2. Ordinary planar theory already provides this ingredient, as explained in [*Euclidean geometry in the asymptotic spectrum of tensors*](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf), Theorems 1.1 and 5.3.
 2. The Gaussian cut formula on finite additive codes, Theorem A.1. The shear price uses this formula.

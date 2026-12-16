@@ -1,0 +1,65 @@
+paper,item,lean_declaration,source,line,scope
+01,1.1,RankTransfer.asymptotic_transfer,code/RankTransfer.lean,164,"Complete instruments, preservation, output estimates and a moment bound are inputs."
+01,1.1,RankTransfer.distance_bound,code/RankTransfer.lean,192,Squared-error consequence of a homogeneous overlap bound.
+01,1.2,CubicBound.conditional_fidelity,code/CubicBound.lean,95,"Requires the plane, finite trials and window in Planar.Scheme at all indicated powers."
+01,1.2,Planar.exact,code/CodeComparison.lean,89,Finite exact price obstruction with specified data.
+01,1.2,Planar.approximate,code/CodeComparison.lean,62,Finite approximation obstruction with correlation and trial data.
+01,1.3,PauliLine.classification,code/PauliLine.lean,186,Equivalence of joint eigenlines and affine quadratic rays.
+01,1.3,Postselect.extraction,code/UniformMenu.lean,37,"Finite unnormalized plans, copy count, safety and a nonzero plan."
+01,1.3,RegisterPath.to_steps,code/RegisterCompile.lean,26,Realization of every recipe in normalized finite-register operations.
+01,1.3,RegisterPath.complete,code/RegisterComplete.lean,36,Completion with rejected vectors on arbitrary pairs of product inputs.
+01,1.3,RegisterPath.isometry,code/RegisterLinear.lean,53,Extension of the inner product identity to joint inputs.
+01,1.3,RegisterPath.on_product,code/RegisterLinear.lean,59,Agreement of that linearization on all product vectors.
+01,1.3,RegisterPath.accounting,code/ExtractionInstrument.lean,58,Total success and rejection mass of a normalized input.
+01,1.3,RegisterPath.normalized_extraction,code/ExtractionInstrument.lean,77,Full constructive statement in the stated register model. The Clifford interpretation of its primitive gates is external.
+01,1.4,RankTransfer.decomposition_copies,code/RankTransfer.lean,104,Tensor-power counting only. Physical rank monotonicity and the cubic bound are also needed.
+01,3.1 and 4.1,Planar.anchor,code/PlanarAnchor.lean,97,Finite obstruction. The rate construction and its asymptotics are external.
+01,4.2,Coherent.mean_square,code/Coherent.lean,141,Mean square with prescribed shift pools and witness phases.
+01,4.2,RootMoments.bound,code/RootMoments.lean,113,General root count in odd characteristic.
+01,Section 4,TiltRepair.threshold,formal/lean/TiltRepair.lean,27,Necessary and sufficient threshold in the scalar sign test.
+01,Section 4,TiltRepair.old_step_fails,formal/lean/TiltRepair.lean,37,Counterexample at a = 1/100 to the earlier unrestricted step.
+01,5.1,AffinePhase.reduce_block,code/BlockReduction.lean,128,Reduction to one nonstabilizer qudit.
+01,5.2,DirectFilter.remove_point,code/RemovingPoint.lean,38,The spectral filtering step for one removed point.
+02,1.1,Primary.incompatible_powers,code/Primary.lean,8,Cyclic prime-power obstruction. Full structural classification is external.
+02,1.1,DistinctPrimes.product,code/DistinctPrimes.lean,114,Separate-prime flat matrix calculation.
+02,5.1,Descent.induction,code/UniformDescent.lean,99,Induction with structural sections and stopped experiment data.
+02,5.1,Descent.uniform_rate,code/CompositeTransfer.lean,31,Quantitative rate from separation and repetition.
+02,5.2,Yields.regroup,code/Yields.lean,142,Record regrouping and rounding.
+02,5.3,PauliMoment.step_fourth,code/PauliStep.lean,60,Moment inequality under the stated incidence identities.
+02,Section 5,Stopping.survives,code/Stopping.lean,179,Finite stopped trees with one-step hypotheses.
+02,6.1,Sector.large_atom,code/LargeAtom.lean,30,Large-atom quantitative alternative.
+02,7.2,Descent.approximation,code/CompositeTransfer.lean,85,Conditional transfer from the supplied rate and instrument data.
+03,1.1,StrangeNoEquator.three_inputs,formal/lean/StrangeNoEquator.lean,58,Full three-input pivot enumeration with complex output tests.
+03,1.1,FourOptimal.fixed_max,formal/lean/FourOptimal.lean,27,Greatest fixed value on the specified four-input representatives.
+03,1.1,FourOptimal.adaptive_max,formal/lean/FourOptimal.lean,36,Greatest adaptive value on the same representatives.
+03,1.1,StrangeBorn.certify,formal/lean/StrangeBorn.lean,92,Exact Born mass and corrected rays in the decoded model.
+03,1.1,StrangeTable.fixed5_optimal,formal/lean/StrangeTable.lean,59,Greatest value on the supplied fixed five-input diagram.
+03,1.1,StrangeTable.adaptive5_optimal,formal/lean/StrangeTable.lean,70,Greatest value on the supplied adaptive five-input diagram.
+03,1.1,StrangeTable.fixed6_optimal,formal/lean/StrangeTable.lean,81,Greatest value on the supplied fixed six-input diagram.
+03,1.1,StrangeTable.adaptive6_optimal,formal/lean/StrangeTable.lean,92,Greatest value on the supplied adaptive six-input diagram.
+03,1.1,StrangeMatch.xi_adaptive_6,formal/lean/StrangeMatch.lean,194,One of eighteen pairings of a witness with a diagram bound.
+03,1.1,StrangeWigner.one_update,formal/lean/StrangeWigner.lean,69,One Wigner update. Full orbit transport is external.
+03,Section 1,StrangePhase.infinite_order,formal/lean/StrangePhase.lean,61,Infinite order with trace 2/7.
+03,5.1,StrangeClassify.classification,formal/lean/StrangeClassify.lean,85,Classification starting in a common flat basis.
+04,1.1,SevenCircuit.witness,formal/lean/SevenCircuit.lean,97,Two explicit arms on arbitrary normalized inputs.
+04,1.1,SevenDecode.ccz,formal/lean/SevenDecode.lean,87,Corrected decoder amplitudes.
+04,1.1,SevenNecessary.projection_to_core,formal/lean/SevenNecessary.lean,35,Core reduction with decoding and projection hypotheses.
+04,1.1,SevenLink.spectrum,formal/lean/SevenLink.lean,22,Derivation of the spectrum test from a decoded leaf.
+04,1.1,SevenLink.rank_three,formal/lean/SevenLink.lean,45,Decoded trials in the rank-three enumeration.
+04,1.1,SevenLink.rank_two,formal/lean/SevenLink.lean,50,Decoded trials in the reduced rank-two enumeration.
+04,1.1,SevenOptimum.rates,formal/lean/SevenOptimum.lean,20,Pointwise optima in the signed flag model. The full circuit reduction remains external.
+04,1.2,SevenPlaced.all_first,formal/lean/SevenPlaced.lean,87,All 119 types with explicit placements.
+04,1.2,SevenOptimum.sharp,formal/lean/SevenOptimum.lean,43,First-choice criterion in the signed flag model.
+05,1.1 and 3.1,FieldReturn.no_catalyst,code/FieldReturn.lean,198,Linear branch model without catalyst.
+05,1.1 and 3.1,FieldReturn.selectable_catalyst,code/FieldReturn.lean,180,Linear branch model with selectable dimension and success-only return.
+05,3.1,FieldReturn.fixed_catalyst,code/FieldReturn.lean,94,Fixed multiplier test for return on success.
+05,4.1,AllOutcomes.fixed_full,code/ReturnCriterion.lean,93,Matrix equivalence over a conjugation-stable number field.
+05,4.1,AllOutcomes.ring_return,code/RingPadding.lean,100,Equivalence for a ring-valued stack with the stated denominator conditions.
+05,Section 6,AllOutcomes.compatible,code/EmbeddingTest.lean,26,Conjugation compatibility from the eigenvector data.
+06,1.1,Deterministic.product_integral,code/Deterministic.lean,56,Necessity of integrality in the finite algebra model.
+06,1.1,Catalytic.channel,code/ChannelLift.lean,39,Channel isometry given simultaneous representatives and splitting data.
+06,3.2,SplitSquares.strict,code/HermitianSquares.lean,49,Hermitian squares with a supplied chart.
+06,4.1,SplitSquares.extension,code/OrderIsometry.lean,41,Isometric extension with chart and order data.
+06,5.1,Catalytic.site_linear,code/CommonVector.lean,74,Placement of individual representations. Their number-theoretic construction remains external.
+06,6.1,Deterministic.deterministic_entry,code/Denominator.lean,47,Prime-power denominator obstruction.
+06,6.1,Deterministic.obstruction,code/ThreeSquares.lean,34,Rational three-square obstruction. Sufficiency and minimum size in general use additional results.
