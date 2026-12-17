@@ -1,0 +1,290 @@
+Planar.pure_products {p : ℕ} [Fact (Nat.Prime p)] {Ω : Type} [Nonempty Ω] (S : Ω → Planar.Spectrum)
+  (corr : Planar.WireCorrelation (Planar.rectangles S)) (odd : 2 ≠ 0) :
+  ∃ c,
+    0 < c ∧
+      ∀ (I : Type) [inst : Fintype I] (V : I → Type) [inst_1 : (i : I) → AddCommGroup (V i)]
+        [inst_2 : (i : I) → Module (ZMod p) (V i)] [inst_3 : (i : I) → Fintype (V i)] (u : (i : I) → V i → ℂ),
+        (∀ (i : I), RankTransfer.mass (u i) = 1) →
+          (∀ (v : ((i : I) → V i) → ℂ),
+              v ≠ 0 →
+                Weyl.fidelity (Fidelity.joint u) v ≤ ↑(Weyl.rank p v) * Real.exp (-(c * ∑ i, Weyl.distance p (u i)))) ∧
+            ∀ (ε : ℝ),
+              0 ≤ ε →
+                ε < 1 →
+                  (1 - ε ^ 2) * Real.exp (c * ∑ i, Weyl.distance p (u i)) ≤ ↑(Weyl.approxRank p ε (Fidelity.joint u))
+Planar.cubic_fidelity {p : ℕ} [Fact (Nat.Prime p)] {Ω : Type} [Nonempty Ω] (S : Ω → Planar.Spectrum)
+  (corr : Planar.WireCorrelation (Planar.rectangles S)) (graph : Planar.Graphs S p) (odd : 2 ≠ 0) (n : ℕ)
+  (v : (Fin n → Postselect.Triple p) → ℂ) (hv : v ≠ 0) :
+  Weyl.fidelity (RankTransfer.copies n (Planar.cubicUnit p)) v ≤ ↑(Weyl.rank p v) * 2 ^ (-(Planar.approxBits p * ↑n))
+Planar.cubic_three {n : ℕ} {Ω : Type} [Nonempty Ω] (S : Ω → Planar.Spectrum)
+  (corr : Planar.WireCorrelation (Planar.rectangles S)) (graph : Planar.Graphs S 3)
+  (v : (Fin n → Postselect.Triple 3) → ℂ) (hv : v ≠ 0) :
+  Weyl.fidelity (RankTransfer.copies n (Planar.cubicUnit 3)) v ≤ ↑(Weyl.rank 3 v) * 2 ^ (-(7 / 1000 * ↑n))
+Planar.exact_rank {p : ℕ} [Fact (Nat.Prime p)] {Ω : Type} [Nonempty Ω] (S : Ω → Planar.Spectrum)
+  (graph : Planar.Graphs S p) (odd : 2 ≠ 0) (n : ℕ) :
+  2 ^ (↑n * Planar.exactBits p) ≤ ↑(Weyl.rank p (RankTransfer.copies n (Planar.cubicUnit p)))
+def Planar.approxBits : ℕ → ℝ :=
+fun p => max (1 / (64 * ↑p)) (1 / 200)
+def Planar.exactBits : ℕ → ℝ :=
+fun p => max (1 / (10 * ↑p)) (1 / 100)
+RegisterPath.normalized_extraction {p : ℕ} [Fact (Nat.Prime p)] {V : Type} [AddCommGroup V] [Module (ZMod p) V]
+  [Fintype V] (odd : p ≠ 2) :
+  ∃ M,
+    (∀ (s : Postselect.Plan p V) (f : V → ℂ),
+        ∃ a, ∀ (z : Postselect.Triple p), RegisterPath.kept M s f z = a * Postselect.cubic z) ∧
+      (∀ (f : V → ℂ),
+          RankTransfer.mass f = 1 →
+            ¬PauliLine.Ray p f → 0 < RegisterPath.probability M f ∧ RegisterPath.probability M f ≤ 1) ∧
+        ∀ (S : Set (V → ℂ)),
+          IsCompact S →
+            (∀ f ∈ S, RankTransfer.mass f = 1 ∧ ¬PauliLine.Ray p f) →
+              ∃ q, 0 < q ∧ q ≤ 1 ∧ ∀ f ∈ S, q ≤ RegisterPath.probability M f
+@[reducible] def RegisterPath.count : ℕ → ℕ :=
+fun p => 2 * p ^ 2 * (p - 2)
+Planar.exact_from_cubics {p : ℕ} [Fact (Nat.Prime p)] {I : Type} [Fintype I] {V : I → Type}
+  [(i : I) → AddCommGroup (V i)] [(i : I) → Module (ZMod p) (V i)] [(i : I) → Fintype (V i)] {δ : ℝ} (odd : 2 ≠ 0)
+  (h : ∀ (n : ℕ), Planar.ExactCubic p n δ) (u : (i : I) → V i → ℂ) (hu : ∀ (i : I), RankTransfer.mass (u i) = 1) :
+  Real.exp (↑(Weyl.magicCount p u) / ↑(RegisterPath.count p) * δ) ≤ ↑(Weyl.rank p (Fidelity.joint u))
+Planar.exact_products {p : ℕ} [Fact (Nat.Prime p)] {Ω : Type} [Nonempty Ω] (S : Ω → Planar.Spectrum) {I : Type}
+  [Fintype I] {V : I → Type} [(i : I) → AddCommGroup (V i)] [(i : I) → Module (ZMod p) (V i)] [(i : I) → Fintype (V i)]
+  (graph : Planar.Graphs S p) (odd : 2 ≠ 0) (u : (i : I) → V i → ℂ) (hu : ∀ (i : I), RankTransfer.mass (u i) = 1) :
+  2 ^ (↑(Weyl.magicCount p u) / ↑(RegisterPath.count p) * Planar.exactBits p) ≤ ↑(Weyl.rank p (Fidelity.joint u))
+PrimeWitness.shear_law.{u_1} {K : Type u_1} [Field K] (s t : K) (v : K × K) :
+  PrimeWitness.shear t (PrimeWitness.shear s v) = PrimeWitness.shear (t + s) v
+Planar.shear_price_eq {F : Type} [Field F] [Fintype F] {u : Planar.Corner} {r : Planar.FourChart u}
+  (graph : Planar.GraphRule r F) (two : 2 ≠ 0) (t : F) :
+  r.val (Planar.site (Planar.permK (Planar.shearMap t))) =
+    Real.exp ((if Planar.special t then 2 + 2 * u.y else 4) * Planar.dim F / u.wid)
+Planar.shear_criterion {p n : ℕ} [Fact (Nat.Prime p)] {Ω : Type} [Nonempty Ω] (S : Ω → Planar.Spectrum)
+  {x u v : Planar.Corner} {rate r a s β : ℝ} (corr : Planar.WireCorrelation (Planar.rectangles S))
+  (graph : Planar.Graphs S p) (odd : 2 ≠ 0) (hn : 0 < n) (frac : Planar.IntegralRate a) (ha : 0 < a) (hs : 0 < s)
+  (hβ : s < β) (hβ' : β < 1) (hr : 0 < r) (err : r < Planar.Entropy.exponent (2 / ↑p) a s)
+  (cost :
+    r + (2 * Real.log ↑p + r) * x.loss u / (u.x + u.y) <
+      Planar.decay (2 / ↑p) (Planar.Entropy.second s β (Planar.shearSaving u (Real.log ↑p))))
+  (src : (1 + v.x) * (1 + a) * rate * Real.log 2 < (1 - v.x) * r - (2 * Real.log ↑p + r) * x.loss v) :
+  Planar.CubicEstimate p n (rate * Real.log 2)
+Planar.cubic_in_bits {p n : ℕ} [Fact (Nat.Prime p)] (odd : 2 ≠ 0) {r : ℝ}
+  (h : ∀ (m : ℕ), 0 < m → Planar.CubicEstimate p m (r * Real.log 2)) (v : (Fin n → Postselect.Triple p) → ℂ)
+  (hv : v ≠ 0) : Weyl.fidelity (RankTransfer.copies n (Planar.cubicUnit p)) v ≤ ↑(Weyl.rank p v) * 2 ^ (-(r * ↑n))
+Planar.grouped_supports {p m b h : ℕ} [Fact (Nat.Prime p)] {u : Planar.Corner} {J : Type} [Fintype J] {s β : ℝ}
+  (r : Planar.FourChart u) (graph : Planar.GraphRule r (ZMod p)) (hs : 0 < s) (hβ : s < β) (ht : β < 1)
+  (T : Planar.Phases (Planar.Word Unit (Planar.Label p) m b) J 0) (y : Planar.Word Unit (Planar.Label p) m b → ℂ)
+  (j : Planar.Design.Draw (ZMod p) Unit Unit J m b h) (k : Planar.Controls (ZMod p) h) (hk : k ≠ 0) :
+  have D := Planar.Design.byDiff (ZMod p) h m;
+  r.val (Planar.pack (∑ e ∈ D.zone (Planar.one p) j s k, D.chunk (Planar.one p) (Planar.simpleGate p) T y j k e)) ≤
+    Real.exp (Planar.wireLog (ZMod p) (Planar.Controls (ZMod p) h) m / u.wid) *
+      ((↑m + 1) *
+        Real.exp (-Planar.Entropy.second s β (Planar.shearSaving u (Planar.dim (ZMod p))) * ↑(D.S j.1 k).card))
+Planar.omitted_shears {p m b h : ℕ} [Fact (Nat.Prime p)] {J : Type} [Fintype J] {s : ℝ} [Nonempty J]
+  [Nonempty (Planar.Slots Unit m b)] {a : ℝ} (ha : 0 ≤ a) (hm : 0 < m) (hb : b = ⌊↑m * a⌋₊) (hs : 0 ≤ s)
+  (c : Planar.Code (ZMod p) h m) (T : Planar.Phases (Planar.Word Unit (Planar.Label p) m b) J 0)
+  (y : Planar.Word Unit (Planar.Label p) m b → ℂ) (hy : y 0 = 1)
+  (close : RankTransfer.distanceSq y (Amplification.delta 0) ≤ 1 / 100) :
+  have G := Planar.program (Planar.one p) (Planar.simpleGate p);
+  have I := Planar.wire (Planar.Controls (ZMod p) h) (Planar.Data (ZMod p) m);
+  (Finset.univ.expect fun t =>
+      Finset.univ.expect fun a' =>
+        Finset.univ.expect fun j =>
+          RankTransfer.distanceSq I
+            (Planar.side G T y (c, t, a', j) -
+              Planar.remove (Planar.one p) G T y s (Planar.Design.byDiff (ZMod p) h m).marks (c, t, a', j))) ≤
+    RankTransfer.mass I *
+      ((101 / 100) ^ 2 - 1 +
+        (101 / 100) ^ 2 *
+          (Planar.prefactor (Fintype.card (Planar.Slots Unit m b)) (Fintype.card (Planar.Label p)) ^ 2 * Real.exp s *
+            ∑ k ∈ Finset.univ.erase 0, Planar.tail m a s (Planar.shears c k).card))
+Planar.discarded_terms {K E C Z Q X J : Type} {m b : ℕ} [Fintype K] [DecidableEq K] [Fintype E] [DecidableEq E] [Zero E]
+  [Fintype Z] [Fintype Q] [Fintype X] [Fintype J] [Nonempty (Planar.Slots K m b)] {s : Planar.Schedule K E}
+  {G : Planar.Machine K E C Z Q X m b} {A l : ℝ} [AddCommGroup Q] [Nonempty J] (aG : Planar.Action s G) (ha : 0 ≤ A)
+  (hm : 0 < m) (hb : b = ⌊↑m * A⌋₊) (good : s.Balanced (↑b / ↑m) (↑b / ↑m)) (hl : 0 ≤ l) (U : C → Q → Finset (Fin m))
+  (c : C) (T : Planar.Phases (Planar.Word K E m b) J 0) (y : Planar.Word K E m b → ℂ) (hy : y 0 = 1)
+  (close : RankTransfer.distanceSq y (Amplification.delta 0) ≤ 1 / 100) :
+  (Finset.univ.expect fun t =>
+      Finset.univ.expect fun a =>
+        Finset.univ.expect fun j =>
+          RankTransfer.distanceSq (Planar.wire Q X)
+            (Planar.side G T y (c, t, a, j) - Planar.remove s G T y l (Planar.viaDiff U) (c, t, a, j))) ≤
+    RankTransfer.mass (Planar.wire Q X) *
+      ((101 / 100) ^ 2 - 1 +
+        (101 / 100) ^ 2 *
+          (Planar.prefactor (Fintype.card (Planar.Slots K m b)) (Fintype.card E) ^ 2 * Real.exp l *
+            ∑ k ∈ Finset.univ.erase 0, Planar.tail m A l (U c k).card))
+Planar.residue_fidelity {p n : ℕ} [Fact (Nat.Prime p)] {Ω : Type} [Nonempty Ω] (S : Ω → Planar.Spectrum)
+  (corr : Planar.WireCorrelation (Planar.rectangles S)) (odd : 2 ≠ 0) (v : (Fin n → Postselect.Triple p) → ℂ)
+  (hv : v ≠ 0) :
+  Weyl.fidelity (RankTransfer.copies n (Planar.cubicUnit p)) v ≤ ↑(Weyl.rank p v) * 2 ^ (-(22 / 10000 * ↑n))
+Planar.residue_rank {p : ℕ} [Fact (Nat.Prime p)] {Ω : Type} [Nonempty Ω] (S : Ω → Planar.Spectrum) (odd : 2 ≠ 0)
+  (n : ℕ) : 2 ^ (↑n / 100) ≤ ↑(Weyl.rank p (RankTransfer.copies n (Planar.cubicUnit p)))
+Planar.residue_criterion {p n : ℕ} [Fact (Nat.Prime p)] {Ω : Type} [Nonempty Ω] (S : Ω → Planar.Spectrum)
+  {x u v : Planar.Corner} {rate r a s β : ℝ} (corr : Planar.WireCorrelation (Planar.rectangles S)) (odd : 2 ≠ 0)
+  (hn : 0 < n) (frac : Planar.IntegralRate (5 * a)) (ha : 1 / 35 ≤ a) (hs : 0 < s) (hβ : s < β) (hβ' : β < 1)
+  (hr : 0 < r) (err : r < Planar.Entropy.exponent (Planar.coin ↑p) (ResidueProgram.tilt a) s)
+  (cost :
+    Planar.Design.multiple u * r + (2 * Real.log ↑p + r) * x.loss u / (u.x + u.y) <
+      Planar.decay (Planar.coin ↑p) (Planar.Entropy.second s β (Planar.swapSaving u (Real.log ↑p))))
+  (src : 5 * (1 + v.x) * (1 + a) * rate * Real.log 2 < (1 - v.x) * r - (2 * Real.log ↑p + r) * x.loss v) :
+  Planar.CubicEstimate p n (rate * Real.log 2)
+Planar.Switch.valid {p : ℕ} [Fact (Nat.Prime p)] (two : 2 ≠ 0) (odd : ringChar (ZMod p) ≠ 2) {d : ZMod p}
+  (hd : ¬IsSquare d) : Planar.Valid (Planar.five p) (Planar.Switch.gate d) (Planar.change d)
+Planar.common_fidelity {p n : ℕ} [Fact (Nat.Prime p)] {Ω : Type} [Nonempty Ω] (S : Ω → Planar.Spectrum)
+  (corr : Planar.WireCorrelation (Planar.rectangles S)) (graph : Planar.Graphs S p) (odd : 2 ≠ 0)
+  (v : (Fin n → Postselect.Triple p) → ℂ) (hv : v ≠ 0) :
+  Weyl.fidelity (RankTransfer.copies n (Planar.cubicUnit p)) v ≤ ↑(Weyl.rank p v) * 2 ^ (-(1 / 200 * ↑n))
+AffinePhase.reduce_block {p : ℕ} [Fact (Nat.Prime p)] {V : Type} [AddCommGroup V] [Module (ZMod p) V] (odd : 2 ≠ 0)
+  (f : V → ℂ) (hn : f ≠ 0) (hm : ¬AffinePhase.Stabilizer p f) :
+  ∃ i, Chirp.Magic ZMod.stdAddChar (AffinePhase.project f i)
+PauliLine.of_ray {p : ℕ} [Fact (Nat.Prime p)] {V : Type} [AddCommGroup V] [Module (ZMod p) V] (odd : 2 ≠ 0) {f : V → ℂ}
+  (ray : PauliLine.Ray p f) : AffinePhase.Stabilizer p f
+PauliLine.to_ray {p : ℕ} [Fact (Nat.Prime p)] {V : Type} [AddCommGroup V] [Module (ZMod p) V] {f : V → ℂ}
+  (h : AffinePhase.Stabilizer p f) : PauliLine.Ray p f
+DirectFilter.remove_point {p : ℕ} [Fact (Nat.Prime p)] (χ : AddChar (ZMod p) ℂ) (prim : χ.IsPrimitive) (odd : p ≠ 2)
+  (f : ZMod p → ℂ) (large : p < 2 * (DirectFilter.support f).card) (hn : PrimeFourier.NonPauli χ f) (r : ZMod p)
+  (hr : r ≠ 0) (hr' : r ≠ 1) :
+  ∃ k t,
+    k ≠ 0 ∧ DirectFilter.test χ f r k t 0 ≠ 0 ∧ DirectFilter.test χ f r k t 1 ≠ 0 ∧ DirectFilter.test χ f r k t r = 0
+DirectFilter.reject {p : ℕ} [Fact (Nat.Prime p)] (χ : AddChar (ZMod p) ℂ) (prim : χ.IsPrimitive) (f : ZMod p → ℂ)
+  (r k : ZMod p) (hk : k ≠ 0) (t : ZMod p → ZMod p) : DirectFilter.test χ f r k t r = 0
+Weyl.compare {p : ℕ} [Fact (Nat.Prime p)] {X : Type} [AddCommGroup X] [Module (ZMod p) X] [Fintype X] {f : X → ℂ}
+  (odd : 2 ≠ 0) (hf : RankTransfer.mass f = 1) : Weyl.gap p * Weyl.distance p f ≤ 1 - Weyl.alpha p f
+Weyl.alpha_eq_one {p : ℕ} [Fact (Nat.Prime p)] {X : Type} [AddCommGroup X] [Module (ZMod p) X] [Fintype X] {f : X → ℂ}
+  (odd : 2 ≠ 0) (hf : RankTransfer.mass f = 1) : Weyl.alpha p f = 1 ↔ PauliLine.Ray p f
+Weyl.compression {p : ℕ} [Fact (Nat.Prime p)] (odd : 2 ≠ 0) :
+  ∃ N,
+    1 ≤ N ∧
+      ∀ (n : ℕ),
+        ∃ m ≤ N,
+          ∃ J x K,
+            Fidelity.Gate p K ∧
+              ∀ (f : Weyl.Register p n → ℂ),
+                RankTransfer.mass f = 1 → Weyl.alpha p f ≤ 1 / 2 → 1 / 6 ≤ ∑ j, Weyl.retained p (Fidelity.act (K j) f)
+Qutrit.strange_rank {Ω : Type} [Nonempty Ω] (S : Ω → Planar.Spectrum)
+  (corr : Planar.WireCorrelation (Planar.rectangles S)) (graph : Planar.Graphs S 3) (n : ℕ) (ε : ℝ) (hε : 0 ≤ ε)
+  (he : ε < 1) : (1 - ε ^ 2) * 2 ^ (874 / 1000000 * ↑n) ≤ ↑(Weyl.approxRank 3 ε (RankTransfer.copies n Qutrit.strange))
+AbelPauli.one_copy_full (X : Type) [AddCommGroup X] [Fintype X] :
+  ∃ M,
+    (∀ (i : M.I), ↑(M.prime i) ∣ Fintype.card X ∧ AbelPauli.Safe (M.branch i)) ∧
+      ∀ (f : X → ℂ),
+        RankTransfer.mass f = 1 →
+          ¬AbelPauli.Ray f →
+            ∃ i,
+              0 < RankTransfer.mass ((M.branch i) f) ∧
+                RankTransfer.mass ((M.branch i) f) ≤ 1 ∧ ¬AbelPauli.Ray ((M.branch i) f)
+AbelPauli.Route.safe {X : Type} [AddCommGroup X] [Fintype X] {p : Nat.Primes} {A : (X → ℂ) →ₗ[ℂ] ZMod ↑p → ℂ}
+  (h : AbelPauli.Route p A) : AbelPauli.Safe A
+AbelPauli.Route.power {X : Type} [AddCommGroup X] [Fintype X] {p : Nat.Primes} {A : (X → ℂ) →ₗ[ℂ] ZMod ↑p → ℂ}
+  (h : AbelPauli.Route p A) (d : ℕ) (e : ∀ (x : X), d • x = 0) : ↑p ∣ d
+AbelPauli.one_copy (X : Type) [AddCommGroup X] [Fintype X] : Nonempty (AbelPauli.Menu X)
+AbelPauli.physical_conversion {d : ℕ} {γ : ℝ} (hd : 2 ≤ d) (hg : 0 < γ) :
+  ∃ c,
+    0 < c ∧
+      ∀ (X : Type) [inst : AddCommGroup X] [inst_1 : Fintype X],
+        (∀ (x : X), d • x = 0) →
+          ∀ (f : X → ℂ), RankTransfer.mass f = 1 → c * AbelPauli.dist f ≤ sSup (AbelPauli.values d γ f)
+AbelPauli.scores_eq {X : Type} [AddCommGroup X] [Fintype X] {f : X → ℂ} {d : ℕ} {γ : ℝ} (hg : 0 < γ)
+  (hf : RankTransfer.mass f = 1) : AbelPauli.scores d γ f = AbelPauli.values d γ f
+AbelPauli.can_iff {X : Type} [AddCommGroup X] [Fintype X] {f : X → ℂ} {d n : ℕ} {γ a : ℝ} :
+  AbelPauli.Can d γ f n a ↔ Nonempty (AbelPauli.Protocol d γ f n a)
+AbelPauli.uniform_conversion {d : ℕ} {γ : ℝ} (hd : 2 ≤ d) (hg : 0 < γ) :
+  ∃ c,
+    0 < c ∧
+      ∀ (X : Type) [inst : AddCommGroup X] [inst_1 : Fintype X],
+        (∀ (x : X), d • x = 0) → ∀ (f : X → ℂ), RankTransfer.mass f = 1 → c * AbelPauli.dist f ≤ AbelPauli.rate d γ f
+AbelPauli.Channel.records {X : Type} [AddCommGroup X] [Fintype X] {f : X → ℂ} {γ : ℝ} {J : Type} [Fintype J]
+  {V : J → Type} [(j : J) → Fintype (V j)] [(j : J) → AddCommGroup (V j)] {t : ℕ}
+  (D : AbelPauli.Channel (Fin t → X) J V) (d : ℕ) (hg : 0 < γ) (hf : RankTransfer.mass f = 1) (ht : 0 < t) :
+  -Real.log
+        (∑ j, D.prob (RankTransfer.copies t f) j * Real.exp (-AbelPauli.rate d γ (D.out (RankTransfer.copies t f) j))) ≤
+    ↑t * AbelPauli.rate d γ f
+AbelPauli.Channel.mean {X : Type} [AddCommGroup X] [Fintype X] {f : X → ℂ} {γ : ℝ} {J : Type} [Fintype J] {V : J → Type}
+  [(j : J) → Fintype (V j)] [(j : J) → AddCommGroup (V j)] {t : ℕ} (D : AbelPauli.Channel (Fin t → X) J V) (d : ℕ)
+  (hg : 0 < γ) (hf : RankTransfer.mass f = 1) (ht : 0 < t) :
+  (1 - Real.exp (-γ)) *
+      ∑ j, D.prob (RankTransfer.copies t f) j * AbelPauli.rate d γ (D.out (RankTransfer.copies t f) j) ≤
+    γ * (↑t * AbelPauli.rate d γ f)
+AbelPauli.Draw.one_measurement {X : Type} [AddCommGroup X] [Fintype X] {H : AddSubgroup (AbelPauli.Label X)} {p : ℕ}
+  [Fact (Nat.Prime p)] (hp : ∀ (x : ↥H), p • x = 0) (l : AbelPauli.Lift H) (f : X → ℂ) (hf : RankTransfer.mass f = 1)
+  (hn : p ≤ Fintype.card ↥H) :
+  have m := ↑(Fintype.card (AbelPauli.Draw.SampleSpace H p));
+  (∑ r, AbelPauli.Draw.likelihood hp l f r) / m = 1 ∧
+    (∑ r, (AbelPauli.Draw.likelihood hp l f r - 1) ^ 2) / m ≤ (↑p - 1) * l.A f ∧
+      (∑ r, AbelPauli.Draw.likelihood hp l f r ^ 4 * AbelPauli.statistic (AbelPauli.Draw.branch hp l f r.1 r.2)) / m ≤
+        AbelPauli.alpha f + AbelPauli.fourthCost p * l.A f
+AbelPauli.Draw.logical {X : Type} [AddCommGroup X] [Fintype X] {H : AddSubgroup (AbelPauli.Label X)} {p : ℕ}
+  [Fact (Nat.Prime p)] (hp : ∀ (x : ↥H), p • x = 0) (l : AbelPauli.Lift H) (f : X → ℂ) (i : AbelPauli.Draw H)
+  (s : ZMod p) :
+  AbelPauli.Draw.branch hp l f i s = 0 ∨
+    ∃ a x,
+      (a.encode x) ((a.decode x) f) = AbelPauli.Draw.branch hp l f i s ∧
+        RankTransfer.mass ((a.decode x) f) = AbelPauli.Draw.prob hp l f (i, s) ∧
+          AbelPauli.alpha (AbelPauli.pure ((a.decode x) f)) = AbelPauli.statistic (AbelPauli.Draw.branch hp l f i s) ∧
+            p * Fintype.card ↥a.site = Fintype.card X
+AbelPauli.Draw.variance_exact {X : Type} [AddCommGroup X] [Fintype X] {H : AddSubgroup (AbelPauli.Label X)} {p : ℕ}
+  [Fact (Nat.Prime p)] (hp : ∀ (x : ↥H), p • x = 0) (l : AbelPauli.Lift H) (f : X → ℂ) (hf : RankTransfer.mass f = 1) :
+  ∑ r, (AbelPauli.Draw.likelihood hp l f r - 1) ^ 2 = ↑p * (↑p - 1) * (↑(Fintype.card ↥H) * l.A f - 1)
+AbelPauli.push_alpha {X : Type} [AddCommGroup X] [Fintype X] (S : AddSubgroup X) (z : X) (g : ↥S → ℂ) :
+  AbelPauli.alpha ((AbelPauli.push S.subtype z) g) = AbelPauli.alpha g
+AbelPauli.large_sector {d n p : ℕ} {γ a : ℝ} (hd : 2 ≤ d) (hg : 0 < γ) (hp : 0 < p) (b : ℕ) (ha : 0 < a) (ha1 : a ≤ 1)
+  (rec : ∀ (k : ℕ), Descent.Separated (AbelPauli.family hd hg n k)) {ε : ℝ} (he : 0 < ε) :
+  ∃ c,
+    0 < c ∧
+      ∀ (X Y : Type) [inst : AddCommGroup X] [inst_1 : Fintype X] [inst_2 : AddCommGroup Y] [Fintype Y] (s : X →+ Y),
+        AbelPauli.Reading s n p b →
+          (∀ (x : X), d • x = 0) →
+            ∀ (f : X → ℂ),
+              RankTransfer.mass f = 1 →
+                (∃ i, 2 * a ≤ AbelPauli.prob (⇑s) f i) → ε ≤ 1 - AbelPauli.alpha f → c ≤ AbelPauli.rate d γ f
+AbelPauli.make_tests.{u_1} {X Y : Type} [AddCommGroup X] [Fintype X] [AddCommGroup Y] [Fintype Y] {f : X → ℂ}
+  {n p b d : ℕ} {a γ : ℝ} {s : X →+ Y} (hd : 2 ≤ d) (hg : 0 < γ) (hp : 0 < p) (h : AbelPauli.Reading s n p b)
+  (hx : ∀ (x : X), d • x = 0) (hf : RankTransfer.mass f = 1) (ha : 0 < a) {i : Y} (hi : 2 * a ≤ AbelPauli.prob (⇑s) f i)
+  (U : Descent.Family) (v : U.S) (ed : U.dist v = AbelPauli.dist f) (er : U.rate v = AbelPauli.rate d γ f) :
+  Nonempty
+    (Descent.Sections U (AbelPauli.family hd hg n (AbelPauli.allowance p b a)) v (AbelPauli.law (⇑s) hf) i a
+      (AbelPauli.overhead γ))
+def AbelPauli.ExactInput : ℕ → Prop :=
+fun d =>
+  ∀ (q : AbelPauli.Divisor d) (n : ℕ), 2 ^ (↑n / 200) ≤ ↑(AbelPauli.rank (RankTransfer.copies n (Planar.cubicUnit ↑q)))
+AbelPauli.exact_products {I : Type} [Fintype I] {d : ℕ} (hd : 2 ≤ d) (anchor : AbelPauli.ExactInput d) {V : I → Type}
+  [(i : I) → AddCommGroup (V i)] [(i : I) → Fintype (V i)] (h : ∀ (i : I) (x : V i), d • x = 0) (u : (i : I) → V i → ℂ)
+  (hu : ∀ (i : I), RankTransfer.mass (u i) = 1) :
+  2 ^ (↑(AbelPauli.nonfree u) / (200 * ↑(AbelPauli.parts d) * ↑(AbelPauli.topCopies d))) ≤
+    ↑(AbelPauli.rank (Fidelity.joint u))
+AbelPauli.exact_from_residue {d : ℕ} {Ω : Type} [Nonempty Ω] (S : Ω → Planar.Spectrum)
+  (binary : 2 ∣ d → ∀ (n : ℕ), 2 ^ (↑n / 200) ≤ ↑(AbelPauli.rank (RankTransfer.copies n (Planar.cubicUnit 2)))) :
+  AbelPauli.ExactInput d
+AbelPauli.odd_exact {d : ℕ} {Ω : Type} [Nonempty Ω] (S : Ω → Planar.Spectrum) (odd : ¬2 ∣ d) : AbelPauli.ExactInput d
+def AbelPauli.ApproxInput : ℕ → Prop :=
+fun d =>
+  ∀ (q : AbelPauli.Divisor d) (n : ℕ) (v : (Fin n → Postselect.Triple ↑q) → ℂ),
+    v ≠ 0 → Weyl.fidelity (RankTransfer.copies n (Planar.cubicUnit ↑q)) v ≤ ↑(AbelPauli.rank v) * 2 ^ (-(↑n / 5000))
+def AbelPauli.ProductEstimates : ℕ → ℝ → Prop :=
+fun d c =>
+  ∀ (I : Type) [inst : Fintype I] (V : I → Type) [inst_1 : (i : I) → AddCommGroup (V i)]
+    [inst_2 : (i : I) → Fintype (V i)],
+    (∀ (i : I) (x : V i), d • x = 0) →
+      ∀ (u : (i : I) → V i → ℂ),
+        (∀ (i : I), RankTransfer.mass (u i) = 1) →
+          (∀ (v : ((i : I) → V i) → ℂ),
+              v ≠ 0 →
+                Weyl.fidelity (Fidelity.joint u) v ≤
+                  ↑(AbelPauli.rank v) * Real.exp (-(c * ∑ i, AbelPauli.dist (u i)))) ∧
+            ∀ (ε : ℝ),
+              0 ≤ ε →
+                ε < 1 →
+                  (∀ (v : ((i : I) → V i) → ℂ),
+                      RankTransfer.distanceSq (Fidelity.joint u) v ≤ ε ^ 2 →
+                        (1 - ε ^ 2) * Real.exp (c * ∑ i, AbelPauli.dist (u i)) ≤ ↑(AbelPauli.rank v)) ∧
+                    (1 - ε ^ 2) * Real.exp (c * ∑ i, AbelPauli.dist (u i)) ≤
+                      ↑(AbelPauli.approxRank ε (Fidelity.joint u))
+AbelPauli.approx_products {d : ℕ} (hd : 2 ≤ d) (anchor : AbelPauli.ApproxInput d) :
+  ∃ c, 0 < c ∧ AbelPauli.ProductEstimates d c
+AbelPauli.approx_from_residue {d : ℕ} {Ω : Type} [Nonempty Ω] (S : Ω → Planar.Spectrum)
+  (corr : Planar.WireCorrelation (Planar.rectangles S))
+  (binary :
+    2 ∣ d →
+      ∀ (n : ℕ) (v : (Fin n → Postselect.Triple 2) → ℂ),
+        v ≠ 0 →
+          Weyl.fidelity (RankTransfer.copies n (Planar.cubicUnit 2)) v ≤ ↑(AbelPauli.rank v) * 2 ^ (-(↑n / 5000))) :
+  AbelPauli.ApproxInput d
+AbelPauli.odd_approx {d : ℕ} {Ω : Type} [Nonempty Ω] (S : Ω → Planar.Spectrum)
+  (corr : Planar.WireCorrelation (Planar.rectangles S)) (odd : ¬2 ∣ d) : AbelPauli.ApproxInput d

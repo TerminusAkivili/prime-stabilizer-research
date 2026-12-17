@@ -12,27 +12,27 @@
 \newcommand{\norm}[1]{\lVert#1\rVert}
 \newcommand{\subhead}[1]{\paragraph{#1.}}
 \PaperHeading{Pauli projections and stabilizer rank in composite dimension}%
-  {Pauli projections in composite dimension}{zhong, xun zhe}{December 17, 2026}
+  {Pauli projections in composite dimension}{zhong, xun zhe}{December 17, 2026\quad (v1.1.0)}
 
 \begin{document}
 \begin{abstract}
-A pure nonstabilizer on a finite abelian group can be projected onto
-a nonstabilizer of prime dimension. One copy suffices. A sequence
-of Pauli measurements and logical changes of coordinates implements
-the projection, which also preserves stabilizers in the presence
-of spectator systems.
+Let $G$ be a finite abelian group. From one copy of any pure
+nonstabilizer on $\mathbb C^G$, a sequence of Pauli measurements
+can leave a nonstabilizer on a register of prime dimension. A finite
+list of sequences suffices for each $G$. Both the successful
+sequence and the prime can depend on the state.
 
-We give a quantitative version when the exponent of the group divides
-a fixed integer. The rate of exact conversion into cubic phase states,
-measured by an exponential moment of the output count, is bounded
-below by a positive constant times the infidelity to the nearest
-stabilizer. The group order is unrestricted. A stopping argument
-reduces the proof to the case where a single joint outcome has
-positive mass bounded away from zero.
+A single successful outcome may have very small probability.
+We therefore study the exponential moment of the number of cubic
+phase states obtained from many copies. If $dG=0$, the resulting
+conversion rate is bounded below by a positive constant times the
+infidelity to the nearest stabilizer. At fixed discount the constant
+depends only on $d$, even as $|G|$ tends to infinity.
 
-Assuming planar tensor inequalities, we deduce exponential lower
-bounds on exact and approximate stabilizer rank for products of
-pure blocks in any fixed local dimension.
+Neither result requires tensor geometry. Given separate rank
+estimates for cubic states at the primes dividing $d$, we deduce
+exact and approximate stabilizer rank bounds for products of pure
+states. The Lean proofs retain these inputs explicitly.
 \end{abstract}
 \MakePaperTitle
 

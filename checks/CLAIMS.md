@@ -1,8 +1,10 @@
-# From a paper statement to its Lean declaration
+# Selected intermediate results from v1.0.0
 
 [Proof audit](../REVIEW.md) · [Machine-readable index](claims.csv) · [Module checks](lean.csv)
 
-These are 64 selected declarations from the released sources. Each link points to a proof. Expand a type to see the output of Lean 4.29.1 `#check` with its default pretty-printer. Follow the definitions in the linked source for implicit parameters, conventions and the contents of structures. The item numbers refer to the individual papers. Several rows can account for different steps of one theorem. A row may cover only a lemma used in a longer argument.
+For the revised papers use [the 16 odd-prime results](prime-lean.md), [the seven finite abelian results](composite-lean.md) and [the new Lean output](statements.txt). The extra hypotheses on intermediate lemmas below are discharged in later files as specified there.
+
+This historical index retains the 64 selected declarations from v1.0.0. Each link points to a proof. Expand a type to see the output of Lean 4.29.1 `#check` with its default pretty-printer. Follow the definitions in the linked source for implicit parameters, conventions and the contents of structures. The item numbers refer to the individual papers. Several rows can account for different steps of one theorem. A row may cover only a lemma used in a longer argument.
 
 1. [Odd prime dimension](#paper-1)
 2. [Composite dimension](#paper-2)
@@ -14,7 +16,7 @@ These are 64 selected declarations from the released sources. Each link points t
 <a id="paper-1"></a>
 ## 1. Odd prime dimension
 
-[PDF](../papers/01-odd-prime.pdf) · [Assumptions and missing steps](../REVIEW.md#odd)
+[PDF](../papers/01-odd-prime.pdf) · [Scope and assumptions](../REVIEW.md#odd)
 
 **1.1** · [`RankTransfer.asymptotic_transfer`](../code/RankTransfer.lean#L164)
 
@@ -374,7 +376,7 @@ DirectFilter.remove_point {p : ℕ} [Fact (Nat.Prime p)] (χ : AddChar (ZMod p) 
 <a id="paper-2"></a>
 ## 2. Composite dimension
 
-[PDF](../papers/02-composite.pdf) · [Assumptions and missing steps](../REVIEW.md#composite)
+[PDF](../papers/02-composite.pdf) · [Scope and assumptions](../REVIEW.md#composite)
 
 **1.1** · [`Primary.incompatible_powers`](../code/Primary.lean#L8)
 
@@ -535,7 +537,7 @@ Descent.approximation {γ : ℝ} {U : Descent.Family} {I J : Type} [Fintype I] [
 <a id="paper-3"></a>
 ## 3. Strange states
 
-[PDF](../papers/03-strange.pdf) · [Assumptions and missing steps](../REVIEW.md#strange)
+[PDF](../papers/03-strange.pdf) · [Scope and assumptions](../REVIEW.md#strange)
 
 **1.1** · [`StrangeNoEquator.three_inputs`](../formal/lean/StrangeNoEquator.lean#L58)
 
@@ -726,7 +728,7 @@ StrangeClassify.classification {u v : StrangeCubic.T} (hu : StrangeCubic.Flat u)
 <a id="paper-4"></a>
 ## 4. Seven-copy CCZ
 
-[PDF](../papers/04-seven-ccz.pdf) · [Assumptions and missing steps](../REVIEW.md#seven)
+[PDF](../papers/04-seven-ccz.pdf) · [Scope and assumptions](../REVIEW.md#seven)
 
 **1.1** · [`SevenCircuit.witness`](../formal/lean/SevenCircuit.lean#L97)
 
@@ -872,7 +874,7 @@ SevenOptimum.sharp (t : SevenFirst.Counts) (ht : t ∈ SevenFirst.types) (x y : 
 <a id="paper-5"></a>
 ## 5. Heralded conversion
 
-[PDF](../papers/05-field.pdf) · [Assumptions and missing steps](../REVIEW.md#field)
+[PDF](../papers/05-field.pdf) · [Scope and assumptions](../REVIEW.md#field)
 
 **1.1 and 3.1** · [`FieldReturn.no_catalyst`](../code/FieldReturn.lean#L198)
 
@@ -971,7 +973,7 @@ AllOutcomes.compatible {K : Type} [Field K] [Algebra K ℂ] {I : Type} [Fintype 
 <a id="paper-6"></a>
 ## 6. Deterministic synthesis
 
-[PDF](../papers/06-deterministic.pdf) · [Assumptions and missing steps](../REVIEW.md#deterministic)
+[PDF](../papers/06-deterministic.pdf) · [Scope and assumptions](../REVIEW.md#deterministic)
 
 **1.1** · [`Deterministic.product_integral`](../code/Deterministic.lean#L56)
 

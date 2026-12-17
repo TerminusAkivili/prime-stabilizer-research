@@ -1,10 +1,10 @@
-# Reproducing version 1.0.0
+# Reproducing version 1.1.0
 
-The checks below are independent entry points. They run locally after dependency installation. All project inputs are in the repository. The public GitHub release includes a ZIP containing this tree without Git metadata.
+The [two-paper ZIP](https://github.com/TerminusAkivili/prime-stabilizer-research/releases/download/v1.1.0/stabilizer-rank-v1.1.0.zip) contains just the two revised papers, their proofs and the files needed to inspect them. Its README gives the short rebuild. This document covers the [complete repository tag](https://github.com/TerminusAkivili/prime-stabilizer-research/tree/v1.1.0), which retains all six manuscripts and the computational checks.
 
 ## Files and software
 
-Run the commands from the root of the extracted distribution. On macOS, use `shasum -a 256 -c MANIFEST.sha256`. On Linux, `sha256sum -c MANIFEST.sha256` checks the same list. The manifest omits itself. The file `SHA256SUMS` attached to the release covers the distribution ZIP and the six individual PDF downloads. Download those files to one directory before checking the attachment list.
+Run `shasum -a 256 -c MANIFEST.sha256` on macOS or `sha256sum -c MANIFEST.sha256` on Linux, inside either extracted tree. Each has its own manifest omitting itself. The attachment `SHA256SUMS` covers the focused ZIP and the two PDF downloads. Put the three downloads in one directory before checking that file.
 
 The reference run used macOS on arm64, CPython 3.12.16, NumPy 2.5.5, python-flint 0.9.0, Apple Clang 21.0.0 with C++17, Tectonic 0.17.0 and Lean 4.29.1. Keep Python assertions enabled. A POSIX shell, Bash, awk, cmp and a compiler named `c++` are used by the scripts. The pinned mathematical libraries and TeX packages are dependencies. They are not bundled.
 
@@ -53,15 +53,23 @@ git clone https://github.com/leanprover-community/mathlib4.git "$MATHLIB"
 )
 ```
 
-Use `lake build Mathlib` in that checkout if the dependency cache is unavailable. The audit obtains its executable and import paths from this checkout. It does not load precompiled project files. The two project source directories can be checked in one invocation or separately. The following command covers both.
+If the dependency cache is unavailable, run `lake build Mathlib` in the checkout. The audit uses its executable and dependency path. It compiles every selected project source in an empty temporary directory and traverses the transitive dependencies of every theorem declaration. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 ```sh
-python -B formal/script/audit_sources.py "$MATHLIB" code formal/lean
+PROOF_STATEMENTS=checks PROOF_JOBS=4 python3 -B formal/script/parallel_audit.py "$MATHLIB" code
 ```
 
-Allow at least 12 GB of free memory and ample time for the deep kernel reductions. On the reference machine the largest sets of reductions took tens of minutes. The script checks every file in import order, prints SHA-256 hashes and theorem-declaration counts and rejects unexpected transitive axiom dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`. Generated declarations enter the counts. Counts measure the kernel environment and are not counts of published mathematical claims.
+In the complete tag this checks 309 proof modules. In the two-paper archive the same command checks precisely the 282 modules imported by the two entry points. The [module selection](checks/paper-modules.csv) gives the SHA-256 sums and dependency membership in each paper. The 154 modules used by Paper 1 are a subset of the 282 used by Paper 2. Both commands also run [PaperStatements.lean](checks/PaperStatements.lean) and compare the printed output with [statements.txt](checks/statements.txt). This query file has no theorem declarations. View the [odd-prime](checks/prime-lean.md) and [finite abelian](checks/composite-lean.md) indices for the mathematics and external assumptions.
 
-Each of the 174 module hashes in the [module index](checks/lean.csv) is matched to at least one of the seven [clean build batches](checks/batches.csv). The batches overlap. A separate joint dependency traversal loaded all 174 modules together. Its 4,224 theorem declarations include compiler-generated results. The joint traversal reused 160 local object files from modules whose source hashes had passed clean batch audits and recompiled 14 modules. No compiled Lean object is distributed. The two checks agree on every module count. The [statement index](checks/CLAIMS.md) links 64 selected declarations to their sources and lists the actual types printed by Lean. The command above rebuilds all sources from scratch. See [the audit](REVIEW.md) for the mathematical statements, [the program runs](checks/calculations.csv) for the calculations and [the regeneration record](checks/generated.csv) for the 38 generated modules.
+The two-paper rebuild checked 3,426 declarations. The clean run across `code` checked 3,725. The 104 modules in `formal/lean` retain their earlier matching checks from v1.0.0. They use neither the updates to the two entry points nor the queries. These are overlapping sets. Compiler-generated declarations enter the counts. They are not mathematical result counts. See [module evidence](checks/lean.csv) and [batch sizes](checks/batches.csv).
+
+For all 413 modules together, including the earlier extended checks, run the following. Allow extra time and memory for the largest kernel reductions.
+
+```sh
+PROOF_STATEMENTS=checks PROOF_JOBS=4 python3 -B formal/script/parallel_audit.py "$MATHLIB" code formal/lean
+```
+
+The initial [64 selected declarations](checks/CLAIMS.md) remain available as a historical index of intermediate results. The [calculation list](checks/calculations.csv) and [regeneration record](checks/generated.csv) give individual source hashes.
 
 For shorter runs see [the initial computations](formal/README.md), [amplitude checks](formal/EXTENSION.md), [extended checks](formal/DEEP.md) and [the decoder argument](formal/LINK.md). To check one part, use the relevant line. The first three lines below cover substantial computations.
 
@@ -78,7 +86,9 @@ bash formal/script/verify_link.sh "$MATHLIB"
 
 ### Generated Lean files
 
-The first three commands compare 6, 20 and 11 generated sources respectively. The last command regenerates one further certificate before checking its 14-module dependency set. These comparisons test consistency with the shipped inputs. Kernel verification concerns the resulting terms and does not assume that the generators are correct.
+In a disposable copy, `python3 -B formal/script/lean_rates.py --write` regenerates the fifteen rational witness files used by the first two papers in `code`. Run the manifest check again to compare their bytes. A candidate generator is not a proof of any inequality. Lean checks the inequalities themselves.
+
+The following first three commands compare 6, 20 and 11 generated sources respectively. The last command regenerates one further certificate before checking its 14-module dependency set. These comparisons test consistency with the shipped inputs. Kernel verification concerns the resulting terms and does not assume that the generators are correct.
 
 ```sh
 export PYTHON="$(command -v python)"
@@ -99,4 +109,4 @@ do
 done
 ```
 
-Each output is `manuscripts/<name>/main.pdf`. The page counts are 20, 13, 10, 8, 9 and 7 in that order. The reference build compared extracted text and 112 dpi page pixels after compiling the distributed sources separately. All 67 pages matched. TeX timestamps and PDF IDs can change byte hashes between builds. The release checksums apply to the shipped files.
+Each output is `manuscripts/<name>/main.pdf`. The page counts are 20, 13, 10, 8, 9 and 7 in that order. The reference build compared extracted text and 144 dpi page pixels after compiling the distributed sources separately. All 67 pages matched. TeX timestamps and PDF IDs can change byte hashes between builds. The release checksums apply to the shipped files.

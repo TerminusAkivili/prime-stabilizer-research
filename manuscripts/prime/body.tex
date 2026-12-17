@@ -1,30 +1,32 @@
 \section{Introduction}
-Let $\omega=\exp(2\pi i/3)$. Fixing the last coordinate of the state
+Put $\omega=\exp(2\pi i/3)$ and consider the three-qutrit state
 \[
-        \frac{1}{\sqrt{27}}\sum_{x,z,t\in\mathbb F_3}
-                  \omega^{xzt}\ket{x,z,t}
+ \frac1{\sqrt{27}}\sum_{x,z,t\in\mathbb F_3}\omega^{xzt}\ket{x,z,t}
+ =\frac1{\sqrt3}\sum_{t\in\mathbb F_3}
+      \left(\frac13\sum_{x,z\in\mathbb F_3}\omega^{txz}\ket{x,z}\right)
+      \otimes\ket t .
 \]
-leaves a quadratic phase on the first two coordinates. Thus the three
-values of $t$ give an expansion into three stabilizer states. The three
-terms are orthogonal and of equal norm. Dropping one costs $1/3$ in
-squared error.
+For fixed $t$ the phase is quadratic. The expression on the right
+therefore has three orthogonal stabilizer terms, each of squared
+norm $1/3$. For $n$ copies, keeping $r$ of the $3^n$ terms gives
+squared error $1-r/3^n$.
 
-For $n$ copies the same expansion has $3^n$ terms. Its truncations tell
-us little about the best approximation by a prescribed number of
-stabilizers. New summands can join the different copies, and their
-coefficients can be arbitrarily large even when the sum is a unit
-vector. In particular, a bound on the inner product with each
-individual summand gives no bound on the inner product with the
-normalized sum without information on cancellation.
+What can a different choice of $r$ stabilizers save? Each new vector
+may entangle the copies. Even a good bound on the overlap with every
+one of these vectors would leave a problem. Two large coefficients
+can nearly cancel, and the overlap we need is that of the normalized
+sum. We will bound it for arbitrary complex coefficients.
 
-We instead turn an expansion into a matrix close to a product of
-identity wires. We estimate the cost of the whole matrix, including
-the cancellations, by placing its tensor factors at points of a plane.
-The useful comparison is between two different positions of the
-same input. For qubits the nonzero difference exchanges two wires.
-In odd characteristic the analogous shear retains a dependence on
-one of the inputs. We compute the cost of this dependence and give
-a different construction when the two useful differences are rare.
+We turn this sum into a matrix and compare it with a product of
+identity wires. Placing the four terminals at the corners of a
+rectangle makes a swap cheaper than the identity. In the binary
+construction of~\cite{LR}, a nonzero control difference produces
+just such a swap. Over an odd prime field one input survives at both
+outputs. We compute the price of the resulting shear. Only two
+differences give a saving, so the gain becomes infrequent at large
+primes. A second construction programs an actual swap by testing
+quadratic residuosity. Its probability of saving stays bounded away
+from zero, and its analysis uses only the prices of wires.
 
 \subsection{Products}
 Let $p$ now be any odd prime, $\omega=\exp(2\pi i/p)$, and let
@@ -40,8 +42,8 @@ $\psi$ but do not require the approximants to be normalized. Put
 \]
 
 \begin{thm}[Products of pure blocks]\label{main}
-Assume the planar inputs of Section~\ref{sec:geo}. There is $c_p>0$
-such that for any finite list of pure states $\psi_i$, each on any
+Assume items 1 and 3 of Section~\ref{sec:geo}. There is $c_p>0$
+such that for any finite list of unit vectors $\psi_i$, each on any
 finite number of $p$-level systems, and any nonzero $v$ on the joint
 registers,
 \[
@@ -54,13 +56,18 @@ In particular, for $0\le\epsilon<1$,
 \]
 \end{thm}
 
-The second assertion follows by minimizing the squared distance to
-the line through $v$. The minimum is $1-F(\psi,v)$. For example, the
-theorem gives an exponential bound at any fixed error below one for
-powers of the qutrit Strange state $(\ket1-\ket2)/\sqrt2$. Its support
-has size two, whereas a one-qutrit stabilizer has support of size one
-or three. In Section~\ref{sec:prod} we give the explicit exponent
-$0.000874$ in bits for this example.
+Indeed the squared distance from a unit vector $\psi$ to the line
+through $v$ is $1-F(\psi,v)$. This gives the second inequality.
+For powers of a fixed nonstabilizer, the sum in the exponent grows
+linearly in the copy count. For a single block, however large, the
+sum is at most one. The choice of factorization matters.
+
+For example, the qutrit Strange state $(\ket1-\ket2)/\sqrt2$ has
+support of size two. A one-qutrit stabilizer has support of size
+one or three. Thus the theorem already gives exponential growth
+for Strange powers at every fixed error below one. The stronger
+cubic estimate below gives an explicit exponent of $0.000874$ in
+Section~\ref{sec:prod}.
 
 \subsection{The cubic state}
 We write $\ln$ for the natural logarithm and give exponents in bits.
@@ -69,32 +76,31 @@ The reference state in dimension $p$ is
  \ket{\Cz}=p^{-3/2}\sum_{x,z,t\in\F}\omega^{xzt}\ket{x,z,t}.
 \]
 \begin{thm}[Cubic phase]\label{anchor}
-With the same planar inputs, for $n\ge1$ and $v\ne0$,
+Under items 1--3 of Section~\ref{sec:geo}, for $n\ge1$ and $v\ne0$,
 \[
  F(C_p^{\otimes n},v)\le\chi(v)\,2^{-\lambda_p n},
  \qquad \lambda_p=\max\{1/(64p),1/200\}.
 \]
-One may take $\lambda_3=7/1000$. For exact rank the ordinary spectral
-and code inputs suffice for
+One may take $\lambda_3=7/1000$. Under items 1 and 2 alone,
 \[
       \chi(C_p^{\otimes n})\ge 2^{n\max\{1/(10p),\,1/100\}} .
 \]
 \end{thm}
 
-The exponent in Theorem~\ref{main} is implicit. The reason lies in the
-passage from the cubic state to an arbitrary factor. First we show
-that exact extraction is possible, with a bound on the number of
-copies that is independent of the number of sites.
+For Theorem~\ref{main} any positive cubic exponent suffices.
+Theorem~\ref{sign} supplies one without the Gaussian cut formula.
+The next step is to obtain cubic states from arbitrary inputs.
 
 \begin{thm}[Exact concentration]\label{extract}
-There is a stabilizer instrument depending on $p$ and the input size
-that uses
+For each input size there is a stabilizer instrument, fixed before
+the input is chosen, which uses
 \[
                          K_p=2p^2(p-2)
 \]
-identical copies. On every pure nonstabilizer it gives $C_p$ exactly
-with positive probability. It uses no description of the input.
-This statement requires no tensor geometry.
+identical copies. Every nonzero accepted output is $C_p$ up to
+a phase. The acceptance probability is positive on every pure
+nonstabilizer and has a positive lower bound on each compact set
+of such states. No geometric hypothesis is required.
 \end{thm}
 
 \begin{cor}[Exact products]\label{exact}
@@ -114,35 +120,39 @@ the rank of the $b$ cubic states is at most the original rank raised
 to $K_p$.
 \end{proof}
 
-This proof can use an arbitrarily unlikely outcome. An approximation
-may lose all its accuracy on that very outcome. In Section~\ref{sec:prod}
-we first compress each of a collection of batches by random Pauli
-measurements. We stop at a bounded number of sites, so that compactness
-gives a uniform positive success probability away from the stabilizers.
-Repeating the entire product lets us collect identical outputs without
-discarding a large fraction of rare measurement records.
+This proof could use an outcome of arbitrarily small probability.
+An approximant might lose all its accuracy there. To prove
+Theorem~\ref{main}, we keep the whole measurement record. First we
+amplify each factor until its Pauli fourth moment is at most one
+half. Random Pauli measurements then reduce the number of sites to
+a bound depending only on $p$. In this bounded dimension we can
+use the compact-set assertion of Theorem~\ref{extract}. The last
+step is to collect identical records across repetitions and bound
+an exponential moment of the total number of successes.
 
 \subsection{Earlier work}
-Labib and Russo~\cite[Sec.~5]{orbits} asked for approximate rank lower
-bounds in the qutrit setting. A lattice argument~\cite{Wall} gives
-$\Omega(n/\log n)$ for the exact rank of Strange powers. In the
-opposite direction Rizzo and Leone~\cite[Discussion]{RL} asked for
-universal concentration in higher local dimension. Wang~\cite[Discussion]{Wang}
-identified a difficulty with Pauli orbits for exact products at large
-primes. An earlier prime-dimensional argument~\cite{Raj} assumes a
-density property. Theorem~\ref{extract} uses only finite exact
-operations. It leaves the Pauli-orbit question open.
+Labib and Russo~\cite[Sec.~5]{orbits} ask for approximate rank
+bounds for qutrits. A lattice argument~\cite{Wall} gives an
+$\Omega(n/\log n)$ lower bound for the exact rank of Strange powers.
+The move to arbitrary error below one uses the comparison with
+identity wires developed for qubits in~\cite{LZ,LD,LR}. We use
+the two triangles of Liu and Zhou, the treatment of coherent errors
+by Lu and Ding, and the change of placement of Labib and Russo.
+Fang's encoding~\cite{Fang} suggests retaining part of the error.
+We group the retained terms by the supports on which their shears
+can be damaged. The number of possible field values on such a
+support will not enter the resulting cost.
 
-Our starting point for approximation is the two-triangle construction
-of Liu and Zhou~\cite{LZ}. We use the treatment of coherent errors by
-Lu and Ding~\cite{LD} and the change of placement of Labib and
-Russo~\cite{LR}. Fang's binary encoding~\cite{Fang} suggests keeping
-some errors in the comparison of the two triangles. Here the cost
-depends on how many positions can be damaged, through a covering of
-their possible supports. The compression step is motivated by Fang's
-qubit results for products~\cite{Blocks}. A companion paper~\cite{Composite}
-addresses the change of Pauli system in composite dimension.
-Mixed inputs and optimal exponents remain open in the present argument.
+The conversion problem also arises independently. Rizzo and
+Leone~\cite[Discussion]{RL} ask about concentration in higher
+dimension. Wang~\cite[Discussion]{Wang} describes an obstacle to
+a Pauli-orbit approach to exact products at large primes. A
+prime-dimensional argument in~\cite{Raj} assumes a density property.
+The finite filter in Theorem~\ref{extract} bypasses the orbit
+question, which remains open here. The compression in
+Section~\ref{sec:prod} builds on the qubit argument of~\cite{Blocks}.
+For nonprime dimensions the Pauli group requires a separate
+analysis~\cite{Composite}.
 
 \section{Planar input and a shear}\label{sec:geo}
 The comparison uses three facts about tensors at points of the
@@ -179,11 +189,16 @@ over $\CC$ with $k=2$, using the modular flat
 of~\cite[Theorem 5.8]{ATG}. The approximation argument uses no
 arithmetic restriction on the coefficients of $v$.
 
-We take these results as hypotheses. In particular, we have not
-verified the construction of a modular spectral plane. The exact
-comparison in Section~\ref{sec:sign} uses item 1 alone. Its approximate
-version adds item 3. The shear in Section~\ref{sec:rate} also uses
-item 2. Section~\ref{sec:conc} uses none of them.
+In what follows these are hypotheses. For item 2 only rectangular
+placements of graphs of additive permutations are needed. For
+item 3 it matters that the upper bounds and the correlation bound
+refer to the same family. We first bound the cost for every member
+and only then take the supremum. No single system need attain it.
+
+The residue argument in Section~\ref{sec:sign} uses item 1 for
+exact rank and adds item 3 for fidelity. The shear argument in
+Section~\ref{sec:rate} also needs item 2. The concentration and
+compression results are independent of all three items.
 
 \subsection{The two placements}
 
@@ -216,7 +231,7 @@ Define
 \[
  U_t\ket{a,b}=\ket{a+t(a+b),\,b-t(a+b)} .
 \]
-Then $U_tU_s=U_{t+s}$. Its four-site tensor at scale one has cost $(2+2y_x)\ln p$ if $t=\pm1$ and $4\ln p$ otherwise.
+Then $U_tU_s=U_{t+s}$. Under items 1 and 2 its four-site tensor at scale one has cost $(2+2y_x)\ln p$ if $t=\pm1$ and $4\ln p$ otherwise.
 \end{lem}
 \begin{proof}
 The sum $a+b$ is invariant. The graph of the permutation is a linear code. Each singleton cut has rank $p$ and the input-output cut has rank $p^2$. The side cut $\{A,B'\}\mid\{B,A'\}$ has rank $p^{[1+t\ne0]+[1-t\ne0]}$, by projecting the graph onto the two sides. The exponent is one for either special parameter because $2\ne0$. The diagonal partition cannot be made by a straight cut. On all cuts that occur, the log ranks for $t=\pm1$ are therefore the arithmetic mean of those for identity and swap. Their costs are $4\ln p$ and $4y_x\ln p$ by the wire law. For the remaining parameters the log ranks equal those of identity. Scaling the entire placement multiplies these code prices by the scale.
@@ -243,7 +258,8 @@ Set $\ell=\ln p$ and $\rho=2/p$. Write $H(z)=-z\ln z-(1-z)\ln(1-z)$ with endpoin
 The following explicit criterion separates the probabilistic estimates from the two geometric inequalities. Rate $r$ is measured in nats per retained triple.
 
 \begin{prop}[Rate criterion]\label{crit}
-Choose rational $a>0$, $0<s<\beta<1$, $0<x,u,v<1$ and $r>0$. Define
+Assume items 1--3 of Section~\ref{sec:geo}. Let $a>0$ be rational.
+Choose real $0<s<\beta<1$, $0<x,u,v<1$ and $r>0$. Define
 \begin{align*}
  d_1&=s\ln(1+a/\rho),\\
  d_2&=\frac{1-y_u}{u+y_u}(1-\beta)\ell-H(s)+\beta H(s/\beta),\\
@@ -373,7 +389,7 @@ The losses $L$ vanish, $d_1\ge(\ln2)/18$, and $d_2$ is increasing in $p$ with $d
  R(d_i)\ge \frac{2}{p}(1-2^{-1/18})>0.0755/p,\qquad
  \frac{(1-v)r}{(1+v)(1+a)\ln2}=\frac{0.0111}{p\ln2}>\frac{1}{64p}.
 \]
-For $p=3$ choose the following exact decimals:
+For $p=3$ we use the following rational point.
 \[
  (x,u,v,s,\beta,a,r)=(0.644,0.76655,0.631,0.07572,0.311,0.793,0.03945).
 \]
@@ -392,7 +408,8 @@ gives an exponentially small sum for a suitable code. Now $I=M-R_*$ exactly, and
 The fraction $2/p$ of special shears tends to zero. We give a second construction whose useful fraction is at least $4/9$. It uses only wire prices for its two permutations. An independent random phase cancels interference between different choices of the permutation, even on a corrupted input.
 
 \begin{thm}[Uniform cubic-state exponents]\label{sign}
-Assuming items 1 and 3 of Section~\ref{sec:geo}, for every odd prime $p$ and $n\ge1$,
+Under items 1 and 3 of Section~\ref{sec:geo}, for every odd prime
+$p$, $n\ge1$ and $v\ne0$,
 \[
  F(C_p^{\otimes n},v)\le\chi(v)\,2^{-0.0022 n}.
 \]
@@ -546,7 +563,7 @@ $\ge37$&.57&.57&.57&.244&.40&.46&.096\\
 \bottomrule
 \end{tabular}
 \end{center}
-For each residue row use the second entry of $J_*$ at the left endpoint. Indeed $f\mapsto sf\ln(1+A_0/f)$ is increasing and concave, with positive decreasing derivative. Thus the value minus a positive constant times the square of its derivative is increasing. Also $D_2$ is positive at the left endpoint, so $R_{\rm bit}(D_2)$ increases with $p$. Use the upper endpoint in the two terms multiplying $L_x$. In the unbounded interval those terms vanish identically. These intervals cover all odd primes. The smallest margins in the error and cost conditions are greater than $.000025$ and the source bounds on $\lambda$ exceed the required values by more than $.000021$. The rational series estimates in the last section suffice to check the comparisons.
+For each residue row use the second entry of $J_*$ at the left endpoint. Indeed $f\mapsto sf\ln(1+A_0/f)$ is increasing and concave, with positive decreasing derivative. Thus the value minus a positive constant times the square of its derivative is increasing. Also $D_2$ is positive at the left endpoint, so $R_{\rm bit}(D_2)$ increases with $p$. Use the upper endpoint in the two terms multiplying $L_x$. In the unbounded interval those terms vanish identically. These intervals cover all odd primes. The smallest margins in the error and cost conditions are greater than $.000025$ and the source bounds on $\lambda$ exceed the required values by more than $.000021$. The rational series estimates in Section~\ref{sec:check} suffice to check the comparisons.
 \end{proof}
 
 \section{Exact concentration without geometric hypotheses}\label{sec:conc}
@@ -621,7 +638,13 @@ where $e_j$ has one at coordinate $j$ and zeros elsewhere. This is either zero o
 \]
 Erase any extra registers by plus bras and Fourier transform the last retained register with positive sign. The normalized vector is $C_p$ up to global phase.
 
-Use the same choices in the finite menu whenever an intermediate vector is repeated. The copy count is at most $2\cdot p\cdot(p-2)\cdot p=K_p$. Inputs left over in a shorter branch can be measured and ignored. Every nonzero successful output is correct even if the earlier guesses were unsuitable. Some branch has positive probability by the two lemmas and the choice of a Pauli basis with large support. This proves Theorem~\ref{extract}. The claim concerns pure identical inputs. No lower bound on the success probability uniform up to the stabilizer locus is implied.
+Use the same choices in the finite menu whenever an intermediate vector is repeated. The copy count is at most $2\cdot p\cdot(p-2)\cdot p=K_p$. Inputs left over in a shorter branch can be measured and ignored. Every nonzero successful output is correct even if the earlier guesses were unsuitable. Some branch has positive probability by the two lemmas and the choice of a Pauli basis with large support. Choose uniformly among the finitely many plans. For fixed input
+size the total acceptance probability is a finite sum of squared
+norms of linear maps applied to $\psi^{\otimes K_p}$. It is continuous
+and positive on the nonstabilizer locus, so its minimum on every
+nonempty compact subset of that locus is positive. This proves
+Theorem~\ref{extract}. The minimum need not stay positive as the
+inputs approach stabilizers.
 
 
 
@@ -703,32 +726,81 @@ Choose $n_0$ so $\sum_{n>n_0} A_p p^{-n/2}\le1/8$, stopping immediately on small
 \end{proof}
 
 \subsection{Transferring the fidelity bound}
-We use a general observation. Suppose a complete instrument with Kraus branches $T_j$ sends every stabilizer ray to a stabilizer ray or zero, and on a target $\psi$ each nonzero branch gives $C_p^{\otimes M_j}$ up to normalization and phase. Include $M_j=0$, with scalar output, for failure. Unwanted registers may be measured in the computational basis with all results recorded. For unit $v$, put $P_j=\norm{T_j\psi}^2$, $Q_j=\norm{T_jv}^2$. By completeness, Theorem~\ref{anchor} and Cauchy--Schwarz,
+We use a general observation. Suppose a complete instrument with Kraus branches $T_j$ sends every stabilizer ray to a stabilizer ray or zero, and on a target $\psi$ each nonzero branch gives $C_p^{\otimes M_j}$ up to normalization and phase. Include $M_j=0$, with scalar output, for failure. Unwanted registers may be measured in the computational basis with all results recorded. For unit $v$, put $P_j=\norm{T_j\psi}^2$, $Q_j=\norm{T_jv}^2$. Take any exponent $\lambda>0$ for which the cubic fidelity
+inequality holds at every length. Completeness, that inequality and
+Cauchy--Schwarz give
 \begin{align}
  |\langle\psi,v\rangle|
  &\le\sum_j|\langle T_j\psi,T_j v\rangle|
- \le\sqrt{\chi(v)}\sum_j\sqrt{P_j Q_j\,2^{-\lambda_p M_j}}\nonumber\\
- &\le\sqrt{\chi(v)\,\EE_\psi 2^{-\lambda_p M}} .\label{transfer}
+ \le\sqrt{\chi(v)}\sum_j\sqrt{P_j Q_j\,2^{-\lambda M_j}}\nonumber\\
+ &\le\sqrt{\chi(v)\,\EE_\psi 2^{-\lambda M}} .\label{transfer}
 \end{align}
 This argument allows the stopping rule and the output size to depend on the classical record.
 
 \begin{proof}[Proof of Theorem~\ref{main}]
-Partition the list greedily into consecutive batches, closing each as soon as the sum of $g_i=g(\psi_i)$ reaches $\ln2$. Each completed batch has sum at most $1+\ln2$ and $\alpha=\prod_i(1-g_i)\le1/2$. The number $b$ of completed batches satisfies $b\ge\sum_i g_i/(1+\ln2)-1$.
+Use $\lambda=0.0022$ from Theorem~\ref{sign}. We first obtain a
+uniform gain for a unit vector $\phi$ with $\alpha(\phi)\le1/2$.
+Compress $\phi$ by Lemma~\ref{compress}. Call a record good if
+its normalized output has $\alpha\le3/4$. Such records have total
+probability at least $1/6$. Theorem~\ref{extract} gives a common
+success probability lower bound $q_p>0$ on the good outputs. Indeed
+there are only finitely many sizes up to $n_0(p)$, and for each
+size the unit vectors with $\alpha\le3/4$ form a compact set of
+nonstabilizers by Lemma~\ref{compare}. Take $q_p\le1$.
 
-On all state spaces of sizes from one through $n_0(p)$, the success probability of Theorem~\ref{extract} is a continuous function of a normalized input, since it is a finite sum of squared norms on $K_p$ copies. It is strictly positive on the compact sets $\alpha\le3/4$. Fix a common positive lower bound $q_p$ on those sets, taking any $q_p\le1$ if they are all empty.
+Compress $R$ copies independently. Group outputs by the complete
+record. Within each class the pure outputs are identical. Run the
+extraction instrument on every disjoint group of $K_p$ of them and
+measure any leftovers. This rule does not need to recognize the
+good records. If $G$ of the $R$ records are good, counted with
+multiplicity, and $L$ records are possible, there are at least
+$G/K_p-L$ good attempts. Here $L$ may depend on the input register,
+but is fixed as $R$ grows.
 
-For a fixed completed batch, take $R$ independent copies and compress each separately by Lemma~\ref{compress}. Keep identical complete records together. Conditional on these records the output is a product of pure states and those with a common record are identical. In \emph{every} record class, regardless of quality, group the outputs into disjoint $K_p$-tuples and run Theorem~\ref{extract} on each group independently. On records with $\alpha\le3/4$ each attempt succeeds with probability at least $q_p$. Other attempts can only add successes. If $G$ is the number of good records counted with multiplicity, at least $G/K_p-L$ good attempts are made, where $L$ is the number of possible records for this fixed batch, independent of $R$. Writing $\tau=1-q_p(1-2^{-\lambda_p})$ gives
+Put $\tau=1-q_p(1-2^{-\lambda})$. Conditional on the compression
+records, the attempts are independent. Each good attempt contributes
+at most $\tau$ to the exponential moment, and each other attempt
+at most one. Averaging over the compression gives
 \[
- \EE 2^{-\lambda_p M_{\rm batch}}
+ \EE 2^{-\lambda M}
  \le \tau^{-L}\EE\tau^{G/K_p}
- \le \tau^{-L}\Big(1-\frac{1-\tau^{1/K_p}}{6}\Big)^R .
+ \le \tau^{-L}\theta^R,\qquad
+ \theta=1-\frac{1-\tau^{1/K_p}}6\in(0,1).
 \]
-The last inequality uses independent compressions. The apparatus uses the equality of records, without consulting the input or classifying the records as good.
 
-Multiply over the $b$ independent batches, measuring the remainder and unused registers. Apply~\eqref{transfer} to the $R$-th tensor powers of both the full target and $v$, using submultiplicativity of rank. Taking $R$-th roots and letting $R$ tend to infinity removes the fixed record-count factors. With $\theta=1-(1-\tau^{1/K_p})/6<1$ the result is $F\le\chi(v)\theta^b$. Now apply this already established bound to $J$ repetitions of the entire original list, regrouping across repetitions. The new number of completed batches is at least $J\sum_i g_i/(1+\ln2)-1$. Taking $J$-th roots and passing to the limit proves the claim by Lemma~\ref{compare}, with
-$c_p=-\delta_p\ln\theta/(1+\ln2)$. The order of the two limits matters because $L$ can depend on the batch. No sample complexity uniform in block size is claimed.
+We now choose the input to this procedure separately for each
+factor. Write $g_i=g(\psi_i)$. For $g_i>0$ take
+\[
+ k_i=\left\lceil\frac{\ln2}{g_i}\right\rceil,\qquad
+ \phi_i=\psi_i^{\otimes k_i}.
+\]
+Then $\alpha(\phi_i)=(1-g_i)^{k_i}\le1/2$ and
+$k_i g_i\le1+\ln2$. If $g_i=0$ we simply measure the factor and
+count no output. In this case $d(\psi_i)=0$.
+
+Take $N$ copies of the entire product with $N$ divisible by every
+chosen $k_i$. Apply the procedure to $N/k_i$ copies of $\phi_i$,
+independently over $i$. Its record count is denoted by $L_i$. Apply
+\eqref{transfer} to $\Psi^{\otimes N}$ and $v^{\otimes N}$, where
+$\Psi=\bigotimes_i\psi_i$ and $v$ is normalized. Multiplicativity
+of fidelity and submultiplicativity of rank give
+\[
+ F(\Psi,v)^N\le\chi(v)^N
+       \prod_{i:g_i>0}\tau^{-L_i}\theta^{N/k_i}.
+\]
+All factors lost to rounding are fixed before $N$ varies. Take
+$N$-th roots and let $N$ tend to infinity through common multiples.
+By Lemma~\ref{compare},
+\[
+ \sum_{i:g_i>0}\frac1{k_i}\ge
+ \frac{\sum_i g_i}{1+\ln2}\ge
+ \frac{\delta_p}{1+\ln2}\sum_i d(\psi_i).
+\]
+This proves the claim with $c_p=-\delta_p\ln\theta/(1+\ln2)$.
+The empty product and lists consisting only of stabilizers are
+included. The proof does not bound the number of copies needed
+to approach the rate uniformly in the register sizes.
 \end{proof}
-
 
 \subsection{An explicit Strange-state exponent}
 For $p=3$ let $\ket S=(\ket1-\ket2)/\sqrt2$. Here one can avoid the compactness argument altogether.
@@ -753,65 +825,89 @@ $-\frac13\log_2(\frac14+\frac34\,2^{-0.007/2})>0.000874$.
 
 The conversion just used produces a resource on multiple qutrits. A separate accompanying note~\cite{Strange} considers the different task of producing one nonstabilizer qutrit with flat moduli in a Pauli basis. That finite optimization is independent of the geometric inputs.
 
-\section{Verification boundaries and reusable data}
-The two rate tables give rational witnesses for all 1,228 odd primes below 10,000. Their entries are sufficient lower bounds. We do not claim the parameters maximize the criterion. A numerical search supplied rounded control points. The generator interpolates them using rational arithmetic, takes a safety margin on the rate and exponent, and verifies all three inequalities separately. The two constructions cross in this sample at $p=17$.
+\section{The geometric inputs in the formal proof}\label{sec:check}
+The \href{https://github.com/TerminusAkivili/prime-stabilizer-research/blob/v1.1.0/checks/prime-lean.md}{statement index for this version}
+pairs each of the sixteen numbered results with its Lean declarations.
+We describe here what is assumed in those declarations and how the
+normalizations compare with the ones in the proof.
 
-The standalone checker uses integer intervals on a grid of step $10^{-36}$ with outward rounding and integer square roots. To bound $\ln x$, reduce to $1\le y\le2$ by powers of two and use $2\sum_{j=0}^{47}t^{2j+1}/(2j+1)$ for $t=(y-1)/(y+1)$. The omitted part is at most $2/(97\cdot3^{97}(1-1/9))$. To bound an exponential, reduce a nonnegative argument by halving to at most $1/4$ and use the terms through degree 30, with tail at most $2/(31!\,4^{31})$, followed by repeated squaring. Negative arguments use reciprocals. Both series errors are smaller than one grid step. The independent ball check uses Arb.
+\subsection{Finite configurations}
+For a rectangle of width $\eta W_u$ the quantity used in Lean is
+$\exp(\cost(T)/(\eta W_u))$, with value zero at the zero tensor.
+This makes~\eqref{sum} an ordinary triangle inequality. The analogous
+quantity on the upper and lower triangles uses $\eta(1+u)$ in the
+denominator. A member of the family in item 1 is represented by
+\texttt{Spectrum}. It includes the rule for contracting these two
+triangles at their common center and for moving the terminal
+indices by wires. The family is required to be nonempty.
 
-There are two ways to check the dependence on the error labels. The
-programs \texttt{gates.py} and \texttt{program.py} count roots for
-74 nonsquares at primes up to 31 and evaluate 384 coherent Gram
-matrices at $p=3$, respectively. The general calculation in
-\texttt{Coherent.lean} sums first over the two Fourier phases. It
-allows arbitrary phases on the witnesses and uses the root count
-in \texttt{RootMoments.lean}. The calculation starts with the
-shifted equations of the program. The passage from a circuit to those
-equations is part of the argument in Section~\ref{sec:sign}.
+For the shear, \texttt{Graphs} supplies the rectangular cut rule on
+graphs of additive permutations, with the Gaussian weights evaluated.
+The proof computes the projection sizes, hence the two prices in
+Lemma~\ref{shear}. In the residue construction the two possible
+permutations are already products of wires. Neither the cut rule
+nor a bound for an unknown shear price enters Theorem~\ref{sign}.
 
-For Theorem~\ref{extract}, the Lean proof derives the affine
-description of a common eigenline and its converse. Parseval applied
-to autocorrelations gives the support bound. The finite menu in
-\texttt{Postselect.extraction} counts copies and checks every
-parameter choice. In \texttt{ExtractionInstrument.lean} the choices
-are uniform. We compile each path into normalized preparations,
-affine shifts, quadratic phases and selections in two bases.
-Keeping the rejected vectors gives an inner product identity that
-extends by linearity to arbitrary joint inputs. On identical inputs
-the success probability has a positive minimum on every compact set
-of pure nonstabilizers.
+Item 3 is used as \texttt{WireCorrelation}. For instance, divide the
+price at the final placement by the price of $I$. If the relative
+prices of $M$ and $R_*$ are each at most $1/4$ in every system, then
+that of $M-R_*$ is at most $1/2$. By~\eqref{corr} its squared cosine
+with $I$ is at most $1/2$. But relative squared error at most $1/4$
+would give squared cosine at least $3/4$, by projection onto the
+line through $M-R_*$. This finite contradiction explains why one
+needs an upper bound uniform over the family.
 
-For the rank bounds it is useful to locate the missing step precisely.
-The theorem \texttt{CubicBound.conditional\_fidelity} starts from
-the cubic wavefunction. It proves the change of basis, preservation
-under randomized translations, the comparison of two placements
-and the amplification argument. At sufficiently divisible lengths
-one must still supply the planar system, correlation, and an ensemble
-of matrices satisfying the two price estimates and the mean square
-bound. These are substantive hypotheses. The construction of that
-ensemble, the compression instruments and the full product
-argument have not been verified in Lean.
+The Lean arguments take these finite rules as inputs. They do not
+construct a modular spectral plane, formalize the Gaussian integral,
+or derive the interfaces from the general theorems in~\cite{ATG}.
+In particular a proof of a conditional rank inequality leaves the
+corresponding geometric hypotheses in force.
 
-To see the normalization in the formal statement, write $a$ for the
-excess of the cost divided by $\eta$ over the reference cost $w_0$.
-The trial price at $u$ is $\exp(a/W_u)$. At the final placement
-the corresponding price is one for $I$. With a sufficiently long
-block, the two uniform upper bounds on the prices of $M$ and $R_*$
-can each be taken to be $1/4$. The difference then has price at
-most $1/2$. On the other hand, squared relative error at most $1/4$
-implies squared cosine at least $3/4$, by projecting $I$ onto the
-line of the difference. This is the finite contradiction used in
-the code. In the exact case the normalized price of the difference
-is already known.
+\subsection{Constructions and witnesses}
+The comparison matrices are constructed in the proof. There are
+some choices in doing this. For the shear the formal argument uses
+the same two coordinates for tests and for detecting damage at a
+retained position. It uses a weighted cover in Lemma~\ref{cover},
+with overhead $m+1$. The rate argument clears the denominator of
+the test fraction along an unbounded sequence of lengths.
+Lemma~\ref{omitted} treats the floor at a fixed length separately.
+
+For the product theorem the compression proof in Lean samples
+directions in an affine coordinate chart. It proves the same
+$1/6$ bound as Lemma~\ref{compress}. A complete instrument preserves
+the inner product after summation over its records, including in
+the presence of spectator systems. This is the identity needed
+for~\eqref{transfer}. The argument never divides the input error by
+the probability of a selected record.
+
+The parameter choices for the uniform bounds are rational. A
+program proposes witnesses for the inequalities, and Lean verifies
+them, including the remainders in the series estimates. The
+supplementary tables for the $1{,}228$ odd primes below $10{,}000$
+serve a different purpose. They compare the two constructions at
+individually chosen parameters. The first crossover in these
+tables occurs at $17$. The entries are sufficient bounds and no
+optimality of the choices is asserted.
+
+For an independent numerical check we use integer intervals of
+mesh $10^{-36}$ and Arb. After reduction to $1\le y\le2$, expand
+$\ln y$ in $t=(y-1)/(y+1)$ through degree $95$. The remainder is
+at most $2/(97\cdot3^{97}(1-1/9))$. For an exponential reduce the
+argument by halving to $[0,1/4]$, sum through degree $30$, and
+use $2/(31!\,4^{31})$ for the tail before squaring back. Negative
+arguments use reciprocals. Neither the grid nor these numerical
+tables are hypotheses of the results.
 
 \section*{Contributions and status}
 zhong, xun zhe chose the topic and guided the research direction.
 OpenAI Codex searched for prior results, devised the constructions
 and arguments, wrote the manuscript and verification programs, and
-ran the computations. The arguments are proposed for review. They
-have not received independent human verification or peer review.
+ran the computations. The Lean development and its statement index were
+prepared with the same tool. Independent human verification and
+peer review are outstanding.
 The use of the software implies no endorsement by its provider.
 
-\clearpage
+
 \begin{thebibliography}{99}\small
 \bibitem{ATG}
 OpenAI. \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{Arithmetic tensor geometry}. OpenAI Math Release, December 11, 2026 edition, revision \texttt{d8a83e95}. The PDF title page is dated December 9.
@@ -840,9 +936,9 @@ X. Wang. \href{https://github.com/vexpaer/justsomepaper/blob/4ae64834c44eb2a1c35
 \bibitem{Raj}
 Rajvardhan and Gemini 4 Hydrogen, repository attribution. \href{https://github.com/rajvardhan270/qudit-stabilizer-rank/blob/196b5314ca274c8240afba81e77c3255455433bd/README.md}{Exact exponential stabilizer rank lower bounds for prime-dimensional qudits and all four qutrit magic orbits}. Revision \texttt{196b5314}, 2026.
 \bibitem{Composite}
-\emph{Pauli projections and stabilizer rank in composite dimension}. Companion research note in this collection.
+zhong, xun zhe. \href{https://github.com/TerminusAkivili/prime-stabilizer-research/blob/v1.1.0/papers/02-composite.pdf}{Pauli projections and stabilizer rank in composite dimension}. Companion manuscript, v1.1.0, 2026.
 \bibitem{Strange}
-\emph{Exact conversion of Strange states}. Companion computational research note in this collection.
+zhong, xun zhe. \href{https://github.com/TerminusAkivili/prime-stabilizer-research/blob/v1.0.0/papers/03-strange.pdf}{Exact conversion of Strange states}. Companion manuscript, v1.0.0, 2026.
 \bibitem{Six}
 R. Clarke, research direction, with OpenAI Codex. \href{https://github.com/richardcharlesclarke/six-copy-qutrit-concentration/blob/587ba42cb209b4e21e28a40e954c370e731789ab/README.md}{Optimal copy number and Haar yield for exact qutrit magic concentration}. Version 3, 2026.
 \bibitem{Wall}

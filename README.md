@@ -1,8 +1,14 @@
 # Stabilizer rank and exact magic-state conversion
 
-[中文导读](README.zh-CN.md) · [Proof audit](REVIEW.md) · [Reproduction](REPRODUCE.md) · [Data dictionary](DATA.md) · [Lean statements](checks/CLAIMS.md) · [Module checks](checks/lean.csv)
+[中文导读](README.zh-CN.md) · [Proof audit](REVIEW.md) · [Reproduction](REPRODUCE.md) · [Data](DATA.md) · [Lean types](checks/statements.txt) · [Module checks](checks/lean.csv)
 
-**Research drafts for review · 17 December 2026 · v1.0.0.** The rank bounds in the first two papers have explicit external hypotheses. No paper has a complete Lean proof of its full operational statement. The repository contains the arguments, the underlying finite calculations and machine-checked parts of the proofs. There has been no independent human verification or peer review.
+**17 December 2026 · [v1.1.0](https://github.com/TerminusAkivili/prime-stabilizer-research/releases/tag/v1.1.0) · Odd primes and finite abelian systems**
+
+This release revises the first two papers. The [odd-prime index](checks/prime-lean.md) and the [finite abelian index](checks/composite-lean.md) cover all 16 and 7 numbered results in the stated models. The proofs of the rank bounds retain explicit external hypotheses. The other four manuscripts remain at [v1.0.0](https://github.com/TerminusAkivili/prime-stabilizer-research/releases/tag/v1.0.0) with partial formal results. None of the papers has been independently verified by a human or peer reviewed.
+
+* [Paper 1](papers/01-odd-prime.pdf) proves the product fidelity bound from the spectral and wire correlation hypotheses. The stronger cubic exponents use a Gaussian cut rule. The exact extraction instrument needs no geometry.
+* [Paper 2](papers/02-composite.pdf) proves one-copy reduction and uniform conversion for finite abelian systems without any rank hypothesis. Each product rank theorem uses the corresponding prime estimate. When the exponent bound is even the binary case remains an explicit Lean premise.
+* [Download the two-paper archive](https://github.com/TerminusAkivili/prime-stabilizer-research/releases/download/v1.1.0/stabilizer-rank-v1.1.0.zip) for the two PDFs, TeX, 282 imported proof modules, printed statements and reconstruction commands. The complete tag retains all six manuscripts and the computational data.
 
 ## What is being asked?
 
@@ -14,31 +20,25 @@ There is also a different question. How often can measurements on a few copies o
 
 | PDF and source | Proposed result | Where to check it |
 | --- | --- | --- |
-| [1. Odd primes](papers/01-odd-prime.pdf) · [TeX](manuscripts/prime) | Conditional product fidelity bound. Universal exact extraction of a cubic state from 2p²(p−2) copies without a planar hypothesis. | [Audit 1](REVIEW.md#odd), [extraction](code/ExtractionInstrument.lean), [conditional estimate](code/CubicBound.lean) |
-| [2. Composite dimension](papers/02-composite.pdf) · [TeX](manuscripts/composite) | Prime-dimensional projection of one nonstabilizer and a uniform conversion rate for bounded exponent. Rank applications are conditional. | [Audit 2](REVIEW.md#composite), [descent](code/UniformDescent.lean), [transfer](code/CompositeTransfer.lean) |
+| [1. Odd primes](papers/01-odd-prime.pdf) · [TeX](manuscripts/prime) | Conditional product fidelity bound. Universal exact extraction of a cubic state from 2p²(p−2) copies without a planar hypothesis. | [Audit 1](REVIEW.md#odd), [16 results](checks/prime-lean.md), [entry point](code/PaperPrime.lean) |
+| [2. Composite dimension](papers/02-composite.pdf) · [TeX](manuscripts/composite) | Prime-dimensional projection of one nonstabilizer and a uniform conversion rate for bounded exponent. Rank applications are conditional. | [Audit 2](REVIEW.md#composite), [7 results](checks/composite-lean.md), [entry point](code/PaperComposite.lean) |
 | [3. Strange states](papers/03-strange.pdf) · [TeX](manuscripts/strange) | Exact equatorial conversion through six inputs. Four and five inputs give 3/8 for fixed measurements and 5/8 with feedback. | [Audit 3](REVIEW.md#strange), [four inputs](formal/lean/FourOptimal.lean), [witnesses](formal/lean/StrangeMatch.lean) |
 | [4. Seven-copy CCZ](papers/04-seven-ccz.pdf) · [TeX](manuscripts/seven) | Pointwise universal probabilities m₃/3 and m₃/2. The paper also classifies the 119 types of first informative measurement. | [Audit 4](REVIEW.md#seven), [construction](formal/lean/SevenCircuit.lean), [signed flags](formal/lean/SevenOptimum.lean) |
 | [5. Heralded conversion](papers/05-field.pdf) · [TeX](manuscripts/field) | The field test changes when a catalyst must also be returned on failure. The fixed-catalyst criterion is normality on its smallest rational subspace. | [Audit 5](REVIEW.md#field), [matrix criterion](code/ReturnCriterion.lean), [ring padding](code/RingPadding.lean) |
 | [6. Deterministic synthesis](papers/06-deterministic.pdf) · [TeX](manuscripts/deterministic) | Arithmetic tests for the trace-one state projector and normalized Choi projector with a selectable finite catalyst. | [Audit 6](REVIEW.md#deterministic), [isometry](code/OrderIsometry.lean), [channel](code/ChannelLift.lean) |
 
-[Open the tagged release](https://github.com/TerminusAkivili/prime-stabilizer-research/releases/tag/v1.0.0) for the six PDFs and an archive of sources, data and checks. The archive includes a [file manifest](MANIFEST.sha256). The [audit](REVIEW.md) distinguishes assumptions in the mathematics from additional hypotheses still needed to connect the Lean proofs.
-
 ## Quick verification
 
-With Python 3.12, a C++17 compiler and the packages in [requirements.txt](requirements.txt), run from a clean copy of this directory.
+With Lean 4.29.1 and the [specified mathlib revision](REPRODUCE.md#lean) built, run the following in the two-paper archive or the complete tag.
 
 ```sh
 shasum -a 256 -c MANIFEST.sha256
-python3 -B verify.py
+PROOF_STATEMENTS=checks PROOF_JOBS=4 python3 -B formal/script/parallel_audit.py /path/to/mathlib code
 ```
 
-The second command checks 26 CSV files with 17 programs. The Lean checks are separate. With Lean 4.29.1 and the [specified mathlib revision](REPRODUCE.md#lean) already built, run
+The archive contains the [282 imported modules](checks/paper-modules.csv), of which 154 suffice for the first paper. Its clean build checked 3,426 theorem declarations, including generated ones. The same command on the complete tag includes all 309 modules in `code`. The separate [legacy proofs](formal/README.md) in `formal/lean` are outside the two entry points. Read the [Lean output](checks/statements.txt) beside the two statement indices. An axiom audit does not discharge hypotheses in a theorem type.
 
-```sh
-python3 -B formal/script/audit_sources.py /path/to/mathlib code formal/lean
-```
-
-The audit compiles project sources in a new temporary directory, then follows the dependencies of every theorem declaration. All 174 source modules passed this check in overlapping clean batches. The [statement index](checks/CLAIMS.md) shows 64 selected Lean types and links each to the relevant line of source. A successful run certifies the statements as written in Lean. Read the hypotheses of each statement before using it.
+For the computational checks in the full repository, install [requirements.txt](requirements.txt) under Python 3.12 and run `python3 -B verify.py` with a C++17 compiler available. All 17 programs passed, with all 26 data tables unchanged. See [REPRODUCE.md](REPRODUCE.md) for the remaining checks and TeX builds.
 
 ## Contributions and provenance
 

@@ -2,6 +2,8 @@
 
 Example: PROOF_JOBS=4 python3 parallel_audit.py /path/to/mathlib formal/lean code
 The source directories should be flat, with one Lean module per file.
+Set PROOF_STATEMENTS=checks to compare the output of PaperStatements.lean
+with the types in checks/statements.txt after the kernel dependency audit.
 The final check includes compiler-generated theorem declarations, so the
 reported count is not the number of mathematical results in the papers.
 """
@@ -123,6 +125,18 @@ with TemporaryDirectory() as tmp:
     body+=trace.replace('NAMES',','.join('`'+n for n in order))
     (root/'CheckProjectAxioms.lean').write_text(body)
     print(invoke([bin,'-j','1','-s','128000','CheckProjectAxioms.lean'],root,env),flush=True)
+    if os.environ.get("PROOF_STATEMENTS"):
+        source = Path(os.environ["PROOF_STATEMENTS"]).resolve()
+        client = "PaperStatements.lean"
+        (root / client).write_bytes((source / client).read_bytes())
+        printed = invoke([bin, "-j", "1", "-s", "128000", client], root, env)
+        expected = (source / "statements.txt").read_text().strip()
+        if printed != expected:
+            import difflib
+            changes = difflib.unified_diff(expected.splitlines(), printed.splitlines(),
+                                           fromfile="recorded", tofile="compiled", lineterm="")
+            raise RuntimeError("Statement output differs\n" + "\n".join(changes))
+        print("PASS PaperStatements.lean matched statements.txt", flush=True)
 print("Wall seconds",round(time.monotonic()-started,2))
 print('PASS',len(mods),'modules and the transitive dependencies of their theorem declarations')
 

@@ -1,6 +1,6 @@
 # Finite abelian systems in Lean
 
-[Manuscript](../manuscripts/composite/body.tex) · [Lean entry point](../code/PaperComposite.lean) · [Clean build and dependency check](../formal/script/parallel_audit.py)
+[PDF](../papers/02-composite.pdf) · [Printed types](statements.txt) · [Query source](PaperStatements.lean) · [Manuscript](../manuscripts/composite/body.tex) · [Lean entry point](../code/PaperComposite.lean) · [Clean build and dependency check](../formal/script/parallel_audit.py)
 
 ## Statements
 
@@ -11,9 +11,9 @@ The namespace is `AbelPauli`. A register is any finite additive abelian group X.
 | 1.1 | [one_copy_full](../code/AbelOne.lean), [Route.safe, Route.power, one_copy](../code/AbelRoute.lean) | One finite menu per group. An input can choose its own successful entry. Each entry is a sequence of prime-order measurements, logical decoders and a final change of coordinates. Nonzero probability, divisibility of the output prime and preservation on entangled inputs are proved. |
 | 5.1 | [physical_conversion, scores_eq, can_iff](../code/AbelRealize.lean), [uniform_conversion](../code/AbelUniform.lean) | For every integer d ≥ 2 and every γ > 0, one positive constant works for all finite groups killed by d, with no order bound. The supremum ranges over positive copy counts and full instruments with the output cap. |
 | 5.2 | [Channel.records, Channel.mean](../code/AbelRecords.lean) | Both inequalities, with the denominator moved to the left. The output group depends on the record. Integer division, unused copies, independent repetition and the complete expectation are included. |
-| 5.3 | [Draw.one_measurement, Draw.logical](../code/AbelOneStep.lean), [variance_exact](../code/AbelVariance.lean), [push_alpha](../code/AbelLogical.lean) | Uniform nonzero label and uniform outcome for any elementary isotropic subgroup and commuting lift. The constant is p+2p³. Impossible records have zero logical statistic. An actual decoder realizes the statistic on every nonzero record. |
+| 5.3 | [Draw.one_measurement, Draw.logical](../code/AbelOneStep.lean), [Draw.variance_exact](../code/AbelVariance.lean), [push_alpha](../code/AbelLogical.lean) | Uniform nonzero label and uniform outcome for any elementary isotropic subgroup and commuting lift. The constant is p+2p³. Impossible records have zero logical statistic. An actual decoder realizes the statistic on every nonzero record. |
 | 6.1 | [large_sector](../code/AbelUniform.lean), [make_tests](../code/AbelTests.lean) | A uniform finite modulus for the implication in the paper. Given the lower-exponent induction hypothesis and fixed positive thresholds on the gap and a sector probability, the conversion rate has a strictly positive lower bound. |
-| 7.1 | [exact_products](../code/AbelExact.lean) | Assumes only the exact inequality in (7.1) for the prime divisors of d. The exponent is B divided by 200 times the number of distinct prime divisors times the maximum copy count. |
+| 7.1 | [exact_products](../code/AbelExact.lean) | Assumes only the exact inequality in (7.1) for the prime divisors of d. The exponent is B / (200 s max Kₚ), with s the number of distinct prime divisors. |
 | 7.2 | [approx_products, ProductEstimates](../code/AbelApprox.lean) | Assumes only the fidelity inequality in (7.1). The positive constant precedes the quantifiers over the index set, all register sizes and groups, all inputs, the joint approximant and its error. The result includes the bound for every nearby vector and for the minimum approximate rank. |
 
 ## Operational model
@@ -33,4 +33,4 @@ The [circuit syntax](../code/AbelChannel.lean) has finite intermediate systems a
 
 ## External inputs
 
-Neither the one-copy nor the conversion theorem requires a rank estimate or a planar hypothesis. [ExactInput and ApproxInput](../code/AbelPrimes.lean) state the two distinct hypotheses of Section 7 using normalized cubic states. [PaperComposite](../code/PaperComposite.lean) derives the odd-prime cases from the first paper's residue estimates. The exact case uses the spectral input. The fidelity case also uses the wire correlation input. No shear price is needed. If d is even, these reductions still take the p=2 case of (7.1) as an input. The binary swap calculation discussed in the text is not used as a proved theorem by these entry points.
+Neither the one-copy nor the conversion theorem requires a rank estimate or a planar hypothesis. [ExactInput and ApproxInput](../code/AbelPrimes.lean) state the two distinct hypotheses of Section 7 using normalized cubic states. [PaperComposite](../code/PaperComposite.lean) derives the odd-prime cases from the first paper's residue estimates. The exact case uses the spectral input. The fidelity case also uses the wire correlation input. No shear price is needed. If d is even, these reductions still take the p=2 case of (7.1) as an input. Section 7 cites the all-length CCZ inequality of Labib and Russo, Theorem 1. This is external to the Lean development.

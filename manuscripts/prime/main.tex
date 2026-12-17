@@ -18,28 +18,29 @@
 \newcommand{\norm}[1]{\lVert#1\rVert}
 \newcommand{\subhead}[1]{\paragraph{#1.}}
 \PaperHeading{Approximate stabilizer rank in odd prime dimension}%
-  {Stabilizer rank in odd prime dimension}{zhong, xun zhe}{December 17, 2026}
+  {Stabilizer rank in odd prime dimension}{zhong, xun zhe}{December 17, 2026\quad (v1.1.0)}
 
 \begin{document}
 \begin{abstract}
-Fix an odd prime $p$. We study the number of stabilizer states needed
-to approximate a product of pure states on $p$-level systems. A single
-summand may entangle all the factors.
+How many stabilizer states are needed to approximate a product
+of pure states when a single summand may entangle all the factors?
+Fix an odd prime $p$, and let $D$ be the sum of the infidelities of
+the factors to their nearest stabilizers. Assuming the planar
+spectral rules and the wire correlation inequality of
+\emph{Arithmetic tensor geometry}, we bound the squared fidelity
+with any sum of $r$ stabilizers by $r\exp(-c_pD)$. The constant
+$c_p>0$ is independent of the sizes of the factors.
 
-Assume the planar spectral, code and correlation formulas of
-\emph{Arithmetic tensor geometry}. The squared fidelity with any
-sum of $r$ stabilizer states is at most $r\exp(-c_p D)$, where $D$
-is the sum of the infidelities of the factors to their nearest
-stabilizers. The constant $c_p>0$ is independent of the number of
-sites in a factor. For $n$ copies of the three-site cubic phase
-state we obtain $r\,2^{-n/200}$, and $r\,2^{-0.007n}$ for $p=3$.
+For $n$ copies of the cubic phase state, a permutation controlled
+by quadratic residues gives the bound $r\,2^{-0.0022n}$.
+A second construction uses the Gaussian cut formula for an additive
+graph. Together they give $r\,2^{-n/200}$ for every odd prime and
+$r\,2^{-0.007n}$ for $p=3$.
 
-The proof compares two placements of a controlled permutation. A shear
-saves cost at two field elements. A second construction uses quadratic
-residues to obtain a saving with probability bounded away from zero.
-Independently of the planar results, we give a fixed stabilizer protocol
-that extracts the cubic state from $2p^2(p-2)$ identical copies of any
-pure nonstabilizer with positive probability.
+Without geometric assumptions, one fixed instrument for each input
+size extracts the cubic state with positive probability from
+$2p^2(p-2)$ copies of any pure nonstabilizer. We give Lean proofs
+of the numbered results with the geometric inputs stated explicitly.
 \end{abstract}
 \MakePaperTitle
 
