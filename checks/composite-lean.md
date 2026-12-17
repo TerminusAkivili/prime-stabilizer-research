@@ -33,4 +33,14 @@ The [circuit syntax](../code/AbelChannel.lean) has finite intermediate systems a
 
 ## External inputs
 
-Neither the one-copy nor the conversion theorem requires a rank estimate or a planar hypothesis. [ExactInput and ApproxInput](../code/AbelPrimes.lean) state the two distinct hypotheses of Section 7 using normalized cubic states. [PaperComposite](../code/PaperComposite.lean) derives the odd-prime cases from the first paper's residue estimates. The exact case uses the spectral input. The fidelity case also uses the wire correlation input. No shear price is needed. If d is even, these reductions still take the p=2 case of (7.1) as an input. The binary swap calculation discussed in the text is not used as a proved theorem by these entry points.
+Neither the one-copy nor the conversion theorem requires a rank estimate or a planar hypothesis. [ExactInput and ApproxInput](../code/AbelPrimes.lean) state the two distinct hypotheses of Section 7 using normalized cubic states. [PaperComposite](../code/PaperComposite.lean) proves both estimates from the planar hypotheses in the first paper. Its declarations `planar_exact_products` and `planar_approx_products` cover every integer d ≥ 2. The exact case uses only the spectral input. The fidelity case also uses the wire correlation input. No shear price or separate assumption at p = 2 is needed.
+
+## The binary calculation
+
+The odd-prime cases use the first paper's residue estimates. For p = 2 the [square of a stabilizer amplitude](../code/BinarySquare.lean) is proportional to a character on the support. The [three-copy identity](../code/BinaryTriple.lean) expresses the product of three amplitudes through one copy of the state and a [sum over its Pauli modes](../code/BinarySignal.lean). The [three local ports](../code/BinaryPorts.lean) give a code over the binary field. Applying the code bound and cancelling one copy gives [the triangle bound](../code/BinaryTriangle.lean) without division by two in the field. The case of zero chart value is treated separately.
+
+[BinaryPhase](../code/BinaryPhase.lean) checks vanishing third differences. [BinaryWave](../code/BinaryWave.lean), [BinaryPath](../code/BinaryPath.lean) and [BinaryPair](../code/BinaryPair.lean) carry the full Pauli dictionary through the two wings of the circuit. [BinarySwap](../code/BinarySwap.lean) proves the swap price and the event probability one half. The [exact](../code/RateExactDiff2.lean) and [fidelity](../code/RateDiff2.lean) rate certificates yield the [normalized binary inequalities](../code/BinaryRank.lean) at every copy count.
+
+```sh
+PROOF_ROOTS=PaperComposite PROOF_JOBS=4 python3 formal/script/parallel_audit.py /path/to/mathlib formal/lean code
+```

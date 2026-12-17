@@ -26,7 +26,7 @@ The names below are in the Synthesis namespace unless another namespace is given
 
 ## Physical inputs
 
-The [primitive circuit syntax](../code/SynthRaw.lean) and [finite copy budget](../code/SynthBudget.lean) are shared with the [fifth paper](field-lean.md). Theorem 1.1 and Proposition 5.2 use [Deaconu p](../code/SynthLarge.lean) in the sufficient direction when p is at least five. The condition states a published square-unitary synthesis result. It is explicit in these theorem statements. Both necessity directions, all number-theoretic lemmas and the entire qubit corollary are independent of that input.
+The [primitive circuit syntax](../code/SynthRaw.lean) and [finite copy budget](../code/SynthBudget.lean) are shared with the [fifth paper](field-lean.md). [Exact isometry synthesis](../code/SynthIsometry.lean) for every prime is proved with clean ancillary sites. See the [construction for odd primes](field-lean.md#exact-synthesis-for-odd-primes). Neither classification requires an external synthesis or number-theory hypothesis.
 
 ```sh
 PROOF_ROOTS=PaperDeterministic PROOF_JOBS=4 python3 formal/script/parallel_audit.py /path/to/mathlib formal/lean code
