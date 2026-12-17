@@ -1,4 +1,5 @@
 import TernaryThreshold
+import AbelFirst
 
 namespace Ternary
 open Finset
@@ -27,22 +28,22 @@ theorem Good.room (a : Good k) (b : r<n) : (menu k).Nonempty := by
   obtain ⟨v,rfl⟩ := (lab n).surjective u
   exact ⟨v,in_menu.mpr ⟨perp_iff.mp hu,mt group_iff.mpr nu⟩⟩
 
-theorem Calibrated.staticUpper (c : Calibrated D f ok) {u : (W n → ℂ) → ℝ}
-    (a : Static 3 ok u) (p : Good k) (m : n=r+d+1) (z : group k=⊥) :
+theorem Calibrated.basedUpper (c : Calibrated D f ok) {u : (W n → ℂ) → ℝ}
+    (a : Static 3 (Based K ok) u) (p : Good k) (m : n=r+d+1) (z : group k≤K) :
     u f≤chance n (D.fixed d k) := by
-  rcases a.sectors c.clear with e|⟨K,i,x,q⟩
+  rcases a.sectors (Based.clear K c.clear) with e|⟨J,i,x,⟨A,_,⟨e,_⟩,b⟩,q⟩
   · rw [e];exact chance_nn _ _
-  have l : group k≤K := by rw [z];exact bot_le
+  have l : group k≤J := z.trans (e.trans_eq b)
   clear z
   induction d generalizing r with
   | zero =>
     have e := quota p (by omega) x.le l
-    subst K
+    rw [← e] at q
     rw [Objective.fixed,chance_sum]
     exact q (resolution p) f _ (fun _ => chance_nn _ _)
-      (fun s A g _ => c.upper p (by omega) s A g)
+      (fun s A g _ => c.upper p (by omega) s A ⟨g.1,g.2.1,g.2.2.1,g.2.2.2.2⟩)
   | succ d ih =>
-    have ne : group k≠K := by
+    have ne : group k≠J := by
       intro y
       rw [← y] at x
       have := rank_end p x
@@ -50,20 +51,33 @@ theorem Calibrated.staticUpper (c : Calibrated D f ok) {u : (W n → ℂ) → �
     obtain ⟨v,b,w⟩ := advance i (lt_of_le_of_ne l ne)
     exact (ih (p.next b) (by omega) w).trans (chance_mono (D.bound_f b _))
 
-theorem Calibrated.staticLower (c : Calibrated D f ok) (a : Good k) (m : n=r+d+1) :
-    ∃ u,Static 3 ok u ∧ chance n (D.fixed d k)≤u f := by
+theorem Calibrated.basedLower (c : Calibrated D f ok) (a : Good k) (m : n=r+d+1) (z : K≤group k) :
+    ∃ u,Static 3 (Based K ok) u ∧ chance n (D.fixed d k)≤u f := by
   induction d generalizing r with
   | zero =>
-    obtain ⟨u,p,h⟩ := (a.schedule (by omega)).fixed (resolution a) ok
+    obtain ⟨u,p,h⟩ := (a.schedule (by omega)).fixed (resolution a) (Based K ok)
     refine ⟨u,p,?_⟩
     rw [Objective.fixed,chance_sum]
-    exact h f _ (c.lower a (by omega))
+    apply h
+    intro i
+    exact (c.lower a (by omega) i).imp_right fun ⟨g,t⟩ =>
+      ⟨fun A u v w => ⟨z.trans w.ge,g A u v w⟩,t⟩
   | succ d ih =>
     rw [Objective.fixed]
     obtain ⟨v,b,e⟩ := exists_mem_eq_sup (menu k) (a.room (by omega))
       (fun v => D.fixed d (sn k v))
     rw [e]
-    exact ih (a.next (in_menu.mp b)) (by omega)
+    exact ih (a.next (in_menu.mp b)) (by omega) (z.trans (group_mono k v))
+
+theorem Calibrated.staticUpper (c : Calibrated D f ok) {u : (W n → ℂ) → ℝ}
+    (a : Static 3 ok u) (p : Good k) (m : n=r+d+1) (z : group k=⊥) :
+    u f≤chance n (D.fixed d k) :=
+  c.basedUpper (a.weaken (ok':=Based ⊥ ok) fun _ g => ⟨bot_le,g⟩) p m z.le
+
+theorem Calibrated.staticLower (c : Calibrated D f ok) (a : Good k) (m : n=r+d+1) :
+    ∃ u,Static 3 ok u ∧ chance n (D.fixed d k)≤u f := by
+  obtain ⟨u,h,t⟩ := c.basedLower a m bot_le
+  exact ⟨_,h.weaken fun _ e => e.2,t⟩
 
 end
 

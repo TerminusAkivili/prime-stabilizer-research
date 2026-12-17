@@ -38,6 +38,9 @@ inductive Schedule (p : ℕ) : {X Y J : Type} → [AddCommGroup X] → [AddCommG
       Schedule p (fun i => pull s.ker.subtype (z i))
   | measure {X : Type} [AddCommGroup X] [Fintype X] {H : AddSubgroup (Label X)}
       (l : Lift H) : Schedule p l.proj
+  | reindex {X Y I J : Type} [AddCommGroup X] [AddCommGroup Y]
+      [Fintype X] [Fintype Y] [Fintype I] [Fintype J] {F : I → Op X Y}
+      (a : Schedule p F) (e : J ≃ I) : Schedule p (fun j => F (e j))
   | seq {X Y Z I J : Type} [AddCommGroup X] [AddCommGroup Y] [AddCommGroup Z]
       [Fintype X] [Fintype Y] [Fintype Z] [Fintype I] [Fintype J]
       {F : I → Op X Y} {G : J → Op Y Z} (a : Schedule p F) (b : Schedule p G) :
@@ -80,6 +83,10 @@ theorem Schedule.regular {F : I → Op X Y} (h : Schedule p F) : Regular F := by
   | mask s => exact regular_channel (.mask s) (parallel_mask s)
   | split s z hz => exact regular_channel (.split s z hz) (parallel_split s z)
   | measure l => exact regular_channel (.pause l) l.parallel
+  | @reindex X Y I J _ _ _ _ _ _ F _ e a =>
+    exact ⟨fun j => a.safe (e j),fun f g =>
+      (e.sum_comp (fun i => bracket (F i f) (F i g))).trans (a.balanced f g),
+      fun i j => a.parallel (e i) (e j)⟩
   | seq _ _ a b => exact a.seq b
 
 end

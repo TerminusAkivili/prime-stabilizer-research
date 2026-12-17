@@ -61,6 +61,7 @@ bounded by summing the successful sectors in one unsigned code. -/
 theorem Static.sectors (r : Static p ok a) (o : Unlocked ok) :
     a=0 ∨ ∃ K : AddSubgroup (Label X), K≤perp K ∧
       Fintype.card K * Fintype.card T=Fintype.card X ∧
+      (∃ A,Live A ∧ ok A ∧ checks A=K) ∧
       ∀ {I : Type} [Fintype I] {t : I → Code X},Resolution K t →
       ∀ f (v : I → ℝ),(∀ i,0≤v i) →
       (∀ i A,GoodRecord ok (t i) A → A f≠0 → mass ((t i).proj f)≤v i) →
@@ -71,7 +72,7 @@ theorem Static.sectors (r : Static p ok a) (o : Unlocked ok) :
   · obtain ⟨k,hk,nk⟩ := y
     have z := Live.mk (g.safe k) nk
     have e (j) (p : G j≠0) := g.parallel.checks_eq p nk
-    refine Or.inr ⟨checks (G k),z.iso,z.clear (o _ z (m k hk)),?_⟩
+    refine Or.inr ⟨checks (G k),z.iso,z.clear (o _ z (m k hk)),⟨_,z,m k hk,rfl⟩,?_⟩
     intro I _ t h f v nv w
     rw [l,h.on_set G D e]
     apply sum_le_sum
