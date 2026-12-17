@@ -1,6 +1,6 @@
 # The odd-prime paper in Lean
 
-[PDF](../papers/01-odd-prime.pdf) · [Printed types](statements.txt) · [Query source](PaperStatements.lean) · [Manuscript](../manuscripts/prime/body.tex) · [Lean entry point](../code/PaperPrime.lean) · [Rebuild script](../formal/script/parallel_audit.py)
+[PDF](../papers/01-odd-prime.pdf) · [Printed types](statements.txt) · [Query source](PaperStatements.lean) · [Manuscript](../manuscripts/prime/body.tex) · [Planar hypotheses](geometry/statements.txt) · [From the plane](../code/ATGPrime.lean) · [Finite rules](../code/PaperPrime.lean) · [Rebuild script](../formal/script/parallel_audit.py)
 
 ## Statements
 
@@ -25,15 +25,21 @@ All powers of 2 in the table refer to the normalized states in the paper. A fini
 | 6.2 | [Weyl.compression](../code/DecoderCompress.lean) | A complete finite instrument independent of the input, a dimension cutoff depending only on p, and probability at least 1/6. |
 | 6.3 | [Qutrit.strange_rank](../code/PrimeStrange.lean) | For every copy count and every error in [0,1), with exponent 874/1000000. This concerns the rank lower bound. The separate Strange conversion paper asks a different question. |
 
-## Geometry retained as hypotheses
+## From planar systems to the comparison
 
-The scope is conditional exactly as in Section 2. The interfaces use the finite configurations needed in the proofs. The logical hypotheses are visible in the Lean theorem types. A check of axiom dependencies alone cannot establish them.
+The declarations in the table expose useful intermediate assumptions. [ATGPrime](../code/ATGPrime.lean) proves the corresponding rank and fidelity bounds with the geometric inputs of Section 2. Read [the definitions](geometry/statements.txt#L1-L97) before the [specializations](geometry/statements.txt#L114-L151). The [proof audit](../REVIEW.md#odd) locates the external results in the reference edition.
 
-* Item 1 supplies a nonempty family of [Spectrum](../code/PlanarPair.lean) values. The nonnegative chart value represents the exponential of cost divided by the width at that scale. [FourChart](../code/PlanarFour.lean) and [ThreeChart](../code/TriChart.lean) package the rules for sums, products, local maps and diagonal wires, including sending four indices from the centre. [Atlas.relay](../code/PlanarAtlas.lean) transports the endpoints by wires. The two triangle charts can be contracted at their common centre.
-* Item 2 enters as [Graphs](../code/PlanarComplete.lean) on additive permutation graphs. [GraphRule](../code/PlanarCut.lean) specifies the rectangular cut formula with the Gaussian weights already evaluated. The metric equations determine those weights by `rectangle_quadrature`. The projection counts for the shear are proved. This interface takes the specialized integral rule as input. It does not formalize Gaussian integration or the general code theorem.
-* Item 3 enters as [WireCorrelation](../code/PlanarAtlas.lean). A common upper bound on the chart values relative to the wire controls the squared cosine with that wire. This formulation avoids taking a logarithm at zero. The family is the same one on which all the upper bounds hold.
+1. [Ordinary](../code/GeoOrdinary.lean) assigns a nonnegative value to each finite planar tensor. The local map, tensor product, diagonal and direct sum laws are fields of this structure. The theorem takes a nonempty family of these structures. [The Gaussian normalization](../code/GeoNormal.lean), [width](../code/GeoWidth.lean), [the metric formulas](../code/GeoPerimeter.lean) and [the charts](../code/GeoSystem.lean) derive the finite spectral rules, including triangles and transport between endpoints. The proof of `exact_residue` uses only this first input.
+2. [CodeFormula](../code/GeoGaussian.lean) gives a Gaussian integral of logarithmic flattening ranks for four-site additive codes. Lean proves the [rank calculation](../code/GeoRank.lean) and [rectangle quadrature](../code/GeoQuadrature.lean). It then derives [the graph rule](../code/GeoSystem.lean) used to price a shear. The code formula itself remains an assumption for these rates.
+3. [AngleLaw](../code/GeoAngle.lean) bounds the cost of a product of wires at strictly positive squared cosine, for the same family of ordinary systems. [Correlation](../code/GeoCorrelation.lean) derives the normalized wire estimate used in the finite comparison. The modular construction behind the angle law is external.
 
-[Planar.assemble](../code/PlanarComplete.lean) builds the comparison scheme. The numerical conclusions take no comparison scheme, extraction rate, or successful-code hypothesis from the caller. For 1.1, items 1 and 3 suffice. For 1.3 and Sections 5 and 6 up through Lemma 6.2, no geometry is used. The statement about exact rank in 4.1 needs only item 1.
+[Planar.assemble](../code/PlanarComplete.lean) constructs the comparison scheme. The product theorem `prime_products` and the fidelity bound `approx_residue` use inputs 1 and 3. The shear bounds `cubic_lower` and `exact_blocks` use 1 and 2. The stronger approximate bounds `cubic_upper`, `cubic_three_upper` and `strange_lower` use all three. Theorem 1.3, Section 5 and Lemmas 6.1 and 6.2 use no geometry. Scanning kernel axioms alone cannot discharge the explicit hypotheses.
+
+## Two physical implementations
+
+The [additional queries](circuits/PaperStatements.lean) give [both statements](circuits/statements.txt) in the common circuit language. For Theorem 1.3, [transfer](../code/PrimeSend.lean) realizes each nonzero plan up to a nonzero scalar as a record of a stabilizer schedule. A plan with zero kernel is rejected. [extraction_circuit](../code/PrimeInstrument.lean) first draws the plan independently of the unknown input. The proof retains positivity on every nonstabilizer and a uniform lower bound on each compact set of them. The two implementations need not have the same record probabilities.
+
+For Lemma 6.2, [the unitary test](../code/PrimeUnitary.lean) identifies the coherent change of coordinates as a Clifford, and [physical_read](../code/PrimeMeasurement.lean) reads out one coordinate. The mixture keeps both [the independent random choice and the full transcript](../code/PrimeMixture.lean). [compression_circuit](../code/PrimeCompression.lean) proves the cutoff and the bound 1/6 for this implementation. These are existence results at any finite size with no efficiency guarantee.
 
 ## Operational and quantitative details
 

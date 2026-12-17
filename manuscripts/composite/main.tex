@@ -12,7 +12,7 @@
 \newcommand{\norm}[1]{\lVert#1\rVert}
 \newcommand{\subhead}[1]{\paragraph{#1.}}
 \PaperHeading{Pauli projections and stabilizer rank in composite dimension}%
-  {Pauli projections in composite dimension}{zhong, xun zhe}{December 17, 2026\quad (v1.1.0)}
+  {Pauli projections in composite dimension}{zhong, xun zhe}{December 17, 2026\quad (v1.3.0)}
 
 \begin{document}
 \begin{abstract}
@@ -29,10 +29,13 @@ conversion rate is bounded below by a positive constant times the
 infidelity to the nearest stabilizer. At fixed discount the constant
 depends only on $d$, even as $|G|$ tends to infinity.
 
-Neither result requires tensor geometry. Given separate rank
-estimates for cubic states at the primes dividing $d$, we deduce
-exact and approximate stabilizer rank bounds for products of pure
-states. The Lean proofs retain these inputs explicitly.
+Both results are independent of tensor geometry. For products of
+pure states we deduce exact rank bounds from ordinary planar
+spectral rules, and approximate rank bounds with an additional
+correlation inequality. In characteristic two a three-copy
+identity gives the required estimate on a triangle. No separate
+binary rank bound is assumed in these deductions.
+
 \end{abstract}
 \MakePaperTitle
 

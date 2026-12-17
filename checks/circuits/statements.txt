@@ -1,0 +1,54 @@
+def PrimeCircuit.Success : (p : ℕ) →
+  [Fact (Nat.Prime p)] → {X : Type} → AbelPauli.Op (RegisterPath.Inputs p X) (Postselect.Triple p) → Prop :=
+fun p [Fact (Nat.Prime p)] {X} A =>
+  ∀ (f : X → ℂ), ∃ a, A (RankTransfer.copies (RegisterPath.count p) f) = a • Planar.cubicUnit p
+PrimeCircuit.transfer {p : ℕ} [Fact (Nat.Prime p)] {X : Type} [Fintype X] [AddCommGroup X] [Module (ZMod p) X]
+  (odd : p ≠ 2) (s : Postselect.Plan p X) :
+  ∃ B c,
+    c ≠ 0 ∧
+      (AbelPauli.Branch p B ∨ B = 0) ∧
+        ∀ (f : X → ℂ), B (RankTransfer.copies (RegisterPath.count p) f) = c • Postselect.play s f
+PrimeCircuit.correct {p : ℕ} [Fact (Nat.Prime p)] {X : Type} [Fintype X] [AddCommGroup X] [Module (ZMod p) X]
+  {s : Postselect.Plan p X} {B : AbelPauli.Op (RegisterPath.Inputs p X) (Postselect.Triple p)} {c : ℂ} (odd : p ≠ 2)
+  (h : ∀ (f : X → ℂ), B (RankTransfer.copies (RegisterPath.count p) f) = c • Postselect.play s f) (z : ℂ) :
+  PrimeCircuit.Success p (B ∘ₗ (z • LinearMap.id))
+PrimeCircuit.extraction_circuit {p : ℕ} [Fact (Nat.Prime p)] {X : Type} [Fintype X] [AddCommGroup X] [Module (ZMod p) X]
+  (odd : p ≠ 2) :
+  ∃ q,
+    AbelPauli.Adaptive p (PrimeCircuit.Success p) q ∧
+      (∀ (f : X → ℂ),
+          RankTransfer.mass f = 1 →
+            ¬PauliLine.Ray p f →
+              0 < q (RankTransfer.copies (RegisterPath.count p) f) ∧
+                q (RankTransfer.copies (RegisterPath.count p) f) ≤ 1) ∧
+        ∀ (S : Set (X → ℂ)),
+          IsCompact S →
+            (∀ f ∈ S, RankTransfer.mass f = 1 ∧ ¬PauliLine.Ray p f) →
+              ∃ r, 0 < r ∧ r ≤ 1 ∧ ∀ f ∈ S, r ≤ q (RankTransfer.copies (RegisterPath.count p) f)
+def PrimeCircuit.Mixture : ℕ →
+  {X Y J : Type} → [Fintype X] → [Fintype Y] → [AddCommGroup X] → [AddCommGroup Y] → (J → Fidelity.Kernel X Y) → Prop :=
+fun p {X Y J} [Fintype X] [Fintype Y] [AddCommGroup X] [AddCommGroup Y] K =>
+  ∃ A B x x_1 e w T,
+    RankTransfer.mass w = 1 ∧
+      (∀ (a : A), AbelPauli.Schedule p (T a)) ∧ ∀ (j : J), AbelPauli.kernel (K j) = w (e j).1 • T (e j).1 (e j).2
+PrimeCircuit.clifford_of_live {X Y : Type} [Fintype X] [Fintype Y] [AddCommGroup X] [AddCommGroup Y]
+  {T : AbelPauli.Op X Y} (l : AbelPauli.Live T)
+  (h : ∀ (f g : X → ℂ), RankTransfer.bracket (T f) (T g) = RankTransfer.bracket f g)
+  (card : Fintype.card X = Fintype.card Y) : ∃ C, ↑C.map = T
+PrimeCircuit.gaussian_turn {p : ℕ} [Fact (Nat.Prime p)] {X Y : Type} [Fintype X] [Fintype Y] [AddCommGroup X]
+  [AddCommGroup Y] [Module (ZMod p) X] [Module (ZMod p) Y] (odd : 2 ≠ 0) {K : X × Y → ℂ} (a : Gauss.Form p K)
+  (h :
+    ∀ (f g : X → ℂ), RankTransfer.bracket ((AbelPauli.kernel K) f) ((AbelPauli.kernel K) g) = RankTransfer.bracket f g)
+  (card : Fintype.card X = Fintype.card Y) : AbelPauli.Schedule p fun x => AbelPauli.kernel K
+PrimeCircuit.physical_read {p : ℕ} [Fact (Nat.Prime p)] {X : Type} [Fintype X] [AddCommGroup X] [Module (ZMod p) X]
+  (odd : 2 ≠ 0) (i : Weyl.Decode.Dir p X) : AbelPauli.Schedule p fun b => AbelPauli.kernel (Weyl.Decode.gate i b)
+PrimeCircuit.compression_circuit {p : ℕ} [Fact (Nat.Prime p)] (odd : 2 ≠ 0) :
+  ∃ N,
+    1 ≤ N ∧
+      ∀ (n : ℕ),
+        ∃ m ≤ N,
+          ∃ J x K,
+            PrimeCircuit.Mixture p K ∧
+              Fidelity.Gate p K ∧
+                ∀ (f : Weyl.Register p n → ℂ),
+                  RankTransfer.mass f = 1 → Weyl.alpha p f ≤ 1 / 2 → 1 / 6 ≤ ∑ j, Weyl.retained p (Fidelity.act (K j) f)

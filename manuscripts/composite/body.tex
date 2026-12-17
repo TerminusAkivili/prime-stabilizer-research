@@ -78,10 +78,13 @@ Pauli compression for products of qubit states. Here the random
 measurements must lie in a prescribed commuting subgroup. We
 keep a bounded extra group throughout the induction.
 
-Sections~2--4 prove Theorem~\ref{structure}. Sections~5 and~6 give
-the conversion bound. Only Section~7 requires rank estimates at
-the individual primes. The last section describes the formal proof
-and the hypotheses used to supply those estimates.
+Sections~2--4 prove Theorem~\ref{structure}. Sections~5 and~6
+give the conversion bound. In Section~7 we isolate the two
+estimates on cubic states that suffice for the rank applications.
+At odd primes the residue argument of~\cite{Prime} gives both.
+At the prime two we use a three-copy identity for stabilizers
+and the fact that a nontrivial shear is a swap. The last section
+explains which hypotheses remain in the Lean statements.
 
 \section{The Pauli system on an outcome space}
 
@@ -551,12 +554,13 @@ planar spectral rules. The fidelity estimate also uses the wire
 correlation inequality of~\cite{ATG}. Neither needs the Gaussian
 cut formula.
 
-For $p=2$ the state $C_2$ is the CCZ state. Labib and
-Russo~\cite[Theorem~1]{LR} give
-$F(C_2^{\otimes n},v)\le\chi(v)2^{-0.013612n}$
-for every $n\ge1$. This implies both estimates, taking
-$v=C_2^{\otimes n}$ for the first. The binary result is external
-to the Lean proof and is needed only for even $d$.
+At $p=2$ the target is CCZ. The stronger exponent $0.013612$
+of Labib and Russo~\cite[Theorem 1]{LR} implies both estimates
+by projection onto the line through $v$. We give a derivation
+of the weaker constants in~\eqref{external} from the same
+planar inputs as for odd primes. We first show how to use the
+two estimates, keeping the exact and approximate arguments
+separate.
 
 \begin{thm}[Exact products in all fixed dimensions]\label{exactproducts}
 Assume the exact part of~\eqref{external}. If $B$ input blocks are nonstabilizers, then
@@ -594,8 +598,179 @@ This proves the last assertion and gives the same lower bound for
 the minimum rank in the closed ball of radius $\epsilon$.
 \end{proof}
 
-\section{Finite formulations and external estimates}
-The \href{https://github.com/TerminusAkivili/prime-stabilizer-research/blob/v1.1.0/checks/composite-lean.md}{statement index for this version}
+\subsection{A triangle in characteristic two}
+We supply the binary case of~\eqref{external}. As in~\cite[Section 2]{Prime}, take a nonempty family of ordinary
+planar spectral systems. At a fixed placement write $H$ for
+the cost in nats. It is additive under tensor product, cannot increase
+under local linear maps and charges a shared index the logarithm
+of its size times the half-perimeter of its active sites.
+For a placement of half-perimeter $W>0$ the quantity
+$\exp(H/W)$ is subadditive under sums. We set $H(0)=-\infty$.
+Only the fidelity argument will use the additional inequality
+\[
+ \sup_H H(T)\ \ge\ H(I)-W\log(\gamma^{-2})
+\]
+for a product of wires $I$ and a tensor $T$ of positive absolute
+Frobenius cosine $\gamma$ with $I$. We take natural logarithms. The supremum
+uses the same family throughout~\cite[Theorem 8.3]{ATG}.
+
+Let the outer vertices of a triangle be $(\pm x,y)$, where
+$0<x<1$ and $x^2+y^2 =1$ with $y>0$. The third vertex is the origin. For binary spaces $V_1,V_2,V_3$ put
+\[
+   L=x\log|V_1|+x\log|V_2|+(1-x)\log|V_3|.
+\]
+We claim $H(f)\le L$ for any stabilizer tensor on
+$V=V_1\oplus V_2\oplus V_3$. The three coefficients charge
+each pair exactly its distance and the triple its
+half-perimeter. We give the linear argument used in the formal
+proof, since the two-copy change of variables involving division
+by two is unavailable.
+
+\subhead{Linear images}
+First consider $\sum_{t\in U}\ket{a_1t,a_2t,a_3t}$ for linear
+maps $a_i:U\to V_i$. We prove the bound with each $V_i$ replaced
+by the image of $a_i$. Suppose some $t$ lies outside the sum of
+the kernels of the maps active at $t$, meaning $a_i t\ne0$.
+Choose a linear functional vanishing on this sum and taking value
+one at $t$. Split $U$ into its kernel and the line of $t$. On
+the kernel the image dimension drops by one for each active map.
+The extra line is one shared bit at the active vertices, followed
+by local addition. Its charge is covered by the decreases in $L$,
+so induction applies.
+
+Otherwise each $t$ lies in the indicated sum. Any two kernels
+intersect trivially, since a vector killed by the first two would
+have to belong to the kernel of the only remaining active map,
+or be zero. Also $\ker a_3\subset\ker a_1+\ker a_2$ by applying
+the condition on $\ker a_3$. Applying it on all of $U$ now gives
+$U=\ker a_1+\ker a_2$. The same holds cyclically. Each pair of
+maps therefore identifies $U$ with the product of its two images,
+and the three image sizes are equal. The tensor is the graph of
+a linear map from the first two images to the third. Expanding
+the equation of this graph by characters of the third image
+uses one shared index of that size and local maps. Its charge
+is exactly the claimed allowance. This proves the bound for
+linear images, including the zero-dimensional case.
+
+\subhead{The third copy}
+Let $M\subset V\oplus\widehat V$ be the Pauli label space of
+$f$, with shift projection $D$. Write $k$ for the number of
+labels in $M$ with zero shift. Define
+\[
+      S(a,b)=\sum_{\xi:(a,\xi)\in M}\xi(b).
+\]
+The zero-shift characters form the annihilator of $D$. Thus
+$S$ is zero off $D\times D$ and equals $k\xi(b)$ on that set
+for any label with shift $a$. The tensor $S$ is obtained from
+the three local label maps on $M$ by applying the character
+table on each character coordinate. Each local label space has size
+$|V_i|^2$, so $H(S)\le2L$.
+
+The support of $f$ is a coset of $D$. For $(a,\xi)\in M$ the
+eigenvector equation is $\xi(w)f(w+a)=\lambda f(w)$.
+Squaring it shows that translation by $a$ multiplies $f^2$ by
+a scalar independent of $w$. These scalars form a character of
+$D$. Extending the character to $V$, we have $f(w)^2=cq(w)$
+on the support for a scalar $c$ and a character $q$. We claim
+\begin{equation}\label{binarytriple}
+ f(u)f(v)f(w)=\frac{c}{k}q(w)\,
+       S(u-w,v-w)\,f(u+v-w).
+\end{equation}
+If either difference is outside $D$ both sides vanish.
+Otherwise apply the eigenvector equation at $w$ and $v$ with
+shift $u-w$ to obtain
+$f(u)f(v)=\xi(v-w)f(u+v-w)f(w)$. If $f(u+v-w)$ is nonzero,
+then $w$ is on the support and we may replace $f(w)^2$ by
+$cq(w)$. This proves~\eqref{binarytriple} everywhere.
+
+All arguments on the right are local linear combinations, and
+$q$ factors over the vertices. Consequently $3H(f)\le H(S)+H(f)$.
+If the exponential spectral value vanishes the bound is immediate.
+Otherwise cancellation gives $H(f)\le L$. Scaling the placement
+scales the allowance by the same factor.
+
+\subsection{The two binary exponents}
+Take $x=3/5$, $y=4/5$, $\ell=\log2$ and use the two triangles
+with opposite outer vertices as in~\cite[Section 3]{Prime}.
+We use the binary comparison of~\cite{LR}
+with the following constants. The controlled permutation at a site is
+\[
+              (a,b)\longmapsto(a+t(a+b),b-t(a+b)).
+\]
+At $t=1$ this exchanges the two bits. The four-site tensor then
+has cost $4y\ell$ in place of $4\ell$, directly by the wire law.
+The saving divided by the rectangle half-perimeter is
+$C=2(1-y)\ell/(x+y)$. For a uniform binary matrix with $m$ rows
+and a fixed nonzero control difference, the number $g$ of swaps
+has law $\mathrm{Bin}(m,1/2)$. In particular
+\[
+        \mathbb E e^{-d g}=e^{-mR(d)},\qquad
+        R(d)=-\log\bigl((1+e^{-d})/2\bigr).
+\]
+
+We detail the substitution into the comparison of~\cite[Section 3]{Prime}.
+The character randomizations there remain Clifford, since
+translating the cubic changes its phase polynomial by a quadratic.
+The Bell vectors $2^{-1/2}\sum_j(-1)^{jb}\ket{j,a-j}$ have swap
+eigenvalue $(-1)^{ab}$. Hence each undamaged site of a nonzero
+control difference is exactly the wire permutation priced above.
+The input to each triangle has $m+h,m,2m$ bits at its three
+vertices, where $h=\lfloor rm/\ell\rfloor$. The triangle bound
+and subadditivity charge the pair of triangles at most
+\[
+            2\bigl[(2m+xh)\ell+(1+x)\log\chi(f)\bigr]
+\]
+for input $f$, compared with $2(2m+h)\ell$ for the identity.
+Using the same placement throughout removes the displacement
+term in the comparison.
+
+For exact inputs take $r=7/100$, with no test positions. The
+sum of the normalized exponential costs of the nonzero differences
+relative to the identity has expectation at most
+$e^{m(r-R(C))}$. Here $R(C)>0.094$ and
+$(1+x)\ell/200<(1-x)r$. Thus if $\log\chi(f)\le m\ell/200$
+both the pair and the subtracted terms have a linear saving
+in cost, although their difference is the identity. Repeating
+an alleged counterexample to arbitrarily large lengths proves
+the exact bound.
+
+For fidelity use $a=2/3$ test positions per retained position,
+$s=1/18$ as the fraction of damaged sites allowed, and $r=1/50$.
+A mask on the $g$ swaps including each site independently with
+probability $q=53716771/200000000$ covers any given pattern of
+at most $sg$ damaged sites with probability at least $q^{sg}$.
+Its mean relative price is $(q+(1-q)e^{-C})^g$. Sampling
+$O((m+1)q^{-sg})$ masks, the union bound on at most $2^g$
+patterns and Markov's inequality give a cover of total price
+$O(m+1)e^{-d g}$, where
+\[
+ d=-\log(q+(1-q)e^{-C})+s\log q>0.06785 .
+\]
+Assign each term to one mask covering its damaged positions.
+The swaps outside that mask are common to the whole sum assigned
+to it. This gives $R(d)>0.03334>r$.
+
+For the omitted terms the permutation test of~\cite[Section 3]{Prime}
+gives the exponent $B(t)=st\log(1+a/t)$ at $t=g/m$, with
+$B(0)=0$. The binomial average loses at most a factor $m+1$
+against the minimum of
+\[
+         t\log(2t)+(1-t)\log(2(1-t))+B(t).
+\]
+This function is convex, since its second derivative is at least
+$(1-s)/(t(1-t))$. At $t=248066611/500000000$ both endpoint
+values of its tangent exceed $0.02350>r$. Finally
+$(1+x)(1+a)\ell/5000<(1-x)r$. These strict inequalities give
+the error, cost and source comparisons of~\cite[Proposition 3.1]{Prime}
+with the binary swap saving. Character orthogonality, the
+correlation inequality and the repetition argument there now
+give the fidelity estimate in~\eqref{external} at every length.
+The rational comparisons are checked in
+\texttt{RateExactDiff2} and \texttt{RateDiff2}.
+
+\section{Finite formulations and hypotheses}
+
+The \href{https://github.com/TerminusAkivili/prime-stabilizer-research/blob/v1.3.0/checks/composite-lean.md}{statement index for this version}
 gives the Lean declarations for the seven numbered results. We
 explain three points where the finite formulation matters.
 
@@ -638,14 +813,20 @@ Numerical checks on fifteen choices of group and subgroup provide
 a separate test of the normalizations in~\eqref{stopped}.
 
 \subsection{Rank and its hypotheses}
-Theorem~\ref{exactproducts} takes \texttt{ExactInput}, the first
-inequality in~\eqref{external}. Theorem~\ref{approx} takes
-\texttt{ApproxInput}, the second inequality. For odd primes the
-Lean proofs derive both inputs from the residue argument
-of~\cite{Prime}. The exact estimate needs the spectral rules.
-The fidelity estimate adds the correlation hypothesis. If $d$ is
-even, the corresponding binary bound remains a premise in each
-case. Both conversion theorems are independent of these estimates.
+Theorems~\ref{exactproducts} and~\ref{approx} isolate
+\texttt{ExactInput} and \texttt{ApproxInput}, respectively.
+The declarations \texttt{all\_exact} and \texttt{all\_approx}
+supply them for every $d\ge2$ from the planar hypotheses.
+The first requires a nonempty family of ordinary spectral systems.
+The second also requires the wire correlation inequality for
+that family. In the
+\href{https://github.com/TerminusAkivili/prime-stabilizer-research/blob/v1.3.0/code/ATGComposite.lean}{geometric formulation},
+\texttt{exact\_abelian} and \texttt{abelian\_products} derive
+the finite comparisons from a nonempty family of ordinary systems
+and, for the latter, the positive-cosine inequality on products
+of wires. The binary proof uses neither a separate rank estimate
+nor the Gaussian cut formula. The one-copy reduction and
+the uniform conversion theorem do not use any planar hypothesis.
 
 The bounds apply to products with a given factorization. A single
 large block contributes at most one to the sum of infidelities.
@@ -675,5 +856,5 @@ X. Wang. \href{https://github.com/vexpaer/justsomepaper/blob/4ae64834c44eb2a1c35
 \bibitem{LR}
 F. Labib and V. Russo. \href{https://arxiv.org/abs/2612.22763v1}{Exponential lower bounds on approximate stabilizer rank from planar tensor stability}. 2026.
 \bibitem{Prime}
-zhong, xun zhe. \href{https://github.com/TerminusAkivili/prime-stabilizer-research/blob/v1.1.0/papers/01-odd-prime.pdf}{Approximate stabilizer rank in odd prime dimension}. Companion manuscript, v1.1.0, 2026.
+zhong, xun zhe. \href{https://github.com/TerminusAkivili/prime-stabilizer-research/blob/v1.3.0/papers/01-odd-prime.pdf}{Approximate stabilizer rank in odd prime dimension}. Companion manuscript, v1.3.0, 2026.
 \end{thebibliography}

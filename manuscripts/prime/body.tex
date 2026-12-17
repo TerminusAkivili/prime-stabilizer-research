@@ -17,8 +17,9 @@ one of these vectors would leave a problem. Two large coefficients
 can nearly cancel, and the overlap we need is that of the normalized
 sum. We will bound it for arbitrary complex coefficients.
 
-We turn this sum into a matrix and compare it with a product of
-identity wires. Placing the four terminals at the corners of a
+To get a reference tensor of known cost, we turn two independently
+randomized copies of the sum into a matrix and compare it with a
+product of identity wires. Placing the four terminals at the corners of a
 rectangle makes a swap cheaper than the identity. In the binary
 construction of~\cite{LR}, a nonzero control difference produces
 just such a swap. Over an odd prime field one input survives at both
@@ -26,7 +27,9 @@ outputs. We compute the price of the resulting shear. Only two
 differences give a saving, so the gain becomes infrequent at large
 primes. A second construction programs an actual swap by testing
 quadratic residuosity. Its probability of saving stays bounded away
-from zero, and its analysis uses only the prices of wires.
+from zero. Since both alternatives are products of wires, this
+argument gives the product theorem without the Gaussian cut
+formula.
 
 \subsection{Products}
 Let $p$ now be any odd prime, $\omega=\exp(2\pi i/p)$, and let
@@ -189,16 +192,19 @@ over $\CC$ with $k=2$, using the modular flat
 of~\cite[Theorem 5.8]{ATG}. The approximation argument uses no
 arithmetic restriction on the coefficients of $v$.
 
-In what follows these are hypotheses. For item 2 only rectangular
-placements of graphs of additive permutations are needed. For
-item 3 it matters that the upper bounds and the correlation bound
-refer to the same family. We first bound the cost for every member
-and only then take the supremum. No single system need attain it.
+We state the rank results as implications from these items.
+For item 2 the only applications are to additive permutation
+graphs on rectangles. In item 3 we use the family of ordinary
+systems on the whole plane, or any nonempty family for which
+the stated inequality holds. Every upper estimate holds for each
+member. We then take the supremum, without choosing an optimizer.
 
-The residue argument in Section~\ref{sec:sign} uses item 1 for
+The residue argument of Section~\ref{sec:sign} uses item 1 for
 exact rank and adds item 3 for fidelity. The shear argument in
 Section~\ref{sec:rate} also needs item 2. The concentration and
 compression results are independent of all three items.
+Section~\ref{sec:check} explains how the Lean proof turns
+the integral and correlation hypotheses into finite inequalities.
 
 \subsection{The two placements}
 
@@ -826,42 +832,97 @@ $-\frac13\log_2(\frac14+\frac34\,2^{-0.007/2})>0.000874$.
 The conversion just used produces a resource on multiple qutrits. A separate accompanying note~\cite{Strange} considers the different task of producing one nonstabilizer qutrit with flat moduli in a Pauli basis. That finite optimization is independent of the geometric inputs.
 
 \section{The geometric inputs in the formal proof}\label{sec:check}
-The \href{https://github.com/TerminusAkivili/prime-stabilizer-research/blob/v1.1.0/checks/prime-lean.md}{statement index for this version}
+The \href{https://github.com/TerminusAkivili/prime-stabilizer-research/blob/v1.3.0/checks/prime-lean.md}{statement index for this version}
 pairs each of the sixteen numbered results with its Lean declarations.
 We describe here what is assumed in those declarations and how the
 normalizations compare with the ones in the proof.
 
-\subsection{Finite configurations}
-For a rectangle of width $\eta W_u$ the quantity used in Lean is
-$\exp(\cost(T)/(\eta W_u))$, with value zero at the zero tensor.
-This makes~\eqref{sum} an ordinary triangle inequality. The analogous
-quantity on the upper and lower triangles uses $\eta(1+u)$ in the
-denominator. A member of the family in item 1 is represented by
-\texttt{Spectrum}. It includes the rule for contracting these two
-triangles at their common center and for moving the terminal
-indices by wires. The family is required to be nonempty.
+\subsection{From ordinary systems to the two triangles}
+In the
+\href{https://github.com/TerminusAkivili/prime-stabilizer-research/blob/v1.3.0/checks/geometry/PaperStatements.lean}{geometric formulation}
+an ordinary system assigns $e^{\cost(T)}$ to any finite tensor
+with its factors placed in the plane. Factors at a common point
+are grouped. A local map has a kernel that is a product of
+functions of the old and new indices at individual points.
+The direct sum includes one copy of the block label at each
+occupied point. Forgetting these labels by local maps gives
+the sum inequality~\eqref{sum}.
 
-For the shear, \texttt{Graphs} supplies the rectangular cut rule on
-graphs of additive permutations, with the Gaussian weights evaluated.
-The proof computes the projection sizes, hence the two prices in
-Lemma~\ref{shear}. In the residue construction the two possible
-permutations are already products of wires. Neither the cut rule
-nor a bound for an unknown shear price enters Theorem~\ref{sign}.
+We use the normalized mean width
+\[
+ W(S)=\sqrt{2\pi}\,\EE_G\max_{x\in S}G\cdot x
+       \quad(G\sim N(0,I_2))
+\]
+for nonempty $S$, in the convention of~\cite[(4.3)]{ATG}.
+Symmetry replaces the maximum by half the range in expectation.
+For a pair the range is $|G\cdot(x-y)|$, whose expectation is
+$\sqrt{2/\pi}\,\norm{x-y}$. On three points each separating
+threshold separates exactly two pairs. This gives half the
+perimeter, including for collinear points. For our rectangle
+the range is twice the sum of the two absolute coordinate
+projections. It gives $W_u=2(u+y_u)$ at scale one.
 
-Item 3 is used as \texttt{WireCorrelation}. For instance, divide the
-price at the final placement by the price of $I$. If the relative
-prices of $M$ and $R_*$ are each at most $1/4$ in every system, then
-that of $M-R_*$ is at most $1/2$. By~\eqref{corr} its squared cosine
-with $I$ is at most $1/2$. But relative squared error at most $1/4$
-would give squared cosine at least $3/4$, by projection onto the
-line through $M-R_*$. This finite contradiction explains why one
-needs an upper bound uniform over the family.
+The comparison on the rectangle of scale $\eta$ takes place in
+units of $\exp(\cost(T)/(\eta W_u))$. Each triangle uses
+$\eta(1+u)$ in the denominator. Contracting their common central
+legs is a local map, which accounts for the change of units.
+The proof constructs the triangle and rectangle rules and the
+transport of terminals from \texttt{Ordinary}. It assumes a
+nonempty family of such systems.
 
-The Lean arguments take these finite rules as inputs. They do not
-construct a modular spectral plane, formalize the Gaussian integral,
-or derive the interfaces from the general theorems in~\cite{ATG}.
-In particular a proof of a conditional rank inequality leaves the
-corresponding geometric hypotheses in force.
+\subsection{From the integral to the shear}
+The assumption \texttt{CodeFormula} is the four-site instance
+of item 2. Each cut uses the rank over $\CC$ of the actual
+flattening. For an additive code $L$ the two projections at a
+cut have kernels $K_1,K_2$ with trivial intersection. Its
+matrix splits into all-ones blocks indexed by $L/(K_1+K_2)$,
+since shifts in the two kernels vary the two indices separately.
+This gives the rank formula in Section~\ref{sec:geo}.
+
+For clarity, one can integrate the cut function for the rectangle
+without finding any angle intervals. Number the vertices cyclically
+as $A,B,A',B'$. Write $r_i$ for the log rank at the singleton
+$i$, and $h,v$ for the log ranks at the pairs $12,14$.
+A threshold never separates the two diagonals. For any other
+cut, summing $w_{ij}$ over the separated pairs gives its log rank
+if we take
+\[
+\begin{array}{c|ccc}
+ ij&12&23&13\\ \hline
+ 2w_{ij}&r_1+r_2-h&r_2+r_3-v&h+v-r_2-r_4
+\end{array} .
+\]
+The other three weights follow by adding two to the indices
+modulo four for $12,23$, and by $2w_{24}=h+v-r_1-r_3$.
+Indeed, summing the weights incident to $i$ gives $r_i$,
+and the separated sums at $12$ and $14$ give $h$ and $v$.
+By the pair integral each weight contributes that weight times
+the distance between its endpoints. This is the quadrature used
+in the Lean proof of the graph rule. In particular the integral
+normalization, cut counts and evaluations needed in
+Lemma~\ref{shear} are derived. The general equality between
+spectral cost and this integral remains an input.
+
+\subsection{The cosine bound}
+The assumption \texttt{AngleLaw} is item 3 for products of
+wires with positive cost and positive cosine. Its restriction to
+the two rectangular bundles is \texttt{WireCorrelation}. The
+zero-cost case follows from Cauchy--Schwarz and the fact that
+a nonzero tensor can be restricted to a nonzero scalar.
+
+For example, divide each rectangle value by the value of the
+identity wires $I$. If the relative values of $M$ and $R_*$
+are at most $1/4$ in every system, that of $M-R_*$ is at most
+$1/2$. By~\eqref{corr} the squared cosine with $I$ is at most
+$1/2$. But relative squared error at most $1/4$ gives squared
+cosine at least $3/4$ by projection onto the line through
+$M-R_*$. This is the finite contradiction.
+
+Thus \texttt{ATGPrime} derives Theorem~\ref{main} from the
+ordinary systems and their angle inequality. It uses the code
+formula for the sharper shear estimates. The Lean development
+does not construct a modular spectral plane or prove the
+external spectral theorems of~\cite{ATG}.
 
 \subsection{Constructions and witnesses}
 The comparison matrices are constructed in the proof. There are
@@ -936,9 +997,9 @@ X. Wang. \href{https://github.com/vexpaer/justsomepaper/blob/4ae64834c44eb2a1c35
 \bibitem{Raj}
 Rajvardhan and Gemini 4 Hydrogen, repository attribution. \href{https://github.com/rajvardhan270/qudit-stabilizer-rank/blob/196b5314ca274c8240afba81e77c3255455433bd/README.md}{Exact exponential stabilizer rank lower bounds for prime-dimensional qudits and all four qutrit magic orbits}. Revision \texttt{196b5314}, 2026.
 \bibitem{Composite}
-zhong, xun zhe. \href{https://github.com/TerminusAkivili/prime-stabilizer-research/blob/v1.1.0/papers/02-composite.pdf}{Pauli projections and stabilizer rank in composite dimension}. Companion manuscript, v1.1.0, 2026.
+zhong, xun zhe. \href{https://github.com/TerminusAkivili/prime-stabilizer-research/blob/v1.3.0/papers/02-composite.pdf}{Pauli projections and stabilizer rank in composite dimension}. Companion manuscript, v1.3.0, 2026.
 \bibitem{Strange}
-zhong, xun zhe. \href{https://github.com/TerminusAkivili/prime-stabilizer-research/blob/v1.0.0/papers/03-strange.pdf}{Exact conversion of Strange states}. Companion manuscript, v1.0.0, 2026.
+zhong, xun zhe. \href{https://github.com/TerminusAkivili/prime-stabilizer-research/blob/v1.2.0/papers/03-strange.pdf}{Exact conversion of Strange states}. Companion manuscript, v1.2.0, 2026.
 \bibitem{Six}
 R. Clarke, research direction, with OpenAI Codex. \href{https://github.com/richardcharlesclarke/six-copy-qutrit-concentration/blob/587ba42cb209b4e21e28a40e954c370e731789ab/README.md}{Optimal copy number and Haar yield for exact qutrit magic concentration}. Version 3, 2026.
 \bibitem{Wall}

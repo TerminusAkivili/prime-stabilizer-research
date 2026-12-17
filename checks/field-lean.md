@@ -1,6 +1,6 @@
 # Exact conversion with catalytic return in Lean
 
-[Paper](../manuscripts/field/body.tex) · [Entry point](../code/PaperField.lean) · [Audit](../formal/script/parallel_audit.py)
+[PDF](../papers/05-field.pdf) · [Printed types](statements.txt) · [Query source](PaperStatements.lean) · [TeX](../manuscripts/field/body.tex) · [Entry point](../code/PaperField.lean) · [Audit](../formal/script/parallel_audit.py)
 
 A protocol has one finite allotment of copies, one circuit and one acceptance set. The unknown pure source ranges over every unit nonstabilizer on the specified nontrivial input register. On every such source a nonzero accepted record is required. The catalyst is a nonzero vector, and the chosen pivot of the target equals one. [Protocol.normalized](../code/SynthRay.lean) and [source_pivot](../code/SynthRows.lean) justify the choice of representatives. All names below are in the Synthesis namespace unless qualified otherwise.
 
@@ -23,7 +23,7 @@ A protocol has one finite allotment of copies, one circuit and one acceptance se
 
 ## Exact synthesis for odd primes
 
-The proof uses clean ancillas. It adapts the reflection method of [Deaconu, §§4–5, in particular Lemma 5.7](https://arxiv.org/abs/2612.11384v1). The alternative reduction [large](../code/SynthLarge.lean) records how Corollary 7.3 would suffice for large primes. None of the classification theorems use that reduction.
+The proof uses clean ancillas. It adapts the reflection method of [Deaconu, ``4–5, in particular Lemma 5.7](https://arxiv.org/abs/2612.11384v1). The alternative reduction [large](../code/SynthLarge.lean) records how Corollary 7.3 would suffice for large primes. None of the classification theorems use that reduction.
 
 1. [Gauss sums](../code/AncGauss.lean) and [a quadratic phase circuit](../code/AncSign.lean) supply conditional signs. Two disjoint blocks and Fourier transforms give [signed flat reflections](../code/AncFlat.lean).
 2. An integral axis of squared length twice a prime power can be [split](../code/AncSplit.lean) using extra zero positions. Both child axes have the same squared length. The [sum of absolute values](../code/AncWeight.lean) increases strictly until the axes are flat. [Conjugating the reflections](../code/AncReflect.lean) realizes the parent. [Common denominator clearing](../code/AncRational.lean) therefore gives every required reflection over the localization of the integers.

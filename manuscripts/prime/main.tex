@@ -18,7 +18,7 @@
 \newcommand{\norm}[1]{\lVert#1\rVert}
 \newcommand{\subhead}[1]{\paragraph{#1.}}
 \PaperHeading{Approximate stabilizer rank in odd prime dimension}%
-  {Stabilizer rank in odd prime dimension}{zhong, xun zhe}{December 17, 2026\quad (v1.1.0)}
+  {Stabilizer rank in odd prime dimension}{zhong, xun zhe}{December 17, 2026\quad (v1.3.0)}
 
 \begin{document}
 \begin{abstract}
@@ -31,16 +31,17 @@ spectral rules and the wire correlation inequality of
 with any sum of $r$ stabilizers by $r\exp(-c_pD)$. The constant
 $c_p>0$ is independent of the sizes of the factors.
 
-For $n$ copies of the cubic phase state, a permutation controlled
-by quadratic residues gives the bound $r\,2^{-0.0022n}$.
-A second construction uses the Gaussian cut formula for an additive
-graph. Together they give $r\,2^{-n/200}$ for every odd prime and
-$r\,2^{-0.007n}$ for $p=3$.
+For $n$ copies of the cubic phase state the same hypotheses give
+$r\,2^{-0.0022n}$ by testing quadratic residuosity. With the
+Gaussian cut formula for additive codes we obtain
+$r\,2^{-n/200}$ at every odd prime and $r\,2^{-0.007n}$ at $p=3$.
 
-Without geometric assumptions, one fixed instrument for each input
-size extracts the cubic state with positive probability from
-$2p^2(p-2)$ copies of any pure nonstabilizer. We give Lean proofs
-of the numbered results with the geometric inputs stated explicitly.
+The conversion step is unconditional. For each input size one
+fixed instrument extracts the cubic state with positive probability
+from $2p^2(p-2)$ copies of any pure nonstabilizer. The Lean proofs
+include the reduction from the stated geometric hypotheses to
+the finite comparisons used in the rank argument.
+
 \end{abstract}
 \MakePaperTitle
 

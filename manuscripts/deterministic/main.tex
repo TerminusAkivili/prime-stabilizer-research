@@ -14,23 +14,26 @@
 \newcommand{\ket}[1]{\lvert #1\rangle}
 \newcommand{\subhead}[1]{\paragraph{#1.}}
 \PaperHeading{Deterministic catalytic synthesis in prime dimension}%
-  {Deterministic catalytic synthesis}{zhong, xun zhe}{December 17, 2026}
+  {Deterministic catalytic synthesis}{zhong, xun zhe}{December 17, 2026\quad (v1.3.0)}
 
 \begin{document}
 \begin{abstract}
-We study deterministic synthesis with stabilizer operations, finitely
-many cubic phase states and a pure catalyst of our choice. For a pure
-target the criterion is that the entries of its trace-one projector
-be integral over $\Z[1/p]$ and lie in a Kroneckerian number field.
-For an isometric channel the same criterion applies to its normalized
-Choi projector.
+Fix a prime $p$. We allow stabilizer operations, a finite supply
+of cubic phase states and a pure catalyst chosen for the task.
+We prove that a pure state can be prepared with certainty if and
+only if the entries of its trace-one projector are integral over
+$\Z[1/p]$ and lie in a common Kroneckerian number field. For an
+isometric channel the same test applies to the normalized Choi
+projector, with arbitrary reference systems allowed.
 
-The proof realizes the required entries on a common eigenspace.
-A polynomial correction completes the resulting matrix to an isometry
-without changing its action on the singular subspace of value one.
-For a qubit with amplitude ratio $\sqrt d$, where $d>1$ is squarefree,
-the criterion reduces to $d+1$ being a power of two. We determine
-when one borrowed qubit suffices and when two are necessary.
+The proof lifts the entries to commuting normal matrices. We
+complete the resulting block map to an isometry while keeping
+its action on the singular subspace of value one. For a qubit
+with ratio $\sqrt d$, where $d>1$ is squarefree, certainty is
+equivalent to $d+1$ being a power of two. In the attainable
+cases two borrowed qubits are necessary and sufficient when
+$d\equiv7\pmod8$, and one suffices otherwise.
+
 \end{abstract}
 \MakePaperTitle
 

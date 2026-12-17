@@ -1,33 +1,41 @@
 \section{The seventh copy}
-For a pure qubit with Bloch vector $(1,1,1)/\sqrt3$, six copies
-give an exact CCZ state with optimal universal probability $4/27$
-by Rizzo and Leone~\cite{RL}. With eight copies the probability
-is $4/9$ by the construction of Zhang~\cite{Zhang} and the
-computer-assisted upper bound of Butler~\cite{Butler}.
-What does a seventh copy buy? We find that the answer depends on
-whether the measurement basis is allowed to change during the
-experiment.
+Suppose a source supplies a pure qubit whose Bloch coordinates
+are all $1/\sqrt3$. With six copies a universal stabilizer
+protocol can prepare a CCZ state with probability $4/27$, and this
+is optimal~\cite{RL}. Given a seventh copy, one could discard it
+and repeat the same experiment. We shall see that this is already
+optimal if the apparatus is fixed. If we may choose the last two
+measurements after seeing the first two outcomes, the probability
+rises to $2/9$.
 
-Write $\psi=a\ket0+b\ket1$ with $|a|^2+|b|^2=1$ and
-$x+iy=2\bar a b$, $z=|a|^2-|b|^2$. Define
+The apparatus in this question must work with the same instructions
+for \emph{every} pure qubit. Put $\psi=a\ket0+b\ket1$, where
+$|a|^2+|b|^2=1$, and let $x+iy=2\bar a b$ and $z=|a|^2-|b|^2$.
+We use the functions
 \[
  m_3(\psi)=\frac{1-x^6-y^6-z^6}{2},\qquad F(a,b)=ab(a^4-b^4).
 \]
-Expansion gives $m_3=6|F|^2$~\cite{RL}. The target is
+Expanding the sixth powers gives $m_3=6|F|^2$~\cite{RL}. In
+particular, $m_3$ vanishes precisely on the six stabilizer rays.
+The target is the three-qubit state
 \[
  \ket{\CCZ}=\frac{1}{\sqrt8}\sum_{i,j,k\in\B}(-1)^{ijk}\ket{i,j,k}.
 \]
-The same protocol must work for every input. It may use stabilizer
-ancillas, Cliffords, Pauli measurements, discards and classical
-control. It has no catalyst. Each success must yield the target up
-to a known Clifford correction. We require positive total probability
-on every nonstabilizer ray.
 
-In a fixed measurement we specify the measured commuting subspace
-in advance. The acceptance decision and Clifford decoding on the
-three remaining logical qubits may use all the outcomes. This
-includes circuits whose quantum operations through reduction to
-three qubits are fixed, as explained in Section~\ref{terminal}.
+A protocol acts on $\psi^{\otimes7}$ by Clifford operations, Pauli
+measurements, preparation of stabilizer ancillas and discards. We
+allow independent classical randomness and no catalyst. A record
+marked successful must give CCZ up to a Clifford correction known
+from the record. We require the total probability of success to be
+positive on every nonstabilizer input.
+
+In a \emph{fixed} protocol the quantum operations through the
+reduction to three qubits are chosen in advance. Both acceptance
+and the final Clifford correction may depend on the record.
+In an \emph{adaptive} protocol later operations may depend on earlier
+outcomes. We allow finitely branching protocols with no common
+bound on the lengths of the finite success records. Success means
+acceptance at some finite time.
 
 \begin{thm}\label{main}
 The pointwise optimal probabilities with seven copies are
@@ -40,16 +48,20 @@ One round of feedback before the final decoding suffices in the second
 case. The upper bounds do not assume any symmetry of the protocol.
 \end{thm}
 
-For the example above the adaptive value is $2/9$. Averaging over
-the sphere gives $2/21$ for fixed measurements and $1/7$ for adaptive
-ones, since each Bloch coordinate has sixth moment $1/7$.
+The gain from feedback is thus a factor of $3/2$ at every
+nonstabilizer input. Under the rotation-invariant probability
+measure on the sphere each coordinate is uniform on $[-1,1]$ and
+has sixth moment $1/7$. The two average success probabilities
+are consequently $2/21$ and $1/7$.
 
-\subsection{The first choice}
-Call a Pauli measurement informative if it restricts the logical
-input space to a proper eigenspace. With the first informative
-measurement prescribed, the optimization can be finer. Denote by
-$n_X,n_Y,n_Z$ the counts of the three nonidentity letters in that
-Pauli, without its sign.
+\subsection{Prescribing one measurement}
+Suppose an experimental constraint fixes just the first
+informative measurement, namely the first one that restricts the
+logical input to a proper eigenspace. After pulling it back to the
+input it has a nonidentity Pauli word. Write $n_X,n_Y,n_Z$ for
+the three letter counts, ignoring the sign but retaining the names
+of the axes. Permuting the seven sites has no effect on any
+input. A \emph{type} is therefore specified by these three counts.
 
 \begin{thm}\label{first}
 A prescribed first informative measurement permits the adaptive
@@ -65,30 +77,39 @@ success. For all seven optimal types the best fixed value is exactly
 $m_3/3$.
 \end{thm}
 
-Here a type keeps the names of the axes. Thus $(1,2,2)$ gives
-three types, according to the axis appearing once. The statement
-about 40 types means that even a protocol allowed to fail identically
-has no correct branch with nonzero probability on any input.
+For example, $(1,2,2)$ accounts for three types, according to
+which axis occurs once. In the last group of 40 types, every
+correct success record has probability zero even if we drop the
+requirement of positive total success. Thus there is no universal
+protocol starting with any of these measurements.
 
-\subsection{Methods and prior results}
-Rizzo and Leone~\cite{RL} use the six zeros of $F$ to restrict the
-input dependence of universal protocols. They obtain the six-copy
-value and an eight-copy construction with probability $2m_3/3$.
-The subsequent eight-copy results~\cite{Zhang,Butler} concern the
-catalogued question~\cite{A56}. Our calculation is for the intervening
-length and uses the terminal-code and matrix comparison method of
-Butler. All counts below are for seven inputs.
+\subsection{Relation to the neighboring lengths}
+Rizzo and Leone~\cite{RL} obtain the six-copy optimum and give
+an eight-copy protocol with probability $2m_3/3$. For the
+eight-copy problem~\cite{A56}, Zhang~\cite{Zhang} gives a
+construction with probability $m_3$, and Butler~\cite{Butler}
+gives a computer-assisted upper bound. We use the six zeros
+from~\cite{RL} and adapt the terminal-code calculation
+of~\cite{Butler} to seven inputs.
 
-The six zeros leave a vector polynomial of degree one after division
-by $F$. This is why the bound at a partial measurement can be a
-two-by-two matrix. We first give the circuits, for which no search
-is needed. Then we derive the code conditions and the matrix bounds.
-For the assertion about first measurements we also verify a decoder
-for every surviving terminal class.
+There is a simplification at this length. The amplitude at a
+terminal record has degree seven in $a,b$. Division by $F$ leaves
+a linear form, whose squared modulus is a quadratic form on
+$\mathbb C^2$. The order of these forms lets us compare competing
+choices of the next check simultaneously for all $\psi$. We first
+describe the attaining circuits. The proof that they are optimal
+starts in Section~\ref{terminal}.
 
 \section{Four measurements suffice}\label{attain}
 \subsection{Choosing the checks}
-A signed word denotes the selected $+1$ eigenspace of the signed tensor product of Paulis. Write $Y=iXZ$. The first measurement is $Z^{\otimes7}$. On result $+1$ apply $X^{\otimes7}$, so the current parity in both cases is negative. The input amplitudes are exchanged on the corrected branch. Use the following table in that frame.
+A sign on a Pauli word selects the $+1$ eigenspace of the signed
+operator. We take $Y=iXZ$ and number sites from the left, starting
+at one. Measure $Z^{\otimes7}$. On the positive outcome apply
+$X^{\otimes7}$, which exchanges the amplitudes of each qubit.
+The corrected parity is now negative in both cases. Measure the
+second word in the following table and use its sign to choose
+the row. Accept if the third and fourth signs agree with that row.
+
 \begin{center}
 \begin{tabular}{@{}cccccc@{}}
 \toprule
@@ -98,10 +119,11 @@ $B$ & \texttt{-YYZXXII}&\texttt{+ZIIZIZI}&\texttt{-XIXIXXI}& $1,2$ & $3,4,5$\\
 \bottomrule
 \end{tabular}
 \end{center}
-The second result chooses the arm, and the last two signs are required for success. The selected observables commute within each arm. The flip on the
-positive branch changes only Pauli signs under conjugation.
-Consequently both of the first two axes may be measured before any
-feedback. One then selects the pair of remaining axes. Sites are numbered from one, left to right.
+Within each row the four observables commute. Conjugating the
+second by the parity correction only changes its sign. Hence we can
+measure the first two observables together and select a pair of
+remaining observables once we know these two outcomes. This is
+the only feedback before decoding.
 
 \subsection{The two successful projections}
 Let $D_j=\sum_{|w|=j}\ket w$ be the \emph{unnormalized} weight sum and $P$ the projector of the selected arm, including the sign $-Z^{\otimes7}$. Direct multiplication gives the following small table. The last column lists the amplitudes of $16P D_1$ at zero pivots in lexicographic order on the free sites.
@@ -120,7 +142,18 @@ Here is an explicit way to reproduce the multiplication. Begin with the indicato
 \]
 at $w$. The four successive additions implement $16P$. All phases are real in this table.
 
-Measuring the pivots in the computational basis is a convenient description of the decoder. Their two reachable shifts span the full pivot space. Indeed the shift words of the second and fourth generators restrict to independent pairs there. Each pivot result can thus be moved to zero by a product of the signed generators, giving exactly the same slice. Equivalently undo these shifts coherently with their Pauli phases in a Clifford code decoder. The other two diagonal checks, the first and third, fix the two coordinates outside the pivot and free sets as affine functions of the free sites. Erase them by linear arithmetic. No pivot result is rejected.
+To read the last column of the table, first set both pivot bits to
+zero. The first and third checks are diagonal and determine the two
+remaining sites outside the pivot and free sets by affine equations.
+Thus three free bits parametrize this slice.
+
+Every pivot value gives the same answer after a Pauli correction.
+Indeed, the shifts in the second and fourth checks restrict to
+independent pairs on the pivots. A product of these signed checks
+takes any specified pivot value to zero and fixes the projected
+state. One may use the pivot bits as controls, erase the two affine
+coordinates and discard the uniform pivot register. This realizes
+the same decoder coherently, without rejecting any pivot value.
 
 \subsection{Decoding the three free sites}
 For arm $A$, replace the first of the three free bits by the parity of the three. Up to normalization the resulting state is
@@ -129,7 +162,14 @@ For arm $A$, replace the first of the three free bits by the parity of the three
 \]
 Apply controlled-$Z$ on the last two sites, followed by $H\otimes H$ there. This gives CCZ, since $H^{\otimes2}\mathrm{CZ}\ket{++}=\mathrm{CZ}\ket{++}$. For arm $B$ replace the free bits $(u,v,w)$ by $(v+w,u,v)$. This maps its support to $(i,j,ij)$ for the four pairs $i,j$. Hadamard on the last bit gives the target.
 
-On the original negative parity branch the two unnormalized states are $aF(a,b)P D_1$ for the two projectors. Their total probability is $3|a|^2|F|^2$. On positive parity the bit flip exchanges $a,b$ and changes the sign of $F$. Summing gives $3|F|^2=m_3/2$. It vanishes precisely on the six one-qubit stabilizer rays. This proves the adaptive lower bound.
+For negative parity the unnormalized state in each accepting row
+is
+\[
+ (a^6 b-a^2 b^5)P D_1=aF(a,b)P D_1.
+\]
+The two rows therefore contribute $2|a|^2|F|^2$ and $|a|^2|F|^2$.
+The other parity exchanges $a,b$ and negates $F$. Adding the
+four contributions gives $3|F|^2=m_3/2$, as required.
 
 \subsection{Removing the feedback}
 Keep only arm $A$ at both parities, accepting its indicated outcomes
@@ -140,52 +180,100 @@ $2|a|^2|F|^2$ and $2|b|^2|F|^2$, for a total of
 $2|F|^2=m_3/3$.
 
 \section{The terminal projections}\label{terminal}
-\subsection{Logical Pauli measurements}
-Refine discards by computational measurements. Each refined success still gives the same pure target after correction. At any stage the remaining logical input can be represented in a stabilizer code with signed label group $L$. A Pauli in this group up to sign has a forced outcome.
+\subsection{From a circuit to signed checks}
+First read out each discarded register in a fixed computational
+basis. A sum of positive matrices supported on the target line can
+only have summands on that line. Thus this refinement preserves
+correctness and total success probability.
 
- A Pauli anticommuting with a code generator gives a fair coin independent of the logical state and a new encoding of the same logical space. To see this, complete the anticommuting pair to a symplectic basis, clearing its components from other checks. In this frame a fixed ancilla is measured in a complementary basis.
+Let $A$ be the map from the original input to the live register
+along a nonzero refined record. There is a signed commuting group
+$G$ on the seven inputs and a scalar $c>0$ such that
+\begin{equation}\label{record}
+                A^\dagger A=cP_G,\qquad
+                P_G=|G|^{-1}\sum_{g\in G}g .
+\end{equation}
+After removing the factor $\sqrt c$, the restriction to the code
+is a Clifford isometry onto a stabilizer code in the live register.
+Initially $G=\{I\}$ and $c=1$. Preparation and Clifford changes of
+coordinates preserve this description.
 
-A Pauli commuting with the code but independent of it measures a nontrivial logical Pauli. It adds one commuting check in the initial input frame. The remaining logical space is the corresponding eigenspace, up to Clifford coordinates. This follows by making that logical Pauli a clock in a symplectic basis. These changes of basis use the elementary Clifford implementation of binary symplectic elimination.
+To check the induction step, take one Pauli measurement on the
+live register. A signed code check has a forced outcome. A Pauli
+anticommuting with a check has zero compression to the code. Each
+outcome then halves $c$ and preserves $G$. Indeed, in symplectic
+coordinates the anticommuting pair acts as $Z,X$ on a fixed
+ancilla, with the other checks cleared on that site. The new
+encoding is again Clifford. The remaining possibility is a
+nontrivial logical Pauli. Pull it back through the encoding and
+adjoin it to $G$ with the observed sign. This restricts the domain
+to the indicated eigenspace and leaves $c$ unchanged.
 
-In the fixed circuit model refine each discard by a fixed measurement.
-The stabilizer label space and the induced symplectic map can be
-updated without using the observed signs. The resulting Pauli frame
-can shift later outcome labels, but the next logical direction does
-not change. The informative checks therefore form a fixed commuting
-subspace, with record-dependent decoding.
+The unsigned check space and the map on logical Pauli labels in
+this argument are independent of signs for any fixed schedule.
+In the anticommuting case the two encodings differ by a Pauli
+frame. In the logical case both eigenspaces have the same unsigned
+checks. It follows inductively that the final unsigned space of a
+fixed apparatus is common to all its nonzero records. For each
+choice of signs the corresponding coefficients $c$ sum to one
+over the complete apparatus, by restricting
+$\sum A^\dagger A=I$ to that eigenspace. Accepting only some records
+can only decrease the sum.
 
-In general, informative measurements along a path are an isotropic flag of signed Paulis on the seven inputs. Extra random choices give averages and cannot violate an upper bound valid for all choices. The final three qubits can contain at most three logical qubits. They must contain all three, since fewer would impose a nonidentity Pauli eigenvalue on CCZ. Its Pauli magnitudes below exclude this. Hence a successful path ends at exactly four independent checks. A nonzero path then acts, up to a constant from independent randomizations, as the projection onto this code followed by a Clifford decoder. In particular, no remaining measurement can enlarge the admissible set of such leaves.
-
-This reasoning applies to finite protocols. For almost surely terminating protocols with unbounded finite records one may truncate and declare all unfinished branches failures, then take limits of the success probabilities. Positivity on every input is unnecessary in the upper bound.
+A nonzero map into three qubits has at most three logical qubits.
+If fewer remain, a nonidentity Pauli fixes every output, whereas
+no such Pauli fixes CCZ, as we verify below. A success of positive
+probability thus has exactly four independent input checks. The
+remaining Clifford isometry is a decoder on that code. In the
+adaptive case the groups along a path form an increasing sequence,
+possibly with repetitions. At a repeated group the coefficients of
+the alternatives sum to the parent coefficient. At an informative
+measurement the two children restrict the parent to complementary
+eigenspaces. We will use these two rules in Section~\ref{dp}.
 
 \subsection{The six zeros}
-Let $H$ be the abelian signed Pauli group of a terminal code, of size 16 with no negative identity, and $P_H=16^{-1}\sum_{g\in H}g$. On every pure nonstabilizer input the projected vector is zero or lies in a fixed line, depending only on the leaf. Polynomial continuity extends this conclusion to stabilizer inputs. A nonzero stabilizer projection could not be decoded to CCZ, so the projection vanishes there. The same reasoning is valid if zeros on stabilizers are already part of the definition of a protocol.
+Fix a terminal group $H$ with $|H|=16$ and $-I\notin H$. For a
+correct record the inverse image of the target under the decoder
+is a line independent of $\psi$. Thus $P_H\psi^{\otimes7}$ belongs
+to this line, including when the vector vanishes. Continuity
+extends the line condition to stabilizer inputs. Projecting a
+stabilizer onto Pauli eigenspaces gives zero or another stabilizer.
+Only the former is possible here, since a Clifford decoder cannot
+send a stabilizer to CCZ.
 
 The vector polynomial $P_H\psi^{\otimes7}$ vanishes on $a=0$, $b=0$ and $b/a=1,-1,i,-i$. Each component is therefore divisible by $F(a,b)$. Comparing coefficients gives
 \[
        P_H\psi^{\otimes7}=F(a,b)(a A+b B),\qquad
        A=P_H D_1,\quad B=P_H D_2 .
 \]
-We only keep leaves with nonzero rank-one Gram matrix. The scaled matrix
+Both $A$ and $B$ belong to the same line, by evaluating the
+remaining linear polynomial at two independent inputs with
+$F\ne0$. A record contributes somewhere if and only if at least
+one column is nonzero. We therefore keep only Gram matrices of
+rank one. The scaled matrix
 \[
  T_H=16\begin{pmatrix}\langle A,A\rangle &\langle A,B\rangle\\
                         \langle B,A\rangle &\langle B,B\rangle\end{pmatrix}
       =\big(\langle D_i,\textstyle\sum_{g\in H}g D_j\rangle\big)_{i,j=1,2}
 \]
-has Gaussian integer entries. Its probability contribution on $(a,b)^\top=v$ is $|F|^2 v^\dagger T_H v/16$.
+has Gaussian integer entries. Writing $v=(a,b)^\top$, the probability of the projection is
+$|F|^2 v^\dagger T_H v/16$. A record as in~\eqref{record}
+contributes $c$ times this probability.
 
 \subsection{A necessary spectrum}
 Nonidentity Paulis on three qubits have expectation magnitude $1/2$ in 28 cases and zero in the other 35 cases on CCZ, counting unsigned labels. Indeed for a nonzero shift the derivative of the cubic $ijk$ along that shift is a quadratic with alternating polar matrix of rank two. The off-diagonal entries of this three-by-three matrix are the three reversed shift bits. Its kernel has size two. Squaring a normalized Walsh coefficient and grouping by differences leaves only these two kernel elements. The squared value is zero or $1/4$, and Parseval gives four nonzero coefficients per shift. For shift zero only the identity contributes.
 
-Compute these magnitudes for one nonzero column $A$ or $B$ on the logical Paulis, the quotient $H^\perp/H$ in unsigned labels. Any correct decoder preserves the multiset. Thus a mismatch excludes the code. We need no converse. In the seven-qubit physical array the same test requires 16 full magnitudes and $16\cdot28$ half magnitudes, all other magnitudes zero. Each logical Pauli has 16 representatives, and a label not commuting with the code has zero expectation.
+Compute these magnitudes for one nonzero column $A$ or $B$ on the logical Paulis, the quotient $H^\perp/H$ in unsigned labels. Any correct decoder preserves the multiset. Thus a mismatch excludes the code. We will check the converse on the short list of survivors by
+giving explicit decoders. In the seven-qubit physical array the same test requires 16 full magnitudes and $16\cdot28$ half magnitudes, all other magnitudes zero. Each logical Pauli has 16 representatives, and a label not commuting with the code has zero expectation.
 
 
 \section{How many codes need to be checked?}\label{codes}
 For a fixed axis $X$, the projection annihilates both tensor powers of its eigenstates. The probability of a code projection on a stabilizer is zero exactly when the two signed stabilizer groups give opposite signs on some common label. Indeed the projector average on a stabilizer sums a character on the common subgroup, with all other terms zero. For the positive eigenstate we obtain some $-X_A$ in $H$, supported on a nonempty set $A$. For the negative eigenstate we obtain some $-(-1)^{|B|}X_B$. If either displayed support is even we are done. If both are odd, their product has even support and negative sign, and it cannot be negative identity. Thus $H$ contains a negatively signed, nonempty even-weight word of this axis. The argument applies to all three axes separately.
 
-Start with the three signed words $-X_A,-Z_B,-Y_C$ thus obtained, reusing letters here for their supports. They commute exactly when their pairwise intersection sizes are even. Each site carries three membership bits. Permuting input sites allows us to sort these seven triples. Enumerate all sorted sequences over the eight possibilities, keeping only the size and parity conditions and consistency of signs. 
+Start with the three signed words $-X_A,-Z_B,-Y_C$ thus obtained, reusing letters here for their supports. They commute exactly when their pairwise intersection sizes are even. Each site carries three membership bits. Permuting input sites allows us to sort these seven triples. Enumerate all sorted sequences over the eight possibilities, keeping only the size and parity conditions and consistency of signs.
 
-The words have rank two only if $A=B=C$. In that case $(-X_A)(-Z_A)=(-1)^{|A|/2}Y_A$, so the common size is two or six. We get two rank-two and 69 rank-three lists. A group may be covered by multiple lists.
+There are $\binom{14}{7}=3432$ multisets of seven triples
+before these tests. The words have rank two only if $A=B=C$. In that case $(-X_A)(-Z_A)=(-1)^{|A|/2}Y_A$, so the common size is two or six. We get two rank-two and 69 rank-three lists. A group may be covered by multiple lists.
 
 For a core of rank $r$ the unsigned commuting quotient is a symplectic space of dimension $14-2r$. At rank three there are $255$ choices of a nonzero additional label, with two choices of sign. At rank two the required two-dimensional isotropic subspace can be specified by $1023$ first and $510$ second labels, dividing by the six ordered bases per plane. Each plane has four extensions of the signs. Therefore the number of signed tests, including repeats, is
 \[
@@ -193,20 +281,42 @@ For a core of rank $r$ the unsigned commuting quotient is a symplectic space of 
          +2\cdot\frac{1023\cdot510}{6}\cdot4
          =730830 .
 \]
-Every listed group kills the six stabilizer powers by the signed core conditions. All possible successful groups occur up to input permutation. 
+Every listed group kills the six stabilizer powers by the signed core conditions. All possible successful groups occur up to input permutation.
 
 The two implementations described in Section~\ref{verify} give 373,204 nonzero Gram matrices and 10,902 of rank one. Removing identical signed lists in these coordinates leaves 10,644. The spectrum condition keeps 816, which form 30 classes under input permutation. In particular dropping a code at the spectrum step uses only a necessary condition.
 
 \section{The upper-bound certificate}\label{dp}
-For any signed partial group $G$, we bound the total contribution of its successful terminal descendants by $|F|^2 v^\dagger B_G v/16$. The probabilities are measured from the root. This avoids a division by the probability of the partial record. Permuting the input sites fixes $\psi^{\otimes7}$ and the permutation
-can be absorbed in the decoder. Thus one bound per permutation class
-suffices.
+We now keep the signs throughout the calculation. To a partial
+group $G$ assign a positive semidefinite matrix $B_G$. Our
+inductive assertion for a record with map~\eqref{record} is that
+all successful continuations together contribute at most
+\[
+                     c\,\frac{|F|^2}{16}\,v^\dagger B_G v
+\]
+to the original probability. The assertion makes sense even on an
+input where the record has probability zero. A site permutation
+fixes $\psi^{\otimes7}$ and can be absorbed in the decoder, so one
+matrix per permutation class suffices.
 
 Use $B_H=T_H$ at each retained terminal class. At all ranks assign zero to absent classes. To check the table, take every signed class $H$ of positive rank which is present and every hyperplane $G<H$. There is one sibling $H'$ obtained by reversing the signs of all elements outside $G$. This is the other result of the same next measurement. Check that $G$ has an entry and that
 \begin{equation}\label{psd}
             B_G-B_H-B_{H'}\succeq0 .
 \end{equation}
-Any next measurement with at least one present child occurs this way. If both children are absent its contribution is zero. All entries are positive semidefinite. Induction now bounds every allowed continuation, including those which stop unsuccessfully or choose between continuations by independent randomization. Hyperplanes are taken \emph{before} identifying parent and sibling classes. Equal classes from two different outcomes must be counted twice.
+Every informative measurement with a present child occurs in this
+list. If neither child is present the contribution is zero. This
+proves the induction step for a single new check. A simultaneous
+family may be resolved one check at a time, and the coefficients
+at a repeated group sum to the old coefficient. Thus the bound
+also holds through arbitrary finite schedules, including
+independent random choices. For a protocol of unbounded depth
+truncate after $n$ steps and count unfinished paths as failures.
+The finite bounds pass to the increasing limit of these success
+probabilities. No termination assumption on the unsuccessful paths
+is needed.
+
+In verifying~\eqref{psd} one must take hyperplanes before passing
+to permutation classes. If the two outcomes belong to the same
+class its matrix occurs twice.
 
 Here are the numbers of classes and the numbers of distinct sums to be dominated, counting a sum separately at different parent classes. In the terminal row there are no children.
 \begin{center}
@@ -228,8 +338,9 @@ by input permutations. The union has $35910$ signed groups. Forget
 the signs on each group. There are $17955$ resulting unsigned
 subspaces, each with precisely two surviving assignments of signs.
 If a fixed measurement uses such a subspace, its matrix is bounded
-by the sum of the two terminal matrices. A measurement outside the
-list has zero payoff. The sums, with their multiplicities, are
+by the sum of the two terminal matrices. Indeed, at each signed group the total coefficient of
+accepted records is at most one by~\eqref{record}. A measurement
+outside the list has zero payoff. The sums, with their multiplicities, are
 \[
 \begin{array}{c|rr}
  \text{sum} &16I_2&32I_2\\ \hline
@@ -333,38 +444,41 @@ $1267$ nonterminal rows have an equality choice. The file
 \end{enumerate}
 Products of the four unnormalized factors $I+g$ produce coordinate moduli at most 16. Their squared column norms are at most $16^2\cdot21$ since the normalized projector is a contraction and the larger initial column has squared norm 21. These bounds keep the projection arithmetic within signed 32-bit range. The independent calculation uses signed 64-bit integers for Gram and squared spectrum comparisons. The table inequalities also fit easily, since there are at most 16 terminal leaves per deterministic tree.
 
-The Lean verification uses two enumerations. The first reads the
-decision graph. The second starts with $3432$ sorted core patterns
-and checks $35190$ signed extensions in rank three and $9752$ in
-rank two. This last count uses a further symmetry reduction.
-It is the smaller search that is checked by kernel reduction.
-The $730830$ trials of the larger enumeration belong to the two
-executable implementations above.
+\subsection{Which enumeration enters the proof?}
+The two executable searches each make $730830$ trials, with
+repetitions. The Lean proof starts from the $3432$ sorted
+patterns and checks $35190$ signed extensions at rank three and
+$9752$ at rank two. For the latter it reduces pairs by changes of
+basis, addition of core words and site permutations. Coverage of
+the unreduced pairs is part of the proof. The counts from the
+larger searches serve as independent computational comparisons.
 
-The distinction between a number used for a bound and a group used
-for a continuation matters here. The $1297$ signed classes yield
-$1285$ distinct keys in the auxiliary function assigning matrices.
-Six keys each represent three rank-two classes with the same
-matrix. An upper bound can use the common value, since each occurrence
-is checked. To attain a bound one must actually identify the signed
-parent. The file \texttt{SevenPaths.lean} checks a site permutation
-in both directions at each such match.
+There is a small distinction between transferring an inequality
+and transferring an attaining strategy. The $1297$ signed classes
+give $1285$ distinct keys in the auxiliary table of matrices. Six
+keys each serve three rank-two classes with identical matrices.
+An inequality can use that common value once it has been checked
+at each occurrence. To continue a strategy one needs an actual
+identification of signed groups. At each such step the proof
+checks inclusion in both directions under a specified permutation.
 
-The theorem \texttt{SevenOptimum.rates} verifies the two optima
-in the signed flag model. The accompanying checks include all
-eight projected columns of each of the 30 charts, the fixed signs
-and the 119 first choices. The physical reduction to these flags,
-including the identification of character sums with projection
-probabilities, is a separate argument. The search gives no conclusion
-for nine copies, catalysis or the asymptotic rate.
+The
+\href{https://github.com/TerminusAkivili/prime-stabilizer-research/blob/v1.3.0/checks/seven-lean.md}{proof index}
+links the circuit, the classification of terminal codes and the
+bounds to the declarations \texttt{Heptad.seven\_optimal} and
+\texttt{Heptad.all\_first}. The first compares physical protocols,
+including the limiting success probability. The second works with
+the two signs of an arbitrary prescribed first word. Neither
+statement uses the output of an external search as a hypothesis.
+The result concerns seven identical inputs and gives no bound
+for protocols with a borrowed catalyst.
 
 \section*{Contributions and status}
-zhong, xun zhe chose the research topic and guided the direction.
-OpenAI Codex developed the seven-copy construction, adapted the
-earlier method to this length, wrote the manuscript and programs,
-and performed the searches and checks. These proposed results have
-not been independently reviewed by a human or peer reviewed.
-No tensor-geometric assertion enters the argument.
+zhong, xun zhe chose the problem and guided the research direction.
+OpenAI Codex derived the circuits, adapted the upper-bound method,
+carried out the searches, wrote the Lean proofs and prepared this
+manuscript. The work has had no independent human review or peer
+review. No arithmetic tensor geometry hypothesis is used.
 
 \begin{thebibliography}{9}\small
 \bibitem{RL}

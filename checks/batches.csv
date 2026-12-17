@@ -1,11 +1,4 @@
 batch,modules,theorem_declarations_including_generated,transitive_axioms,status
-trio,520,7984,propext Classical.choice Quot.sound,pass
-code,309,3725,propext Classical.choice Quot.sound,pass
-pair,282,3426,propext Classical.choice Quot.sound,pass
-v1.0.0-core,70,965,propext Classical.choice Quot.sound,pass
-v1.0.0-deep,57,2263,propext Classical.choice Quot.sound,pass
-v1.0.0-bridges,18,374,propext Classical.choice Quot.sound,pass
-v1.0.0-amplitudes,26,486,propext Classical.choice Quot.sound,pass
-v1.0.0-flags,14,573,propext Classical.choice Quot.sound,pass
-v1.0.0-reductions,25,472,propext Classical.choice Quot.sound,pass
-v1.0.0-decoder,106,2379,propext Classical.choice Quot.sound,pass
+six,893,13341,propext Classical.choice Quot.sound,pass
+geometry,356,4063,propext Classical.choice Quot.sound,pass
+circuits,251,2980,propext Classical.choice Quot.sound,pass

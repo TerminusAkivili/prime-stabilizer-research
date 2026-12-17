@@ -1,8 +1,11 @@
 import PaperPrime
 import PaperComposite
 import PaperStrange
+import PaperSeven
+import PaperField
+import PaperDeterministic
 
-/- Each line group follows the numbering in the three papers.
+/- Each line group follows the numbering in the six papers.
 The declarations themselves are imported from the proofs. -/
 
 -- Odd prime dimension
@@ -81,12 +84,20 @@ The declarations themselves are imported from the proofs. -/
 #check AbelPauli.exact_products
 #check AbelPauli.exact_from_residue
 #check AbelPauli.odd_exact
+#check Binary.triple_representation
+#check Binary.triangle
+#check Binary.exact_rank
+#check AbelPauli.all_exact
+#check AbelPauli.planar_exact_products
 -- 7.2
 #print AbelPauli.ApproxInput
 #print AbelPauli.ProductEstimates
 #check AbelPauli.approx_products
 #check AbelPauli.approx_from_residue
 #check AbelPauli.odd_approx
+#check Binary.fidelity
+#check AbelPauli.all_approx
+#check AbelPauli.planar_approx_products
 
 -- Strange states
 -- Theorem 1.1 and the physical models
@@ -124,3 +135,141 @@ The declarations themselves are imported from the proofs. -/
 #check Ternary.phase_protocol
 #check Ternary.tilted_powers
 #check Ternary.phase_density
+
+-- Seven identical qubits
+-- 1.1
+#print Heptad.Herald
+#print Heptad.Universal
+#print Heptad.OneRound
+#print Heptad.General
+#check Heptad.seven_optimal
+#check Heptad.witnesses
+#check Heptad.erases
+#check Heptad.Herald.line
+#check Heptad.Ready.necessary
+#check Heptad.Ready.pay
+#check Heptad.charted_iff
+#check Heptad.barrier
+#check Heptad.run_plan
+#check Heptad.fixed_bound
+#check Heptad.adaptive_limit
+#check Heptad.four_round
+#check Heptad.bothA_fixed
+#check Heptad.Spherical.means
+#check Heptad.diagonal_input
+#check SevenDecode.ccz
+#check SevenCircuit.witness
+-- 1.2
+#check Heptad.all_first
+#check Heptad.Question.first_general
+#check Heptad.Question.available_protocols
+#check Heptad.Question.feedback_iff
+#check Heptad.Question.projectors
+#check Heptad.impossible_branch
+#check Heptad.type_mem
+#check Heptad.types_nd
+#check Heptad.Axis.represent
+#check SevenFirst.counts
+
+-- Heralded conversion
+-- 1.1
+#print Synthesis.Protocol
+#print Synthesis.Selectable
+#print Synthesis.Rows
+#check Synthesis.universal_rows
+#check Synthesis.known_rows
+#check Synthesis.known_ratios
+#check Synthesis.source_pivot
+#check Synthesis.Protocol.normalized
+#check Synthesis.return_of_pure
+#check Synthesis.protocol_iff
+-- 2.1
+#check Synthesis.field_of_branch
+#check Synthesis.scheduled_over
+#check Synthesis.Net.over
+#check Synthesis.Net.weighted
+-- 2.2
+#check Synthesis.supply
+#check Synthesis.Stage.cubic
+#check Synthesis.cubic_gate
+#check Synthesis.multiply
+#check Synthesis.table
+-- 2.3
+#check Synthesis.PostMap.field
+#check Synthesis.homogeneous
+#check Synthesis.project_eval
+#check Synthesis.FieldModel.projective
+-- 3.1
+#check Synthesis.FieldModel.postselected
+-- 4.1
+#check Synthesis.FieldModel.normal_necessary
+#check Synthesis.FieldModel.specified
+#check Synthesis.Net.prepare
+#check Synthesis.Produce.actual
+#check Synthesis.Raw.allot
+#check Synthesis.from_blocks
+#check Synthesis.Gate.flag_mass
+-- 4.2
+#check Synthesis.polynomial_squares
+-- Sections 5 to 7
+#check Synthesis.square_extension
+#check Synthesis.Ancilla.rational
+#check Synthesis.Ancilla.lift_square
+#check Synthesis.Ancilla.odd_implements
+#print Synthesis.Implements
+#check Synthesis.synthesis
+#check Synthesis.unconditional_two
+#check Synthesis.unconditional_three
+#check Synthesis.common_of_normal
+#check Synthesis.normal_choice
+#check Synthesis.Qubit.success_only
+#check Synthesis.Qubit.complete_return
+#check Synthesis.Qubit.trial_probability
+#check Synthesis.Qubit.repeated
+#check Synthesis.Qubit.arbitrarily_reliable
+#check Synthesis.Qubit.cube_separation
+#check Synthesis.Qubit.asymmetric_example
+
+-- Deterministic synthesis
+-- 1.1
+#print Synthesis.Admissible
+#print Synthesis.Channel
+#check Synthesis.deterministic_state
+#check Synthesis.deterministic_channel
+#check Synthesis.prepares_iff
+#check Synthesis.channel_iff
+#check Synthesis.choi_necessary
+#check Synthesis.choi_sufficient
+#check Synthesis.Certain.admissible
+#check Synthesis.localized_integral
+-- 3.1
+#check Synthesis.Gram.localized
+-- 3.2
+#check Synthesis.Spectral.chart
+#check Synthesis.Spectral.strict
+-- 4.1
+#check Synthesis.Spectral.completion
+#check Synthesis.Example.eigenvalues
+#check Synthesis.Example.polynomials
+#check Synthesis.Example.isometry
+#check Synthesis.Example.fixed
+-- 5.1
+#check Synthesis.Gram.symmetric_lift
+#check Synthesis.RealLift.real_witness
+#check Synthesis.simultaneous
+#check Synthesis.Concurrent.normal
+-- 5.2
+#check Synthesis.admissible_isometry
+#check Synthesis.restricted
+#check Synthesis.Catalyzes.spectator
+#check Synthesis.Catalyzes.discard
+-- 6.1
+#print Synthesis.Qubit.length
+#check Synthesis.Qubit.one_impossible
+#check Synthesis.Qubit.exact_trial
+#check Synthesis.Qubit.herald_iff
+#check Synthesis.Qubit.sure_iff
+#check Synthesis.Qubit.quadratic
+#check Synthesis.Qubit.two_case
+#check Synthesis.Qubit.three_case
+#check Synthesis.Qubit.seven_case

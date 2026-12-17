@@ -253,6 +253,21 @@ AbelPauli.exact_from_residue {d : ℕ} {Ω : Type} [Nonempty Ω] (S : Ω → Pla
   (binary : 2 ∣ d → ∀ (n : ℕ), 2 ^ (↑n / 200) ≤ ↑(AbelPauli.rank (RankTransfer.copies n (Planar.cubicUnit 2)))) :
   AbelPauli.ExactInput d
 AbelPauli.odd_exact {d : ℕ} {Ω : Type} [Nonempty Ω] (S : Ω → Planar.Spectrum) (odd : ¬2 ∣ d) : AbelPauli.ExactInput d
+Binary.triple_representation {X : Type} [AddCommGroup X] [Fintype X] {f : X → ℂ} [Module (ZMod 2) X]
+  (h : AbelPauli.Ray f) :
+  ∃ q r, ∀ (x y z : X), f x * f y * f z = r * q z * (Binary.signal f (x - z) (y - z) * f (x + y - z))
+Binary.triangle {X Y Z : Type} [AddCommGroup X] [Fintype X] [AddCommGroup Y] [Fintype Y] [AddCommGroup Z] [Fintype Z]
+  {u : Planar.Corner} {T : Planar.Tri X Y Z} [Module (ZMod 2) X] [Module (ZMod 2) Y] [Module (ZMod 2) Z]
+  (P : Planar.ThreeChart u) (h : T ∈ AbelPauli.dict (X × Y × Z)) :
+  P.val T ≤ Real.exp (u.charge (Planar.dim X) (Planar.dim Y) (Planar.dim Z))
+Binary.exact_rank {Ω : Type} [Nonempty Ω] (S : Ω → Planar.Spectrum) (n : ℕ) :
+  2 ^ (↑n / 200) ≤ ↑(AbelPauli.rank (RankTransfer.copies n (Planar.cubicUnit 2)))
+AbelPauli.all_exact {d : ℕ} {Ω : Type} [Nonempty Ω] (S : Ω → Planar.Spectrum) : AbelPauli.ExactInput d
+AbelPauli.planar_exact_products {I : Type} [Fintype I] {d : ℕ} {Ω : Type} [Nonempty Ω] (S : Ω → Planar.Spectrum)
+  (hd : 2 ≤ d) {V : I → Type} [(i : I) → AddCommGroup (V i)] [(i : I) → Fintype (V i)]
+  (h : ∀ (i : I) (x : V i), d • x = 0) (u : (i : I) → V i → ℂ) (hu : ∀ (i : I), RankTransfer.mass (u i) = 1) :
+  2 ^ (↑(AbelPauli.nonfree u) / (200 * ↑(AbelPauli.parts d) * ↑(AbelPauli.topCopies d))) ≤
+    ↑(AbelPauli.rank (Fidelity.joint u))
 def AbelPauli.ApproxInput : ℕ → Prop :=
 fun d =>
   ∀ (q : AbelPauli.Divisor d) (n : ℕ) (v : (Fin n → Postselect.Triple ↑q) → ℂ),
@@ -288,6 +303,13 @@ AbelPauli.approx_from_residue {d : ℕ} {Ω : Type} [Nonempty Ω] (S : Ω → Pl
   AbelPauli.ApproxInput d
 AbelPauli.odd_approx {d : ℕ} {Ω : Type} [Nonempty Ω] (S : Ω → Planar.Spectrum)
   (corr : Planar.WireCorrelation (Planar.rectangles S)) (odd : ¬2 ∣ d) : AbelPauli.ApproxInput d
+Binary.fidelity {Ω : Type} [Nonempty Ω] (S : Ω → Planar.Spectrum) (corr : Planar.WireCorrelation (Planar.rectangles S))
+  (n : ℕ) (v : (Fin n → Postselect.Triple 2) → ℂ) (hv : v ≠ 0) :
+  Weyl.fidelity (RankTransfer.copies n (Planar.cubicUnit 2)) v ≤ ↑(AbelPauli.rank v) * 2 ^ (-(↑n / 5000))
+AbelPauli.all_approx {d : ℕ} {Ω : Type} [Nonempty Ω] (S : Ω → Planar.Spectrum)
+  (corr : Planar.WireCorrelation (Planar.rectangles S)) : AbelPauli.ApproxInput d
+AbelPauli.planar_approx_products {d : ℕ} {Ω : Type} [Nonempty Ω] (S : Ω → Planar.Spectrum)
+  (corr : Planar.WireCorrelation (Planar.rectangles S)) (hd : 2 ≤ d) : ∃ c, 0 < c ∧ AbelPauli.ProductEstimates d c
 def Ternary.fixedTable : ℕ → Ternary.Aim → ℝ :=
 fun n q =>
   match n, q with
@@ -417,3 +439,416 @@ Ternary.tilted_powers (l : ℕ) :
       (1 / 3) ^ l
 Ternary.phase_density (z : ℂ) (u : ‖z‖ = 1) {ε : ℝ} (h : 0 < ε) :
   ∃ n w, 0 < n ∧ ‖w‖ = 1 ∧ ‖z - w‖ < ε ∧ Ternary.Reaches n (Ternary.phaseState w)
+def Heptad.Herald : AbelPauli.Op Heptad.Reg Heptad.Out → Prop :=
+fun A =>
+  ∃ T,
+    ∀ (ψ : Heptad.Inp),
+      RankTransfer.mass ψ = 1 → ¬AbelPauli.Ray ψ → AbelPauli.Hidden (T.map (A (RankTransfer.copies 7 ψ))) Heptad.ccz
+def Heptad.Universal : Heptad.Score → Prop :=
+fun c => ∀ (ψ : Heptad.Inp), RankTransfer.mass ψ = 1 → ¬AbelPauli.Ray ψ → 0 < c (RankTransfer.copies 7 ψ)
+def Heptad.OneRound : Heptad.Score → Prop :=
+fun b =>
+  ∃ H s v,
+    AbelPauli.Resolution H s ∧
+      (AbelPauli.Schedule 2 fun i => (s i).proj) ∧
+        Fintype.card ↥H = 4 ∧ (∀ (i : Heptad.Arm), Heptad.Suffix (s i) (v i)) ∧ ∀ (f : Heptad.Reg → ℂ), b f = ∑ i, v i f
+def Heptad.General : Heptad.Score → Prop :=
+fun c =>
+  AbelPauli.Adaptive 2 Heptad.Herald c ∨ ∃ q, AbelPauli.Stream 2 Heptad.Herald LinearMap.id q ∧ c = AbelPauli.eventual q
+Heptad.seven_optimal (ψ : Heptad.Inp) (h : RankTransfer.mass ψ = 1) :
+  IsGreatest (Heptad.rates (fun c => AbelPauli.Static 2 Heptad.Herald c ∧ Heptad.Universal c) (RankTransfer.copies 7 ψ))
+      (SevenGame.m3 (ψ 0) (ψ 1) / 3) ∧
+    IsGreatest (Heptad.rates (fun c => Heptad.General c ∧ Heptad.Universal c) (RankTransfer.copies 7 ψ))
+        (SevenGame.m3 (ψ 0) (ψ 1) / 2) ∧
+      IsGreatest (Heptad.rates (fun c => Heptad.OneRound c ∧ Heptad.Universal c) (RankTransfer.copies 7 ψ))
+        (SevenGame.m3 (ψ 0) (ψ 1) / 2)
+Heptad.witnesses :
+  ∃ T,
+    (∀ (i : Heptad.Arm), Heptad.Fits (T i) (Heptad.armG i) ∧ Heptad.Ready (T i)) ∧
+      AbelPauli.Static 2 Heptad.Herald (Heptad.bothA T) ∧
+        Heptad.OneRound (Heptad.four T) ∧
+          Heptad.Universal (Heptad.bothA T) ∧
+            Heptad.Universal (Heptad.four T) ∧
+              ∀ (ψ : Heptad.Inp),
+                RankTransfer.mass ψ = 1 →
+                  Heptad.bothA T (RankTransfer.copies 7 ψ) = SevenGame.m3 (ψ 0) (ψ 1) / 3 ∧
+                    Heptad.four T (RankTransfer.copies 7 ψ) = SevenGame.m3 (ψ 0) (ψ 1) / 2
+Heptad.erases : AbelPauli.Erases Heptad.identical Heptad.Herald Heptad.Useful
+Heptad.Herald.line {A : AbelPauli.Op Heptad.Reg Heptad.Out} (h : Heptad.Herald A) :
+  ∃ T, ∀ (x y : ℂ), ∃ c, T.map (A (Heptad.input x y)) = c • Heptad.ccz
+Heptad.Ready.necessary {s : AbelPauli.Code Heptad.Reg} {l : SevenFlags.Labels} (h : Heptad.Ready s)
+  (p : Heptad.Fits s l) : SevenCover.necessary l
+Heptad.Ready.pay {s : AbelPauli.Code Heptad.Reg} {l : SevenFlags.Labels} (h : Heptad.Ready s) (p : Heptad.Fits s l)
+  (x y : ℂ) : RankTransfer.mass (s.proj (Heptad.input x y)) = Heptad.payout (SevenFlags.gram l) x y
+Heptad.charted_iff {s : AbelPauli.Code Heptad.Reg} : Heptad.Ready s ↔ Heptad.Charted s
+Heptad.barrier (x y : ℂ) : AbelPauli.Barrier Heptad.Useful (Heptad.input x y) (Heptad.Budget x y)
+Heptad.run_plan {i : ℕ} {s : AbelPauli.Code Heptad.Reg} {l : SevenFlags.Labels} {π : Heptad.Perm}
+  {P : SevenAchieve.Plan} (p : SevenPaths.Placed P l) (e : SevenAchieve.verify P i = true) (q : Heptad.AtFrame π s l) :
+  Heptad.Builds s i
+Heptad.fixed_bound {x y : ℂ} {cost : Heptad.Score} (r : AbelPauli.Static 2 Heptad.Herald cost) (h : Heptad.Normal x y) :
+  cost (Heptad.input x y) ≤ SevenGame.m3 x y / 3
+Heptad.adaptive_limit {x y : ℂ} {q : ℕ → Heptad.Score} (r : AbelPauli.Stream 2 Heptad.Herald LinearMap.id q)
+  (h : Heptad.Normal x y) : AbelPauli.eventual q (Heptad.input x y) ≤ SevenGame.m3 x y / 2
+Heptad.four_round {T : Heptad.Arm → AbelPauli.Code Heptad.Reg}
+  (w : ∀ (i : Heptad.Arm), Heptad.Fits (T i) (Heptad.armG i)) (r : ∀ (i : Heptad.Arm), Heptad.Ready (T i)) :
+  Heptad.OneRound (Heptad.four T)
+Heptad.bothA_fixed {T : Heptad.Arm → AbelPauli.Code Heptad.Reg}
+  (w : ∀ (i : Heptad.Arm), Heptad.Fits (T i) (Heptad.armG i)) (r : ∀ (i : Heptad.Arm), Heptad.Ready (T i)) :
+  AbelPauli.Static 2 Heptad.Herald (Heptad.bothA T)
+Heptad.Spherical.means {Ω : Type} [TopologicalSpace Ω] {X Y Z : C(Ω, ℝ)} {E : C(Ω, ℝ) →ₗ[ℝ] ℝ}
+  (h : Heptad.Spherical E X Y Z) :
+  E ((1 / 3) • Heptad.blochValue X Y Z) = 2 / 21 ∧ E ((1 / 2) • Heptad.blochValue X Y Z) = 1 / 7
+Heptad.diagonal_input (a b : ℂ) (x : ℝ) (p : 2 * (a.re * b.re + a.im * b.im) = x)
+  (q : 2 * (a.re * b.im - a.im * b.re) = x) (r : Complex.normSq a - Complex.normSq b = x) (u : x ^ 2 = 1 / 3) :
+  SevenGame.m3 a b / 2 = 2 / 9 ∧ SevenGame.m3 a b / 3 = 4 / 27
+SevenDecode.ccz (b : Bool) (p : ℕ) (x y : ℂ) (i j k : ℕ) (hp : p < 4) (hi : i < 2) (hj : j < 2) (hk : k < 2) :
+  SevenDecode.decode b p (SevenCircuit.projected b x y) i j k =
+    (SevenLinear.F x y * x / 16 * if b = true then 4 else 8) * ↑(SevenBits.pm (i * j * k))
+SevenCircuit.witness (x y : ℂ) (h : Complex.normSq x + Complex.normSq y = 1) :
+  SevenCircuit.bothParities false x y = SevenGame.m3 x y / 3 ∧
+    SevenCircuit.bothParities false x y + SevenCircuit.bothParities true x y = SevenGame.m3 x y / 2
+Heptad.all_first {a : ℕ} (k : Heptad.Axis a) :
+  ∃ s t,
+    Heptad.Question a s t ∧
+      (∃ u,
+          Heptad.Prechosen s t u ∧ ∀ (x y : ℂ), Heptad.Normal x y → u (Heptad.input x y) = Heptad.availableRate a x y) ∧
+        (∃ u,
+            Heptad.Feedback s t u ∧ ∀ (x y : ℂ), Heptad.Normal x y → u (Heptad.input x y) = Heptad.adaptiveRate a x y) ∧
+          ∀ (ψ : Heptad.Inp),
+            RankTransfer.mass ψ = 1 →
+              IsGreatest (Heptad.rates (Heptad.Prechosen s t) (RankTransfer.copies 7 ψ))
+                  (Heptad.availableRate a (ψ 0) (ψ 1)) ∧
+                IsGreatest (Heptad.rates (Heptad.Feedback s t) (RankTransfer.copies 7 ψ))
+                    (Heptad.adaptiveRate a (ψ 0) (ψ 1)) ∧
+                  (¬AbelPauli.Ray ψ →
+                    (SevenGame.m3 (ψ 0) (ψ 1) / 2 ∈ Heptad.rates (Heptad.Feedback s t) (RankTransfer.copies 7 ψ) ↔
+                      SevenFirst.top (SevenFirst.letters a) = true))
+Heptad.Question.first_general {a : ℕ} {x y : ℂ} {s t : AbelPauli.Code Heptad.Reg} (h : Heptad.Question a s t)
+  (n : Heptad.Normal x y) :
+  IsGreatest (Heptad.rates (AbelPauli.Static 2 (AbelPauli.Based s.group Heptad.Herald)) (Heptad.input x y))
+      (Heptad.availableRate a x y) ∧
+    IsGreatest (Heptad.rates (Heptad.First s.group) (Heptad.input x y)) (Heptad.adaptiveRate a x y)
+Heptad.Question.available_protocols {a : ℕ} {s t : AbelPauli.Code Heptad.Reg} (h : Heptad.Question a s t)
+  (w : SevenFirst.available (SevenFirst.letters a) = true) :
+  (∃ c,
+      Heptad.Prechosen s t c ∧
+        Heptad.Universal c ∧ ∀ (x y : ℂ), Heptad.Normal x y → c (Heptad.input x y) = SevenGame.m3 x y / 3) ∧
+    ∃ c,
+      Heptad.Feedback s t c ∧
+        Heptad.Universal c ∧ ∀ (x y : ℂ), Heptad.Normal x y → c (Heptad.input x y) = Heptad.adaptiveRate a x y
+Heptad.Question.feedback_iff {a : ℕ} {s t : AbelPauli.Code Heptad.Reg} {cost : Heptad.Score}
+  (h : Heptad.Question a s t) :
+  Heptad.Feedback s t cost ↔ AbelPauli.Adaptive 2 (AbelPauli.Based s.group Heptad.Herald) cost
+Heptad.Question.projectors {a : ℕ} {s t : AbelPauli.Code Heptad.Reg} (h : Heptad.Question a s t) (f : Heptad.Reg → ℂ) :
+  2 • s.proj f = f + (Heptad.obs a) f ∧ 2 • t.proj f = f - (Heptad.obs a) f
+Heptad.impossible_branch {a : ℕ} {A : AbelPauli.Op Heptad.Reg Heptad.Out}
+  (n : SevenFirst.available (SevenFirst.letters a) = false) (e : Heptad.lab a ∈ AbelPauli.checks A)
+  (h : AbelPauli.Safe A) (k : Heptad.Herald A) (x y : ℂ) : A (Heptad.input x y) = 0
+Heptad.type_mem {x y z : ℕ} : (x, y, z) ∈ SevenFirst.types ↔ 0 < x + y + z ∧ x + y + z ≤ 7
+Heptad.types_nd : SevenFirst.types.Nodup
+Heptad.Axis.represent {a : ℕ} (k : Heptad.Axis a) :
+  ∃ π,
+    Heptad.place π (SevenPaths.word (SevenFirst.letters a) 0) = a ∧
+      Heptad.place π (SevenPaths.word (SevenFirst.letters a) 1) = a + 16384
+SevenFirst.counts :
+  SevenFirst.types.length = 119 ∧
+    (List.filter (fun t => SevenFirst.target t == 48 && SevenFirst.available t) SevenFirst.types).length = 7 ∧
+      (List.filter (fun t => SevenFirst.target t == 32 && SevenFirst.available t) SevenFirst.types).length = 72 ∧
+        (List.filter (fun t => SevenFirst.target t == 0 && !SevenFirst.available t) SevenFirst.types).length = 40
+def Synthesis.Protocol : {p : ℕ} →
+  [inst : Fact (Nat.Prime p)] →
+    {X Y : Type} →
+      [AddCommGroup X] →
+        [Fintype X] → [AddCommGroup Y] → [Fintype Y] → Synthesis.Bench p → (X → ℂ) → (Y → ℂ) → Bool → Prop :=
+fun {p} [Fact (Nat.Prime p)] {X Y} [AddCommGroup X] [Fintype X] [AddCommGroup Y] [Fintype Y] s c t all =>
+  ∃ n I x F D,
+    Synthesis.Allot s n F ∧
+      (all = true → ∀ (θ : s.Θ) (i : I), ∃ y, (F θ i) c = AbelPauli.pair y c) ∧
+        ∀ (θ : s.Θ), (∀ i ∈ D, ∃ z, (F θ i) c = z • AbelPauli.pair t c) ∧ ∃ i ∈ D, (F θ i) c ≠ 0
+def Synthesis.Selectable : {p : ℕ} →
+  [inst : Fact (Nat.Prime p)] →
+    {Y : Type} → [AddCommGroup Y] → [Fintype Y] → Synthesis.Bench p → (Y → ℂ) → Bool → Prop :=
+fun {p} [Fact (Nat.Prime p)] {Y} [AddCommGroup Y] [Fintype Y] s t all => ∃ n c, c ≠ 0 ∧ Synthesis.Protocol s c t all
+def Synthesis.Rows : {p : ℕ} →
+  [inst : Fact (Nat.Prime p)] → {Y : Type} → [AddCommGroup Y] → [Fintype Y] → Synthesis.Bench p → (Y → ℂ) → Prop :=
+fun {p} [Fact (Nat.Prime p)] {Y} [AddCommGroup Y] [Fintype Y] s t =>
+  (Synthesis.Protocol s (fun x => 1) t false ↔ ∀ (i : Y), t i ∈ Synthesis.K p) ∧
+    (Synthesis.Selectable s t false ↔ ∀ (i : Y), IsAlgebraic ℚ (t i)) ∧
+      (Synthesis.Selectable s t true ↔ Synthesis.Joint t)
+Synthesis.universal_rows {p : ℕ} [Fact (Nat.Prime p)] {X Y : Type} [AddCommGroup X] [Fintype X] [AddCommGroup Y]
+  [Fintype Y] {t : Y → ℂ} {a₀ : Y} [Nontrivial X] (e : AbelPauli.Elementary p X) (d : AbelPauli.Elementary p Y)
+  (u : t a₀ = 1) : Synthesis.Rows (Synthesis.universal e) t
+Synthesis.known_rows {p : ℕ} [Fact (Nat.Prime p)] {X Y : Type} [AddCommGroup X] [Fintype X] [AddCommGroup Y] [Fintype Y]
+  {f : X → ℂ} {t : Y → ℂ} {a₀ : Y} (e : AbelPauli.Elementary p X) (m : RankTransfer.mass f = 1) (g : ¬AbelPauli.Ray f)
+  (h : Synthesis.Over (Synthesis.K p) f) (d : AbelPauli.Elementary p Y) (u : t a₀ = 1) :
+  Synthesis.Rows (Synthesis.known e m g) t
+Synthesis.known_ratios {p : ℕ} [Fact (Nat.Prime p)] {X Y : Type} [AddCommGroup X] [Fintype X] [AddCommGroup Y]
+  [Fintype Y] {f : X → ℂ} {t : Y → ℂ} {a₀ : Y} (e : AbelPauli.Elementary p X) (m : RankTransfer.mass f = 1)
+  (g : ¬AbelPauli.Ray f) {i : X} (b : f i ≠ 0) (d : AbelPauli.Elementary p Y) (u : t a₀ = 1) :
+  (Synthesis.Protocol (Synthesis.known e m g) (fun x => 1) t false ↔ ∀ (a : Y), t a ∈ Synthesis.sourceField p f i) ∧
+    (Synthesis.Selectable (Synthesis.known e m g) t false ↔
+      ∀ (a : Y), IsAlgebraic (↥(Synthesis.sourceField p f i)) (t a))
+Synthesis.source_pivot {X : Type} {f : X → ℂ} (p : ℕ) [Fact (Nat.Prime p)] {i j : X} (b : f i ≠ 0) (a : f j ≠ 0) :
+  Synthesis.sourceField p f i = Synthesis.sourceField p f j
+Synthesis.Protocol.normalized {p : ℕ} [Fact (Nat.Prime p)] {X Y : Type} [AddCommGroup X] [Fintype X] [AddCommGroup Y]
+  [Fintype Y] {s : Synthesis.Bench p} {c : X → ℂ} {t : Y → ℂ} {all : Bool} (a : c ≠ 0) (b : t ≠ 0) :
+  Synthesis.Protocol s (Weyl.normalize c) (Weyl.normalize t) all ↔ Synthesis.Protocol s c t all
+Synthesis.return_of_pure {X Y : Type} [Fintype Y] {c : X → ℂ} {y : Y × X → ℂ} (n : c ≠ 0)
+  (h : AbelPauli.PureMarginal (fun i j => y (i, j)) c) : ∃ v, y = AbelPauli.pair v c
+Synthesis.protocol_iff {p : ℕ} [Fact (Nat.Prime p)] {X Y : Type} [AddCommGroup X] [Fintype X] [AddCommGroup Y]
+  [Fintype Y] {s : Synthesis.Bench p} {c : X → ℂ} {t : Y → ℂ} {all : Bool} (θ₀ : s.Θ) (e : AbelPauli.Elementary p Y) :
+  Synthesis.Protocol s c t all ↔ Synthesis.Produce s c t all
+Synthesis.field_of_branch {p : ℕ} [Fact (Nat.Prime p)] {X Y : Type} [AddCommGroup X] [Fintype X] [AddCommGroup Y]
+  [Fintype Y] {A : AbelPauli.Op X Y} (d : AbelPauli.Elementary p X) (e : AbelPauli.Elementary p Y)
+  (h : AbelPauli.Safe A) : Synthesis.Over (Synthesis.K p) (AbelPauli.matrix A)
+Synthesis.scheduled_over {p : ℕ} [Fact (Nat.Prime p)] {X Y : Type} [AddCommGroup X] [Fintype X] [AddCommGroup Y]
+  [Fintype Y] {J : Type} [Fintype J] {F : J → AbelPauli.Op X Y} (h : AbelPauli.Schedule p F)
+  (e : AbelPauli.Elementary p X) (j : J) : Synthesis.Over (Synthesis.K p) (AbelPauli.matrix (F j))
+Synthesis.Net.over {p : ℕ} [Fact (Nat.Prime p)] {L : Subfield ℂ} {X Y : Type} [AddCommGroup X] [Fintype X]
+  [AddCommGroup Y] [Fintype Y] {s : Synthesis.Bench p} {I : Type} [Fintype I] {F : s.Θ → I → AbelPauli.Op X Y}
+  (h : Synthesis.Net s F) (t : s.Θ) (e : AbelPauli.Elementary p X) (b : Synthesis.K p ≤ L)
+  (k : Synthesis.Over L (s.state t)) (i : I) : Synthesis.Over L (AbelPauli.matrix (F t i))
+Synthesis.Net.weighted {p : ℕ} [Fact (Nat.Prime p)] {X Y : Type} [AddCommGroup X] [Fintype X] [AddCommGroup Y]
+  [Fintype Y] {s : Synthesis.Bench p} {I : Type} [Fintype I] {F : s.Θ → I → AbelPauli.Op X Y} (h : Synthesis.Net s F)
+  (t : s.Θ) (e : AbelPauli.Elementary p X) (k : Synthesis.Dens (Synthesis.ringP p) (s.state t)) :
+  Synthesis.Weighted (Synthesis.ringP p) (F t)
+Synthesis.supply {p : ℕ} [Fact (Nat.Prime p)] {X : Type} [AddCommGroup X] [Fintype X] {Θ : Type} (s : Θ → X → ℂ)
+  (e : AbelPauli.Elementary p X) (h : ∀ (θ : Θ), RankTransfer.mass (s θ) = 1) (g : ∀ (θ : Θ), ¬AbelPauli.Ray (s θ)) :
+  Synthesis.Stock p s
+Synthesis.Stage.cubic {p : ℕ} [Fact (Nat.Prime p)] (s : Synthesis.Bench p) (t₀ : s.Θ) :
+  Synthesis.Stage s (Planar.cubicUnit p)
+Synthesis.cubic_gate {p : ℕ} [Fact (Nat.Prime p)] (s : Synthesis.Bench p) :
+  Synthesis.Gate s (AbelPauli.diag Postselect.cubic)
+Synthesis.multiply {p : ℕ} [Fact (Nat.Prime p)] (s : Synthesis.Bench p) : Synthesis.Move s Synthesis.tof
+Synthesis.table {p : ℕ} [Fact (Nat.Prime p)] {X Y : Type} [AddCommGroup X] [Fintype X] [AddCommGroup Y] [Fintype Y]
+  (s : Synthesis.Bench p) (e : AbelPauli.Elementary p X) (d : AbelPauli.Elementary p Y) (a : X → Y) :
+  Synthesis.AddTo s a
+Synthesis.PostMap.field {p : ℕ} [Fact (Nat.Prime p)] {X Y : Type} [AddCommGroup X] [Fintype X] [AddCommGroup Y]
+  [Fintype Y] {A : AbelPauli.Op X Y} (s : Synthesis.Bench p) (e : AbelPauli.Elementary p X)
+  (d : AbelPauli.Elementary p Y) (h : ∀ (i : X × Y), AbelPauli.matrix A i ∈ Synthesis.K p) : Synthesis.PostMap s A
+Synthesis.homogeneous {p : ℕ} [Fact (Nat.Prime p)] {I X : Type} [Fintype I] [Fintype X] {v : I → ℂ} {f : X → ℂ} {i : X}
+  (e : f i ≠ 0) (h : ∀ (j : I), v j ∈ Synthesis.sourceField p f i) :
+  ∃ n z a,
+    z ≠ 0 ∧
+      (∀ (j : I) (u : Fin n → X), a j u ∈ Synthesis.K p) ∧ ∀ (j : I), ∑ u, a j u * RankTransfer.copies n f u = z * v j
+Synthesis.project_eval {p : ℕ} [Fact (Nat.Prime p)] (s : Synthesis.Bench p) {u : s.V → ℂ}
+  (a : ∀ (θ : s.Θ), s.state θ = u) {i : s.V} (e : u i ≠ 0) : Synthesis.Sufficient s (Synthesis.sourceField p u i)
+Synthesis.FieldModel.projective {p : ℕ} [Fact (Nat.Prime p)] {L : Subfield ℂ} {X Y : Type} [AddCommGroup X] [Fintype X]
+  [AddCommGroup Y] [Fintype Y] {A : AbelPauli.Op X Y} {s : Synthesis.Bench p} (h : Synthesis.FieldModel s L)
+  (e : AbelPauli.Elementary p X) (d : AbelPauli.Elementary p Y) (m : ∀ (i : X × Y), AbelPauli.matrix A i ∈ L) :
+  Synthesis.Projective s A
+Synthesis.FieldModel.postselected {p : ℕ} [Fact (Nat.Prime p)] {L : Subfield ℂ} {X Y : Type} [AddCommGroup X]
+  [Fintype X] [AddCommGroup Y] [Fintype Y] {s : Synthesis.Bench p} {c : X → ℂ} {t : Y → ℂ} {a₀ : Y}
+  (h : Synthesis.FieldModel s L) (e : AbelPauli.Elementary p X) (d : AbelPauli.Elementary p Y) (n : c ≠ 0)
+  (u : t a₀ = 1) :
+  (Synthesis.Protocol s c t false ↔ ∀ (a : Y), t a ∈ FieldReturn.multipliers (FieldReturn.coordinates (↥L) c)) ∧
+    (Synthesis.Protocol s (fun x => 1) t false ↔ ∀ (a : Y), t a ∈ L) ∧
+      (∀ (k : ℕ), (∃ c, c ≠ 0 ∧ Synthesis.Protocol s c t false) ↔ Synthesis.DegreeAtMost L t (p ^ k)) ∧
+        (Synthesis.Selectable s t false ↔ ∀ (a : Y), IsAlgebraic (↥L) (t a))
+Synthesis.FieldModel.normal_necessary {p : ℕ} [Fact (Nat.Prime p)] {X Y : Type} [AddCommGroup X] [Fintype X]
+  [AddCommGroup Y] [Fintype Y] {s : Synthesis.Bench p} {c : X → ℂ} {t : Y → ℂ} {a₀ : Y}
+  (h : Synthesis.FieldModel s (Synthesis.K p)) (e : AbelPauli.Elementary p X) (n : c ≠ 0) (u : t a₀ = 1)
+  (q : Synthesis.Protocol s c t true) : AllOutcomes.NormalTest (Synthesis.K p) c t
+Synthesis.FieldModel.specified {p : ℕ} [Fact (Nat.Prime p)] {X Y : Type} [AddCommGroup X] [Fintype X] [AddCommGroup Y]
+  [Fintype Y] {s : Synthesis.Bench p} {c : X → ℂ} {t : Y → ℂ} {a₀ : Y} (h : Synthesis.FieldModel s (Synthesis.K p))
+  (e : AbelPauli.Elementary p X) (d : AbelPauli.Elementary p Y) (n : c ≠ 0) (u : t a₀ = 1) :
+  Synthesis.Protocol s c t true ↔ AllOutcomes.NormalTest (Synthesis.K p) c t
+Synthesis.Net.prepare {p : ℕ} [Fact (Nat.Prime p)] {X Y : Type} [AddCommGroup X] [Fintype X] [AddCommGroup Y]
+  [Fintype Y] {s : Synthesis.Bench p} {I : Type} [Fintype I] {F : s.Θ → I → AbelPauli.Op X Y} (h : Synthesis.Net s F)
+  (t₀ : s.Θ) : Synthesis.Prepared s F
+Synthesis.Produce.actual {p : ℕ} [Fact (Nat.Prime p)] {X Y : Type} [AddCommGroup X] [Fintype X] [AddCommGroup Y]
+  [Fintype Y] {s : Synthesis.Bench p} {c : X → ℂ} {t : Y → ℂ} {all : Bool} (h : Synthesis.Produce s c t all) (θ₀ : s.Θ)
+  (e : AbelPauli.Elementary p Y) : Synthesis.Actual s c t all
+Synthesis.Raw.allot {p : ℕ} [Fact (Nat.Prime p)] {X Y : Type} [AddCommGroup X] [Fintype X] [AddCommGroup Y] [Fintype Y]
+  {s : Synthesis.Bench p} {I : Type} [Fintype I] {F : s.Θ → I → AbelPauli.Op X Y} (h : Synthesis.Raw s F) :
+  ∃ n, Synthesis.Allot s n F
+Synthesis.from_blocks {p : ℕ} [Fact (Nat.Prime p)] {X Y : Type} [AddCommGroup X] [Fintype X] [AddCommGroup Y]
+  [Fintype Y] {s : Synthesis.Bench p} {c : X → ℂ} {t : Y → ℂ} {a₀ : Y} (m : Synthesis.Implements s)
+  (e : AbelPauli.Elementary p X) (d : AbelPauli.Elementary p Y) (n : c ≠ 0) (u : t a₀ = 1)
+  (h : AllOutcomes.IntegralReturn (Synthesis.K p) c t (Synthesis.ringP p)) : Synthesis.Produce s c t true
+Synthesis.Gate.flag_mass {p : ℕ} [Fact (Nat.Prime p)] {X Y Z : Type} [AddCommGroup X] [Fintype X] [AddCommGroup Y]
+  [Fintype Y] [AddCommGroup Z] [Fintype Z] {s : Synthesis.Bench p} {A : AbelPauli.Op X (Y × Z)} (h : Synthesis.Gate s A)
+  (v : Synthesis.Preserves A) :
+  ∃ I x F,
+    Synthesis.Net s F ∧
+      ∀ (θ : s.Θ) (f : X → ℂ) (y : Y),
+        ∑ i, RankTransfer.mass ((AbelPauli.rows y) ((F θ i) f)) = RankTransfer.mass ((AbelPauli.rows y) (A f))
+Synthesis.polynomial_squares {X : Type} [Fintype X] (p : ℕ) [Fact (Nat.Prime p)] [Nonempty X]
+  {A : Module.End ℂ (AllOutcomes.Space X)} (h : A ∈ AllOutcomes.operators (Synthesis.K p) X) :
+  ∃ N, ∃ (_ : 0 < N), ∃ I x q, ↑N - A = ∑ i, (Polynomial.aeval A) (q i) ^ 2
+Synthesis.square_extension {p : ℕ} [Fact (Nat.Prime p)] {X Y : Type} [Fintype X] [Fintype Y] {V : Matrix Y X ℂ}
+  [DecidableEq X] [DecidableEq Y] (v : Synthesis.InRing p V) (q : V.conjTranspose * V = 1) :
+  ∃ n W a b,
+    3 ≤ n ∧
+      Synthesis.InRing p W ∧
+        W.conjTranspose * W = 1 ∧
+          (W.det = 1 ∨ W.det = -1) ∧
+            ∀ (x : X),
+              (Synthesis.linear W) (AbelPauli.point (a x)) =
+                (Synthesis.push ⇑b) ((Synthesis.linear V) (AbelPauli.point x))
+Synthesis.Ancilla.rational {p : ℕ} [Fact (Nat.Prime p)] {X Y : Type} [AddCommGroup X] [Fintype X] [AddCommGroup Y]
+  [Fintype Y] {A : AbelPauli.Op X Y} (s : Synthesis.Bench p) (odd : p ≠ 2) (e : AbelPauli.Elementary p X)
+  (d : AbelPauli.Elementary p Y) (h : ∀ (x : X) (y : Y), A (AbelPauli.point x) y ∈ Synthesis.Ancilla.localRing p)
+  (iso : Synthesis.Preserves A) : Synthesis.Gate s A
+Synthesis.Ancilla.lift_square {p : ℕ} [Fact (Nat.Prime p)] {X : Type} [Fintype X] [DecidableEq X] (o : p ≠ 2)
+  {U : Matrix X X ℂ} (r : Synthesis.InRing p U) (m : U.conjTranspose * U = 1) :
+  ∃ V,
+    (∀ (x y : ZMod p × X), V (AbelPauli.point x) y ∈ Synthesis.Ancilla.localRing p) ∧
+      Synthesis.Preserves V ∧
+        ∀ (i : X),
+          V (AbelPauli.pair (Synthesis.Ancilla.mode 1) (AbelPauli.point i)) =
+            AbelPauli.pair (Synthesis.Ancilla.mode 1) ((Synthesis.linear U) (AbelPauli.point i))
+Synthesis.Ancilla.odd_implements {p : ℕ} [Fact (Nat.Prime p)] (s : Synthesis.Bench p) (o : p ≠ 2) :
+  Synthesis.Implements s
+def Synthesis.Implements : {p : ℕ} → [inst : Fact (Nat.Prime p)] → Synthesis.Bench p → Prop :=
+fun {p} [Fact (Nat.Prime p)] s =>
+  ∀ {X Y : Type} [inst_1 : AddCommGroup X] [inst_2 : AddCommGroup Y] [inst_3 : Fintype X] [inst_4 : Fintype Y]
+    [inst_5 : DecidableEq X] {V : Matrix Y X ℂ},
+    AbelPauli.Elementary p X →
+      AbelPauli.Elementary p Y → Synthesis.InRing p V → V.conjTranspose * V = 1 → Synthesis.Gate s (Synthesis.linear V)
+Synthesis.synthesis {p : ℕ} [Fact (Nat.Prime p)] (s : Synthesis.Bench p) : Synthesis.Implements s
+Synthesis.unconditional_two (s : Synthesis.Bench 2) : Synthesis.Implements s
+Synthesis.unconditional_three (s : Synthesis.Bench 3) : Synthesis.Implements s
+Synthesis.common_of_normal {p : ℕ} [Fact (Nat.Prime p)] {X Y : Type} [Fintype X] {c : X → ℂ} {t : Y → ℂ}
+  (h : AllOutcomes.NormalTest (Synthesis.K p) c t) (n : c ≠ 0) : Synthesis.Common p t
+Synthesis.normal_choice {Y : Type} (t : Y → ℂ) (p : ℕ) [Fact (Nat.Prime p)] :
+  (∃ n c, c ≠ 0 ∧ AllOutcomes.NormalTest (Synthesis.K p) c t) ↔ Synthesis.Joint t
+Synthesis.Qubit.success_only :
+  Synthesis.Protocol (Synthesis.cubes 2) Synthesis.Qubit.target Synthesis.Qubit.target false ∧
+    ¬Synthesis.Protocol (Synthesis.cubes 2) Synthesis.Qubit.target Synthesis.Qubit.target true
+Synthesis.Qubit.complete_return :
+  Synthesis.Protocol (Synthesis.cubes 2) Synthesis.Qubit.borrowed Synthesis.Qubit.target true
+Synthesis.Qubit.trial_probability :
+  RankTransfer.mass ((AbelPauli.rows 0) ((Synthesis.linear Synthesis.Qubit.trial) Synthesis.Qubit.borrowed)) =
+      3 / 4 * RankTransfer.mass Synthesis.Qubit.borrowed ∧
+    RankTransfer.mass ((AbelPauli.rows 1) ((Synthesis.linear Synthesis.Qubit.trial) Synthesis.Qubit.borrowed)) =
+      1 / 4 * RankTransfer.mass Synthesis.Qubit.borrowed
+Synthesis.Qubit.repeated (n : ℕ) : Synthesis.Qubit.Retry ((1 / 4) ^ n)
+Synthesis.Qubit.arbitrarily_reliable {ε : ℝ} (e : 0 < ε) : ∃ q < ε, Synthesis.Qubit.Retry q
+Synthesis.Qubit.cube_separation {p : ℕ} [Fact (Nat.Prime p)] {s : Synthesis.Bench p}
+  (h : Synthesis.FieldModel s (Synthesis.K p)) {Y : Type} [AddCommGroup Y] [Fintype Y] [Nontrivial Y]
+  (d : AbelPauli.Elementary p Y) : ∃ t, t 0 = 1 ∧ Synthesis.Selectable s t false ∧ ¬Synthesis.Selectable s t true
+Synthesis.Qubit.asymmetric_example :
+  ∃ z,
+    Transcendental ℚ z ∧
+      ∃ (g : ¬AbelPauli.Ray (Weyl.normalize (Synthesis.Qubit.vec z))),
+        ¬Synthesis.Protocol (Synthesis.known ⋯ ⋯ g) (fun x => 1) (Synthesis.Qubit.vec ((starRingEnd ℂ) z)) false
+def Synthesis.Admissible : ℕ → {I : Type} → (I → ℂ) → Prop :=
+fun p {I} g => Synthesis.Joint g ∧ ∀ (i : I), IsIntegral (↥(Synthesis.D p)) (g i)
+def Synthesis.Channel : {X Y : Type} →
+  [AddCommGroup X] →
+    [Fintype X] →
+      [AddCommGroup Y] →
+        [Fintype Y] →
+          {C : Type} →
+            [AddCommGroup C] → [Fintype C] → (p : ℕ) → [Fact (Nat.Prime p)] → (C → ℂ) → AbelPauli.Op X Y → Prop :=
+fun {X Y} [AddCommGroup X] [Fintype X] [AddCommGroup Y] [Fintype Y] {C} [AddCommGroup C] [Fintype C] p
+    [Fact (Nat.Prime p)] c A =>
+  ∃ r I x F,
+    Synthesis.Allot (Synthesis.cubes p) r F ∧
+      ∀ (R : Type) [Fintype R] (f g : X × R → ℂ) (a b : (Y × R) × C),
+        ∑ i, Synthesis.observed (F () i) c f a * (starRingEnd ℂ) (Synthesis.observed (F () i) c g b) =
+          AbelPauli.pair ((AbelPauli.extendOp A) f) c a *
+            (starRingEnd ℂ) (AbelPauli.pair ((AbelPauli.extendOp A) g) c b)
+Synthesis.deterministic_state {p : ℕ} [Fact (Nat.Prime p)] {Y : Type} [AddCommGroup Y] [Fintype Y] {t : Y → ℂ}
+  (b : AbelPauli.Elementary p Y) (u : RankTransfer.mass t = 1) :
+  (∃ n c, RankTransfer.mass c = 1 ∧ Synthesis.Prepares p c t) ↔ Synthesis.Admissible p (Deterministic.density t)
+Synthesis.deterministic_channel {p : ℕ} [Fact (Nat.Prime p)] {X Y : Type} [AddCommGroup X] [Fintype X] [AddCommGroup Y]
+  [Fintype Y] {U : Matrix Y X ℂ} [DecidableEq X] (a : AbelPauli.Elementary p X) (b : AbelPauli.Elementary p Y)
+  (h : U.conjTranspose * U = 1) :
+  (∃ n c, RankTransfer.mass c = 1 ∧ Synthesis.Channel p c (Synthesis.linear U)) ↔
+    Synthesis.Admissible p (Deterministic.density (Synthesis.choiState U))
+Synthesis.prepares_iff {p : ℕ} [Fact (Nat.Prime p)] {Y : Type} [AddCommGroup Y] [Fintype Y] {C : Type} [AddCommGroup C]
+  [Fintype C] {c : C → ℂ} {t : Y → ℂ} (m : RankTransfer.mass c = 1) (u : RankTransfer.mass t = 1) :
+  Synthesis.Prepares p c t ↔ Synthesis.Certain p c t
+Synthesis.channel_iff {p : ℕ} [Fact (Nat.Prime p)] {X Y : Type} [AddCommGroup X] [Fintype X] [AddCommGroup Y]
+  [Fintype Y] {A : AbelPauli.Op X Y} {C : Type} [AddCommGroup C] [Fintype C] {c : C → ℂ} (n : RankTransfer.mass c = 1)
+  (v : Synthesis.Preserves A) : Synthesis.Channel p c A ↔ Synthesis.Catalyzes p c A
+Synthesis.choi_necessary {p : ℕ} [Fact (Nat.Prime p)] {X Y : Type} [AddCommGroup X] [Fintype X] [AddCommGroup Y]
+  [Fintype Y] {C : Type} [AddCommGroup C] [Fintype C] {c : C → ℂ} {U : Matrix Y X ℂ} [DecidableEq X]
+  (a : AbelPauli.Elementary p X) (b : AbelPauli.Elementary p C) (h : U.conjTranspose * U = 1)
+  (m : RankTransfer.mass c = 1) (t : Synthesis.Channel p c (Synthesis.linear U)) :
+  Synthesis.Admissible p (Deterministic.density (Synthesis.choiState U))
+Synthesis.choi_sufficient {p : ℕ} [Fact (Nat.Prime p)] {X Y : Type} [AddCommGroup X] [Fintype X] [AddCommGroup Y]
+  [Fintype Y] {U : Matrix Y X ℂ} [DecidableEq X] (a : AbelPauli.Elementary p X) (b : AbelPauli.Elementary p Y)
+  (m : Synthesis.Implements (Synthesis.cubes p)) (h : U.conjTranspose * U = 1)
+  (d : Synthesis.Admissible p (Deterministic.density (Synthesis.choiState U))) :
+  ∃ n c, RankTransfer.mass c = 1 ∧ Synthesis.Channel p c (Synthesis.linear U)
+Synthesis.Certain.admissible {p : ℕ} [Fact (Nat.Prime p)] {X Y : Type} [AddCommGroup X] [Fintype X] [AddCommGroup Y]
+  [Fintype Y] {c : X → ℂ} {t : Y → ℂ} (h : Synthesis.Certain p c t) (e : AbelPauli.Elementary p X) (n : c ≠ 0)
+  (m : RankTransfer.mass t = 1) : Synthesis.Admissible p (Deterministic.density t)
+Synthesis.localized_integral (p : ℕ) [Fact (Nat.Prime p)] (z : ℂ) :
+  IsIntegral (↥(Synthesis.D p)) z ↔ ∃ n, IsIntegral ℤ (↑p ^ n * z)
+Synthesis.Gram.localized {p : ℕ} [Fact (Nat.Prime p)] {N : Type} [Fintype N] [DecidableEq N] {G : Matrix N N ℝ}
+  (m : ∀ (i j : N), G i j ∈ Synthesis.D p) (h : G.PosDef) : Synthesis.Gram.Factors p G
+Synthesis.Spectral.chart {p : ℕ} [Fact (Nat.Prime p)] {N : Type} [Fintype N] [DecidableEq N] {I : Type} [Fintype I]
+  {A : Matrix N N ℂ} {a : A.IsHermitian} [Fintype (Synthesis.Spectral.Upper p a)] (h : Synthesis.InRing p A)
+  (b : Module.Basis I ↥(Synthesis.D p) ↥(Synthesis.Spectral.pencil p A)) :
+  Nonempty (SplitSquares.Chart (Synthesis.D p) (Synthesis.Spectral.project p a).range I)
+Synthesis.Spectral.strict {p : ℕ} [Fact (Nat.Prime p)] {N : Type} [Fintype N] [DecidableEq N] {A : Matrix N N ℂ}
+  (h : Synthesis.InRing p A) (a : A.IsHermitian) (T : ↥(Synthesis.Spectral.pencil p A)) (sym : (↑T).IsHermitian)
+  (pos : ∀ (σ : ↥(Synthesis.Spectral.pencil p A) →+* ℂ), 0 < (σ T).re) :
+  ∃ J x V, ↑T = ∑ j, (↑(V j)).conjTranspose * ↑(V j)
+Synthesis.Spectral.completion {p : ℕ} [Fact (Nat.Prime p)] {N M : Type} [Fintype N] [DecidableEq N] [Fintype M]
+  {B : Matrix M N ℂ} (h : Synthesis.InRing p B) :
+  ∃ J x V,
+    Synthesis.InRing p V ∧
+      V.conjTranspose * V = 1 ∧ ∀ (v : N → ℂ), (B.conjTranspose * B).mulVec v = v → V.mulVec v = Sum.elim (B.mulVec v) 0
+Synthesis.Example.eigenvalues (z : ℂ) :
+  (∃ x, x ≠ 0 ∧ (Synthesis.Example.B.conjTranspose * Synthesis.Example.B).mulVec x = z • x) ↔ z = 0 ∨ z = 1 ∨ z = 4
+Synthesis.Example.polynomials (x : ℚ) :
+  1 - x * Synthesis.Example.f x ^ 2 = (x - 1) ^ 2 * Synthesis.Example.g x ∧
+    Synthesis.Example.f 4 = -5 / 64 ∧
+      4 * Synthesis.Example.f 4 ^ 2 < 1 ∧
+        Synthesis.Example.g 1 = 3 / 4 ∧ 0 < Synthesis.Example.g 0 ∧ 0 < Synthesis.Example.g 4
+Synthesis.Example.isometry : Synthesis.Example.V.conjTranspose * Synthesis.Example.V = 1
+Synthesis.Example.fixed (x : Synthesis.Example.Vec)
+  (h : (Synthesis.Example.B.conjTranspose * Synthesis.Example.B).mulVec x = x) :
+  Synthesis.Example.V.mulVec x = fun i =>
+    if i = 0 then Synthesis.Example.B.mulVec x 0 else if i = 1 then Synthesis.Example.B.mulVec x 1 else 0
+Synthesis.Gram.symmetric_lift {p : ℕ} [Fact (Nat.Prime p)] {N : Type} [Fintype N] [DecidableEq N] {G A : Matrix N N ℝ}
+  (g : Synthesis.Gram.Internal p G) (h : G.PosDef) (a : Synthesis.Gram.Internal p A) (d : A.transpose * G = G * A) :
+  ∃ J x E F T, Synthesis.Gram.Internal p T ∧ T.transpose = T ∧ F * E = 1 ∧ T * E = E * A
+Synthesis.RealLift.real_witness {p : ℕ} [Fact (Nat.Prime p)] {z : ℂ} {L : Subfield ℂ} (k : Synthesis.Kron L) (e : z ∈ L)
+  (r : (starRingEnd ℂ) z = z) (h : IsIntegral (↥(Synthesis.D p)) z) :
+  ∃ J x T u, Synthesis.InRing p T ∧ T.conjTranspose = T ∧ u ≠ 0 ∧ T.mulVec u = z • u
+Synthesis.simultaneous {p : ℕ} [Fact (Nat.Prime p)] {I : Type} [Fintype I] {g : I → ℂ} (h : Synthesis.Admissible p g) :
+  ∃ n c T, RankTransfer.mass c = 1 ∧ Synthesis.Concurrent p g c T
+Synthesis.Concurrent.normal {p : ℕ} [Fact (Nat.Prime p)] {I J : Type} [Fintype J] {g : I → ℂ} {c : J → ℂ}
+  {T : I → Matrix J J ℂ} (h : Synthesis.Concurrent p g c T) (i : I) : IsStarNormal (T i)
+Synthesis.admissible_isometry {p : ℕ} [Fact (Nat.Prime p)] {X Y : Type} [AddCommGroup X] [Fintype X] [AddCommGroup Y]
+  [Fintype Y] {U : Matrix Y X ℂ} [DecidableEq X] (a : AbelPauli.Elementary p X) (b : AbelPauli.Elementary p Y)
+  (e : Synthesis.Admissible p fun u => U u.1 u.2) (h : U.conjTranspose * U = 1) :
+  ∃ n c, RankTransfer.mass c = 1 ∧ Synthesis.Catalyzes p c (Synthesis.linear U)
+Synthesis.restricted {p : ℕ} [Fact (Nat.Prime p)] {X Y : Type} [AddCommGroup X] [Fintype X] [AddCommGroup Y] [Fintype Y]
+  [DecidableEq X] {V : Matrix Y X ℂ} (m : Synthesis.Implements (Synthesis.cubes p)) (a : AbelPauli.Elementary p X)
+  (b : AbelPauli.Elementary p Y) (h : Synthesis.InRing p V) :
+  ∃ I x F,
+    Synthesis.Raw (Synthesis.cubes p) F ∧
+      ∀ (i : I), ∃ z, ∀ (x : X → ℂ), (V.conjTranspose * V).mulVec x = x → (F () i) x = z • V.mulVec x
+Synthesis.Catalyzes.spectator {p : ℕ} [Fact (Nat.Prime p)] {X Y : Type} [AddCommGroup X] [Fintype X] [AddCommGroup Y]
+  [Fintype Y] {A : AbelPauli.Op X Y} {C : Type} [AddCommGroup C] [Fintype C] {c : C → ℂ} (h : Synthesis.Catalyzes p c A)
+  (Z : Type) [AddCommGroup Z] [Fintype Z] : Synthesis.Catalyzes p c (AbelPauli.extendOp A)
+Synthesis.Catalyzes.discard {p : ℕ} [Fact (Nat.Prime p)] {X Y Z : Type} [AddCommGroup X] [Fintype X] [AddCommGroup Y]
+  [Fintype Y] [AddCommGroup Z] [Fintype Z] {A : AbelPauli.Op X Y} {C : Type} [AddCommGroup C] [Fintype C] {c : C → ℂ}
+  {D : AbelPauli.Op X (Z × Y)} (h : Synthesis.Catalyzes p c D) (r : Z → ℂ)
+  (e : ∀ (f : X → ℂ), D f = AbelPauli.pair r (A f)) : Synthesis.Catalyzes p c A
+def Synthesis.Qubit.length : ℕ → ℕ :=
+fun d => if d % 8 = 7 then 2 else 1
+Synthesis.Qubit.one_impossible {d : ℕ} {X : Type} [Fintype X] {c : X → ℂ} (t : Fintype.card X = 2) (u : 1 < d)
+  (h : Squarefree d) (r : d % 8 = 7) (n : c ≠ 0) (v : Synthesis.Witness (Synthesis.K 2) c (Synthesis.surd d)) : False
+Synthesis.Qubit.exact_trial {n d l : ℕ} (u : 0 < d) (v : Squarefree d) (b : Synthesis.Qubit.length d ≤ n)
+  (r : d + 1 ≤ 2 ^ l) : ∃ c, RankTransfer.mass c = 1 ∧ Synthesis.Qubit.Attains c d ((↑d + 1) / 2 ^ l)
+Synthesis.Qubit.herald_iff {n d : ℕ} (u : 1 < d) (v : Squarefree d) :
+  Synthesis.Qubit.Herald d n ↔ Synthesis.Qubit.length d ≤ n
+Synthesis.Qubit.sure_iff {n d : ℕ} (u : 1 < d) (v : Squarefree d) :
+  Synthesis.Qubit.Sure d n ↔ Synthesis.Qubit.length d ≤ n ∧ ∃ l, d + 1 = 2 ^ l
+Synthesis.Qubit.quadratic {d : ℕ} (u : 1 < d) (v : Squarefree d) :
+  IsLeast {n | Synthesis.Qubit.Herald d n} (Synthesis.Qubit.length d) ∧
+    ((∃ n, Synthesis.Qubit.Sure d n) ↔ ∃ l, d + 1 = 2 ^ l) ∧
+      ((∃ n, Synthesis.Qubit.Sure d n) → IsLeast {n | Synthesis.Qubit.Sure d n} (Synthesis.Qubit.length d))
+Synthesis.Qubit.two_case :
+  (∃ c, RankTransfer.mass c = 1 ∧ Synthesis.Qubit.Attains c 2 (3 / 4)) ∧
+    IsLeast {n | Synthesis.Qubit.Herald 2 n} 1 ∧ ¬∃ n, Synthesis.Qubit.Sure 2 n
+Synthesis.Qubit.three_case : IsLeast {n | Synthesis.Qubit.Herald 3 n} 1 ∧ IsLeast {n | Synthesis.Qubit.Sure 3 n} 1
+Synthesis.Qubit.seven_case : IsLeast {n | Synthesis.Qubit.Herald 7 n} 2 ∧ IsLeast {n | Synthesis.Qubit.Sure 7 n} 2

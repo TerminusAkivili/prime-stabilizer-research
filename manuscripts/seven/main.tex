@@ -10,23 +10,26 @@
 \newcommand{\norm}[1]{\lVert#1\rVert}
 \newcommand{\subhead}[1]{\paragraph{#1.}}
 \PaperHeading{Optimal universal CCZ concentration from seven copies}%
-  {Seven-copy CCZ concentration}{zhong, xun zhe}{December 17, 2026}
+  {Seven-copy CCZ concentration}{zhong, xun zhe}{December 17, 2026\quad (v1.3.0)}
 
 \begin{document}
 \begin{abstract}
-A stabilizer protocol receives seven copies of an unknown pure qubit
-and announces whether it has prepared a three-qubit CCZ state.
-If $x,y,z$ are the Bloch coordinates of the input, the largest
-success probability is $(1-x^6-y^6-z^6)/4$. One protocol attains
-this bound at every input. It measures two Paulis and uses the
-results to select the last two measurements.
+Given seven copies of an unknown pure qubit, how often can a
+stabilizer circuit prepare an exact CCZ state? Write $m_3$ for half
+of one minus the sum of the sixth powers of the Bloch coordinates.
+We prove that the greatest success probability is $m_3/3$ with a
+fixed measurement and $m_3/2$ with feedback. Each value is attained
+at every input by a single circuit. In the latter circuit the first
+two outcomes determine the last two checks.
 
-Fixing the measured subspace in advance reduces the optimum to
-$(1-x^6-y^6-z^6)/6$. We give the two constructions explicitly.
-For the upper bounds we enumerate the possible final codes and
-compare Hermitian matrices of order two. The calculation also
-determines exactly which first measurements can attain the
-adaptive optimum.
+The upper bound uses the six stabilizer zeros of a homogeneous
+polynomial of degree seven. They leave a linear factor, so a
+Hermitian matrix of order two suffices to bound all continuations
+of a partial record. We also determine which first measurements
+permit equality. The proof in Lean includes the reduction from
+stabilizer operations to signed Pauli measurements and the finite
+classification of the terminal codes.
+
 \end{abstract}
 \MakePaperTitle
 

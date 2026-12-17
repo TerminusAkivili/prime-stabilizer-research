@@ -1,61 +1,50 @@
 # 稳定子秩与魔态的精确转换
 
-[英文首页](README.md) · [25 条结论的页码和 Lean 行号](checks/RESULTS.md) · [逐项审查](REVIEW.md) · [复现方法](REPRODUCE.md) · [数据字典](DATA.md) · [Lean 实际类型](checks/statements.txt) · [逐文件记录](checks/lean.csv)
+[English](README.md) · [下载六篇合集](https://github.com/TerminusAkivili/prime-stabilizer-research/releases/download/v1.3.0/stabilizer-proofs-v1.3.0.zip) · [41 条编号结果索引](checks/RESULTS.md) · [审查记录](REVIEW.md) · [复现方法](REPRODUCE.md) · [数据字典](DATA.md)
 
-**2026 年 12 月 17 日 · [v1.2.0](https://github.com/TerminusAkivili/prime-stabilizer-research/releases/tag/v1.2.0)**
+**[v1.3.0](https://github.com/TerminusAkivili/prime-stabilizer-research/releases/tag/v1.3.0) · 2026 年 12 月 17 日（UTC）· 供审阅的研究手稿**
 
-本次更新[第三篇《Strange 态的精确转换》](papers/03-strange.pdf)。对四份输入，提前定好全部测量，获得反射态的最优成功率为 **3/8**。根据第一次测量结果再选后两次测量，上限升至 **5/8**。多给一份输入也无法提高这两个上限。对于六份输入，指定两种共轭相位中的一种时，反馈将最优成功率从 **7/96** 提高到 **21/32**，恰为九倍。若任一种相位都算成功，固定测量的上限是 **7/48**。
+前两篇研究用多少个稳定子态才能近似一个纯态乘积。后四篇讨论怎样用稳定子操作精确制备目标态、测量反馈能提高多少成功率，以及借来的量子态能否原样归还。
 
-[三篇合集](https://github.com/TerminusAkivili/prime-stabilizer-research/releases/download/v1.2.0/stabilizer-proofs-v1.2.0.zip)附 PDF、TeX、Lean 源码、计算记录和复现说明。在各自的模型和前提下，[奇素数稿的 16 条](checks/prime-lean.md)、[复合维数稿的 7 条](checks/composite-lean.md)和 [Strange 稿的 2 条](checks/strange-lean.md)编号结论都有对应的形式化证明。前两篇的 PDF 与 [v1.1.0](https://github.com/TerminusAkivili/prime-stabilizer-research/releases/tag/v1.1.0) 一致。完整仓库保留六篇，第四至第六篇在本标签中仍为 v1.0.0 的部分形式化结果。所有稿件均未经独立人工核验或同行评审。
+本版修订第一、二、四、五、六篇。第三篇的正文和 PDF 沿用 [v1.2.0](https://github.com/TerminusAkivili/prime-stabilizer-research/releases/tag/v1.2.0)。六篇均附可编译的 TeX、Lean 证明、计算记录和复现说明，尚未经独立人工核验或同行评审。
 
-## 算术张量几何在这里解决什么问题
+## 六篇手稿
 
-用三个稳定子展开一份三元三次相位态很容易。困难出现在很多份一起近似时。新的展开可以跨份纠缠，各项的系数也可以很大，最后相互抵消。只控制目标与单个稳定子的重叠，无法控制目标与归一化线性组合的重叠。主稿对整个线性组合构造矩阵，再比较两种平面放置的代价。近似情形用到了 [Arithmetic tensor geometry](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf) 定理 8.3 的复数相关性下界及定理 5.8 的模平坦构造。
-
-[奇素数主稿](papers/01-odd-prime.pdf)第 2 节列出三项外部输入。仅用普通谱系统，稿件提出三次相位态精确秩至少为 2 的 n/100 次方。再用复数相关性界，可得近似情形统一指数 0.0022。加入定理 A.1 的高斯切割公式后，所列统一指数为 1/200，p = 3 时可取 0.007。这里的指数以 2 为底。Lean 证明从有限几何规则出发，构造比较矩阵并给出所列指数。几何规则本身及其与 ATG 原文的衔接仍需外部审查。一般纯态乘积的定理 1.1 只用第 1、3 项。单个大块的贡献至多为 1，结论取决于给定的乘积分解。
-
-同一篇的定理 1.3 不用这些几何假设。对奇素数 p，固定方案可以从任意纯非稳定子态的 2p²(p−2) 份相同输入中，以正概率精确提取三次相位态。[归一化提取证明](code/ExtractionInstrument.lean)在明确的有限寄存器操作模型中证明了拷贝数、每条成功路径的正确性、总概率守恒以及远离稳定子时的紧集正下界。这个拷贝数是充分上界。
-
-## 其余五篇分别回答什么
-
-| 稿件 | 主张 | 核验边界 |
+| 论文与源码 | 主要结果和适用范围 | Lean 证明索引 |
 | --- | --- | --- |
-| [复合维](papers/02-composite.pdf) | 单份有限阿贝尔群纯非稳定子可投到素数维。群指数有界时有统一转换率。 | 单份投影和统一转换率均无需几何假设。第 7 节的秩结论分别要求式 (7.1) 的精确界或保真度界。奇素数情形衔接第一篇，偶数指数上界还保留二进制前提。 |
-| [Strange 态](papers/03-strange.pdf) | 给出零至六份输入时所有可达的赤道态轨道和最优概率。单批制备允许末端按记录做 Clifford 校正。 | [证明索引](checks/strange-lean.md)涵盖电路归约、辅助系统、纯边缘态、全部候选方向及相位分类。门注入的 7/32 是可行概率，未主张最优。 |
-| [七份 CCZ](papers/04-seven-ccz.pdf) | 设纯量子比特的 Bloch 向量为 (x,y,z)，令 m₃=(1−x⁶−y⁶−z⁶)/2。固定与反馈的最优概率分别为 m₃/3 与 m₃/2。 | Lean 证明了构造和带符号子空间模型中的上界及首测分类。由任意物理电路归约到该模型仍需论证。 |
-| [催化剂的归还](papers/05-field.pdf) | 在通用转换中，无催化剂、仅成功时归还、每个结果都归还，对目标坐标比提出不同的数域要求。 | 已验证选定催化剂时的矩阵判据等。完整电路合成与可选数域的充分性仍需衔接。 |
-| [确定性合成](papers/06-deterministic.pdf) | 可借用有限纯催化剂时，检验迹一投影或归一化 Choi 投影的元素。 | 已验证部分必要性、等距扩张和给定表示下的通道构造。数域表示及外部合成定理仍未全部形式化。 |
+| [① 奇素数维的近似稳定子秩](papers/01-odd-prime.pdf) · [TeX](manuscripts/prime) | 给出纯态乘积的条件性保真度界。另证对奇素数 p，用 2p²(p−2) 份相同的纯非稳定子态，可按预先固定的方案以正概率精确提取三次相位态。 | [16 条](checks/prime-lean.md) |
+| [② 复合维数的投影与稳定子秩](papers/02-composite.pdf) · [TeX](manuscripts/composite) | 从有限阿贝尔群上的单份纯非稳定子态投影到素数维系统。群的指数整除同一个固定整数时，可给出统一转换率，并将素数维的秩估计推广到乘积。本版补齐二元情形。 | [7 条](checks/composite-lean.md) |
+| [③ Strange 态的精确转换](papers/03-strange.pdf) · [TeX](manuscripts/strange) | 分类至多六份输入的可达赤道态和最优概率。四份或五份输入制备反射态时，固定测量最优成功率为 3/8，允许反馈时为 5/8。 | [2 条](checks/strange-lean.md) |
+| [④ 从七份未知量子比特提取 CCZ](papers/04-seven-ccz.pdf) · [TeX](manuscripts/seven) | 对七份相同的未知纯态，固定测量与允许反馈的最优成功率分别为 m₃/3 和 m₃/2。一轮反馈即可达上界，另对 119 类首测给出分类。 | [2 条](checks/seven-lean.md) |
+| [⑤ 有无催化剂时的精确转换](papers/05-field.pdf) · [TeX](manuscripts/field) | 从振幅比判断能否以正概率制备目标。分别研究不借催化剂、成功时归还、所有结果都归还三种要求，区分已指定和可自行选择的催化剂。 | [7 条](checks/field-lean.md) |
+| [⑥ 素数维的确定性催化合成](papers/06-deterministic.pdf) · [TeX](manuscripts/deterministic) | 对可选择的有限纯态催化剂，给出纯态制备和等距量子信道的充要条件。对振幅比为平方自由整数平方根的一类单比特目标，求出最少需要借用的量子比特数。 | [7 条](checks/deterministic-lean.md) |
 
-## 复核中改动了什么
+第四篇中，输入纯态的布洛赫向量为 $(x,y,z)$，$m_3=(1-x^6-y^6-z^6)/2$。方案不能依赖未知振幅，也不允许使用催化剂。对于每个纯非稳定子输入，反馈都能将最优成功率提高到原来的 1.5 倍。
 
-* 主稿第 4 节的五门近似估计需要 a ≥ 1/35。当 a = 1/100、k = 1、e = 2/3 时，原先声称非正的量为 13/540。正文、检验程序和 [Lean 反例](formal/lean/TiltRepair.lean)已对齐。列出的四组近似参数都在修正范围内。
-* ξ = (−3−8ω)/7 的实部为 1/7，与共轭之和为 2/7。[无限阶证明](formal/lean/StrangePhase.lean)使用修正后的数值。
-* 七份 CCZ 的 1,297 个带符号类别只对应 1,285 个压缩查表键。六个键分别被三个秩二类别共用，矩阵逐项相同。跨表衔接另外核对实际集合的双向置换。两套程序各测试 730,830 次，Lean 进一步归约后测试 44,942 个扩展。
+## 前两篇的结论有多强
 
-## 如何复现
+对每个纯态块，计算它和最接近的稳定子态之间的失真度，即 1 减去最大重叠模方。把各块的失真度相加得到 $D$。在论文明确列出的几何假设下，对于任意非零的联合近似向量 $v$，有
 
-在三篇合集或完整仓库的根目录，先校验文件，再运行三项只需 Python 3.12 标准库的检查。它们核对论文表格与 Lean 中 15 行整数记录，并从初态复算 13 套方案的 2,403 条测量记录。
+$$
+F\left(\bigotimes_i\psi_i,v\right)\leq\chi(v)\exp(-cD).
+$$
+
+其中 $F$ 表示归一化重叠的模方，$\chi(v)$ 表示稳定子秩。第二篇中，只要所有有限阿贝尔群的指数都整除固定的 $d\geq2$，就能使用同一个只依赖于 $d$ 的正常数 $c$。近似向量允许跨块纠缠。反复使用同一个非稳定子纯态时，$D$ 随份数线性增长。把整个系统当成一个块时，$D$ 至多为 1。这条界针对稳定子展开，无法排除其他经典压缩方法。
+
+[几何假设的 Lean 原文](checks/geometry/statements.txt)列出了普通平面谱系统和保真度估计所用的正余弦不等式。更强的剪切估计还需要高斯切割公式。Lean 在这些假设下推出矩形积分、投影秩和有限比较规则，外部定理见[逐项审查](REVIEW.md#odd)。第一篇的[精确提取和压缩电路](checks/circuits/statements.txt)、第二篇的单份投影和统一转换率、第三至六篇的主要结果均不依赖这些几何假设。
+
+## 如何核验
+
+[结果索引](checks/RESULTS.md)把 41 条编号命题连到 PDF 页码、TeX 行、Lean 查询和实际输出。六篇的证明入口[合并去重后涉及 897 个模块](checks/paper-modules.csv)，另有 37 个补充模块，共 [934 个](checks/lean.csv)。[三批空目录构建](checks/batches.csv)有重叠。内核检查只能证明形式化命题在所列前提下成立。
+
+在解压目录中执行以下命令即可核对文件与索引，两个 Python 脚本只需标准库。Linux 可将首行换成 `sha256sum -c MANIFEST.sha256`。
 
 ```sh
 shasum -a 256 -c MANIFEST.sha256
+python3 -B formal/script/check_release.py
 python3 -B formal/script/check_strange_tables.py
-python3 -B code/replay.py
-python3 -B code/phase_replay.py
 ```
 
-依照[复现说明](REPRODUCE.md#lean)准备 Lean 4.29.1 和固定版本的 mathlib。下面的命令从空目录联合构建前三篇，分别涉及 154、282、456 个模块，合并去重后为 520 个。依赖审计共核对 7,984 个定理声明，含编译器生成的声明。另有[查询文件](checks/PaperStatements.lean)与[命题类型输出](checks/statements.txt)供核对前提。
+[复现说明](REPRODUCE.md)提供固定版本的 Lean、mathlib 及逐篇构建命令，也列出 17 个计算程序、26 份数据表、180 份生成源码和 [75 页 PDF](checks/manuscripts.csv) 的复核方式。
 
-```sh
-PROOF_ROOTS="PaperPrime PaperComposite PaperStrange" PROOF_STATEMENTS=checks PROOF_JOBS=4 python3 -B formal/script/parallel_audit.py /path/to/mathlib code formal/lean
-```
-
-完整仓库另有 17 项程序，复跑后 26 份数据表逐字节不变。需安装 C++17 编译器和 Python 依赖。
-
-```sh
-python3.12 -m venv .venv
-. .venv/bin/activate
-python -m pip install -r requirements.txt
-python -B verify.py
-```
-
-**分工**　zhong, xun zhe 负责选题和研究方向指导。OpenAI Codex 承担文献与仓库检索、数学构造和推导、论文写作、程序实现、Lean 证明及运行检查。多次检查可能共有同一个建模错误。本项目没有获得 OpenAI 背书。
+**分工**　zhong, xun zhe 负责选题和方向指导。OpenAI Codex 承担文献与仓库检索、数学构造和推导、论文写作、程序实现、Lean 证明及运行检查。不同程序和复核过程仍可能共享建模错误。本项目未获 OpenAI 背书，未主张研究优先权。排版所用开源材料的出处及许可见[英文说明](README.md#contributions-and-provenance)。

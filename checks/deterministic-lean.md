@@ -1,6 +1,6 @@
 # Deterministic synthesis in Lean
 
-[Manuscript](../manuscripts/deterministic/body.tex) · [Entry point](../code/PaperDeterministic.lean) · [Rebuild script](../formal/script/parallel_audit.py)
+[PDF](../papers/06-deterministic.pdf) · [Printed types](statements.txt) · [Query source](PaperStatements.lean) · [TeX](../manuscripts/deterministic/body.tex) · [Entry point](../code/PaperDeterministic.lean) · [Rebuild script](../formal/script/parallel_audit.py)
 
 The names below are in the Synthesis namespace unless another namespace is given. A pure state has squared norm `mass` equal to one. A returned catalyst has its own register of n sites. Both the state and channel statements choose n and the catalyst existentially. The arithmetic test [Admissible](../code/SynthAdmissible.lean) asks for one common Kroneckerian field and integrality of every entry over D. [localized_integral](../code/SynthLocalize.lean) proves the equivalent clearing of denominators by a power of p.
 

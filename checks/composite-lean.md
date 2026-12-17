@@ -1,6 +1,6 @@
 # Finite abelian systems in Lean
 
-[PDF](../papers/02-composite.pdf) · [Printed types](statements.txt) · [Query source](PaperStatements.lean) · [Manuscript](../manuscripts/composite/body.tex) · [Lean entry point](../code/PaperComposite.lean) · [Clean build and dependency check](../formal/script/parallel_audit.py)
+[PDF](../papers/02-composite.pdf) · [Printed types](statements.txt) · [Query source](PaperStatements.lean) · [Manuscript](../manuscripts/composite/body.tex) · [From the plane](../code/ATGComposite.lean) · [From finite rules](../code/PaperComposite.lean) · [Clean build and dependency check](../formal/script/parallel_audit.py)
 
 ## Statements
 
@@ -13,8 +13,8 @@ The namespace is `AbelPauli`. A register is any finite additive abelian group X.
 | 5.2 | [Channel.records, Channel.mean](../code/AbelRecords.lean) | Both inequalities, with the denominator moved to the left. The output group depends on the record. Integer division, unused copies, independent repetition and the complete expectation are included. |
 | 5.3 | [Draw.one_measurement, Draw.logical](../code/AbelOneStep.lean), [Draw.variance_exact](../code/AbelVariance.lean), [push_alpha](../code/AbelLogical.lean) | Uniform nonzero label and uniform outcome for any elementary isotropic subgroup and commuting lift. The constant is p+2p³. Impossible records have zero logical statistic. An actual decoder realizes the statistic on every nonzero record. |
 | 6.1 | [large_sector](../code/AbelUniform.lean), [make_tests](../code/AbelTests.lean) | A uniform finite modulus for the implication in the paper. Given the lower-exponent induction hypothesis and fixed positive thresholds on the gap and a sector probability, the conversion rate has a strictly positive lower bound. |
-| 7.1 | [exact_products](../code/AbelExact.lean) | Assumes only the exact inequality in (7.1) for the prime divisors of d. The exponent is B / (200 s max Kₚ), with s the number of distinct prime divisors. |
-| 7.2 | [approx_products, ProductEstimates](../code/AbelApprox.lean) | Assumes only the fidelity inequality in (7.1). The positive constant precedes the quantifiers over the index set, all register sizes and groups, all inputs, the joint approximant and its error. The result includes the bound for every nearby vector and for the minimum approximate rank. |
+| 7.1 | [exact_products](../code/AbelExact.lean) | This reduction takes the exact part of (7.1) for primes dividing d. [exact_abelian](geometry/statements.txt#L152-L156) proves the result from ordinary systems. The exponent is B / (200 s max Kₚ), with s the number of distinct prime divisors. |
+| 7.2 | [approx_products, ProductEstimates](../code/AbelApprox.lean) | This reduction takes the fidelity part of (7.1). [abelian_products](geometry/statements.txt#L157-L177) derives the result from ordinary systems and the angle law. The positive constant precedes the quantifiers over the index set, all register sizes and groups, all inputs, the joint approximant and its error. The result includes the bound for every nearby vector and for the minimum approximate rank. |
 
 ## Operational model
 
@@ -31,9 +31,9 @@ The [circuit syntax](../code/AbelChannel.lean) has finite intermediate systems a
 * [The self-duality and pair identities](../code/AbelMoyal.lean) start with amplitudes. [The Fourier expansion](../code/AbelRandom.lean) uses the actual eigenprojectors. [The stopped experiment](../code/AbelStopping.lean) samples the original subgroup with all its directions. Redundant measurements are allowed. Either the number of possible joint sectors drops or a surviving branch multiplies the likelihood ratio by p. [The depth](../code/AbelProgress.lean) therefore drops at every active step. [The full leaf law](../code/AbelLeaves.lean) keeps physical probabilities and the reference likelihood distinct. Its selected mass is at least 2ε/27 under the stated small-collision and budget hypotheses. [AbelDescent](../code/AbelDescent.lean) constructs all descent data and performs strong induction on e.
 * [The rank](../code/AbelRank.lean) is a minimum over complex decompositions. The tensor factors of the approximant may be entangled. [Contraction against an arbitrary unit vector](../code/AbelContract.lean) uses the coprime splitting of each stabilizer. [Mixed prime outputs](../code/AbelReserve.lean) are bounded at discount log(2)/(5000s). [Transport](../code/AbelTransport.lean) sums the entire instrument without dividing by small conditional probabilities. [Regrouping](../code/AbelAsymptotic.lean) uses common multiples of the copy counts and lets the score loss go to zero.
 
-## External inputs
+## From prime estimates to products
 
-Neither the one-copy nor the conversion theorem requires a rank estimate or a planar hypothesis. [ExactInput and ApproxInput](../code/AbelPrimes.lean) state the two distinct hypotheses of Section 7 using normalized cubic states. [PaperComposite](../code/PaperComposite.lean) proves both estimates from the planar hypotheses in the first paper. Its declarations `planar_exact_products` and `planar_approx_products` cover every integer d ≥ 2. The exact case uses only the spectral input. The fidelity case also uses the wire correlation input. No shear price or separate assumption at p = 2 is needed.
+Neither the one-copy nor the conversion theorem requires a rank estimate or a planar hypothesis. [ExactInput and ApproxInput](../code/AbelPrimes.lean) state the two distinct hypotheses of Section 7 using normalized cubic states. [PaperComposite](../code/PaperComposite.lean) proves both estimates from the planar hypotheses in the first paper. Its declarations `planar_exact_products` and `planar_approx_products` cover every integer d ≥ 2. The exact case uses only the spectral input. The fidelity case also uses the wire correlation input. [ATGComposite](../code/ATGComposite.lean) proves both results directly from [ordinary planar systems and, for fidelity, the angle law](geometry/statements.txt#L1-L59). Neither statement requires a shear price, the Gaussian code formula or a separate assumption at p = 2. The existence of the systems and the angle law are external [as in Paper 1](prime-lean.md#from-planar-systems-to-the-comparison). The dependence on d is essential to the statement. The proof gives no positive lower bound uniform as d varies.
 
 ## The binary calculation
 
@@ -42,5 +42,5 @@ The odd-prime cases use the first paper's residue estimates. For p = 2 the [squa
 [BinaryPhase](../code/BinaryPhase.lean) checks vanishing third differences. [BinaryWave](../code/BinaryWave.lean), [BinaryPath](../code/BinaryPath.lean) and [BinaryPair](../code/BinaryPair.lean) carry the full Pauli dictionary through the two wings of the circuit. [BinarySwap](../code/BinarySwap.lean) proves the swap price and the event probability one half. The [exact](../code/RateExactDiff2.lean) and [fidelity](../code/RateDiff2.lean) rate certificates yield the [normalized binary inequalities](../code/BinaryRank.lean) at every copy count.
 
 ```sh
-PROOF_ROOTS=PaperComposite PROOF_JOBS=4 python3 formal/script/parallel_audit.py /path/to/mathlib formal/lean code
+PROOF_ROOTS=ATGComposite PROOF_JOBS=4 python3 formal/script/parallel_audit.py /path/to/mathlib formal/lean code
 ```

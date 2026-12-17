@@ -1,6 +1,6 @@
 # Seven pure qubits in Lean
 
-[Paper](../manuscripts/seven/body.tex) · [Entry point](../code/PaperSeven.lean) · [Audit](../formal/script/parallel_audit.py)
+[PDF](../papers/04-seven-ccz.pdf) · [Printed types](statements.txt) · [Query source](PaperStatements.lean) · [TeX](../manuscripts/seven/body.tex) · [Entry point](../code/PaperSeven.lean) · [Audit](../formal/script/parallel_audit.py)
 
 The source is one unknown pure qubit on seven identical wires. The target is CCZ up to a known Clifford correction. There is no catalyst. `Heptad.Herald` tests every normalized nonstabilizer input and allows refined outputs of a pure marginal. The exact target is represented by its ray, with squared norm 8. The input norm and all probabilities use the actual unnormalized branch vectors. The proof assumes neither spectral sufficiency nor completeness of a precomputed list.
 

@@ -12,23 +12,25 @@
 \newcommand{\ket}[1]{\lvert #1\rangle}
 \newcommand{\subhead}[1]{\paragraph{#1.}}
 \PaperHeading{Exact magic conversion with and without a catalyst}%
-  {Exact magic conversion}{zhong, xun zhe}{December 17, 2026}
+  {Exact magic conversion}{zhong, xun zhe}{December 17, 2026\quad (v1.3.0)}
 
 \begin{document}
 \begin{abstract}
-We ask which pure states can be prepared exactly from an arbitrary
-pure nonstabilizer in prime dimension. The protocol may use any
-fixed finite number of copies and announce failure. Without a
-catalyst, the attainable amplitude ratios form the field generated
-by the source ratios and the stabilizer phases.
+We classify the pure states that a stabilizer protocol can
+prepare exactly, with positive probability, from finitely many
+copies of an unknown pure nonstabilizer in prime local dimension.
+Without a catalyst the amplitude ratios must lie in the field of
+stabilizer phases. Borrowing a pure state and returning it on
+success permits every algebraic ratio. Requiring return also on
+failure restricts the ratios to a common Kroneckerian number field.
 
-A catalyst returned on success allows finite algebraic extensions
-of that field. If even a failed attempt must return the catalyst,
-a normality condition enters. For a universal protocol the resulting
-targets are exactly the rays defined over Kroneckerian number fields.
-We give criteria also for a specified catalyst. The proofs use
-unnormalized branch matrices and distinguish a single branch from
-a complete measurement.
+For a specified catalyst the distinction is between multiplication
+on the span of its coordinates and normality of the corresponding
+operators. The latter condition comes from completeness of the
+measurement. We prove sufficiency by constructing the failure
+operators and synthesizing the resulting isometry. The construction
+works in every prime dimension with finite clean workspace.
+
 \end{abstract}
 \MakePaperTitle
 

@@ -1,6 +1,6 @@
 # Direct amplitude and arithmetic checks
 
-This page documents the supplementary checks introduced in v1.0.0. For the current bounds from physical schedules in Paper 3, see [the Strange proof index](../checks/strange-lean.md). [Rebuild instructions](../REPRODUCE.md#lean) cover all three revised manuscripts.
+This page records the original supplementary calculations in v1.0.0. For the subsequent proofs from physical schedules see [Strange states](../checks/strange-lean.md) and [seven qubits](../checks/seven-lean.md). The [current index](../checks/RESULTS.md) and [reproduction guide](../REPRODUCE.md#lean) cover all six papers.
 
 Run after merging these files into the same folder as SevenGame and StrangePlan.
 

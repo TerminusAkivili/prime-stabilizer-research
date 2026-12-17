@@ -1,0 +1,177 @@
+structure Planar.Geometry.Ordinary : Type 1
+number of parameters: 0
+fields:
+  Planar.Geometry.Ordinary.val : {X : Type} → [Fintype X] → Planar.Geometry.Board X → (X → ℂ) → ℝ
+  Planar.Geometry.Ordinary.nonneg : ∀ {X : Type} [inst : Fintype X] (P : Planar.Geometry.Board X) (f : X → ℂ),
+      0 ≤ self.val P f
+  Planar.Geometry.Ordinary.zero : ∀ {X : Type} [inst : Fintype X] (P : Planar.Geometry.Board X), self.val P 0 = 0
+  Planar.Geometry.Ordinary.simple : ∀ {X : Type} [inst : Fintype X] (x : Planar.Geometry.Point) (f : X → ℂ),
+      f ≠ 0 → self.val (Planar.Geometry.Board.node x) f = 1
+  Planar.Geometry.Ordinary.restrict : ∀ {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y]
+      (P : Planar.Geometry.Board X) (Q : Planar.Geometry.Board Y) (f : X → ℂ) (K : X → Y → ℂ),
+      P.Local Q K → (self.val Q fun y => ∑ x, K x y * f x) ≤ self.val P f
+  Planar.Geometry.Ordinary.tensor : ∀ {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] (P : Planar.Geometry.Board X)
+      (Q : Planar.Geometry.Board Y) (f : X → ℂ) (g : Y → ℂ),
+      self.val (P.join Q) (Planar.Geometry.external f g) = self.val P f * self.val Q g
+  Planar.Geometry.Ordinary.label : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] [Nonempty I]
+      (p : I → Planar.Geometry.Point) (X : Type) [inst_3 : Fintype X] [Nonempty X],
+      self.val (Planar.Geometry.Board.each fun i => Planar.Geometry.Board.node (p i)) (Planar.Geometry.diagonal I X) =
+        Real.exp (Planar.Geometry.width (Finset.image p Finset.univ) * Planar.dim X)
+  Planar.Geometry.Ordinary.directSum : ∀ {X I : Type} [inst : Fintype X] [inst_1 : Fintype I]
+      (P : Planar.Geometry.Board X) (f : I → X → ℂ),
+      0 < Planar.Geometry.width P.sites →
+        self.val (Planar.Geometry.bundled P I) (Planar.Geometry.blocks P f) ^ (1 / Planar.Geometry.width P.sites) =
+          ∑ i, self.val P (f i) ^ (1 / Planar.Geometry.width P.sites)
+constructor:
+  Planar.Geometry.Ordinary.mk (val : {X : Type} → [Fintype X] → Planar.Geometry.Board X → (X → ℂ) → ℝ)
+    (nonneg : ∀ {X : Type} [inst : Fintype X] (P : Planar.Geometry.Board X) (f : X → ℂ), 0 ≤ val P f)
+    (zero : ∀ {X : Type} [inst : Fintype X] (P : Planar.Geometry.Board X), val P 0 = 0)
+    (simple :
+      ∀ {X : Type} [inst : Fintype X] (x : Planar.Geometry.Point) (f : X → ℂ),
+        f ≠ 0 → val (Planar.Geometry.Board.node x) f = 1)
+    (restrict :
+      ∀ {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] (P : Planar.Geometry.Board X) (Q : Planar.Geometry.Board Y)
+        (f : X → ℂ) (K : X → Y → ℂ), P.Local Q K → (val Q fun y => ∑ x, K x y * f x) ≤ val P f)
+    (tensor :
+      ∀ {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] (P : Planar.Geometry.Board X) (Q : Planar.Geometry.Board Y)
+        (f : X → ℂ) (g : Y → ℂ), val (P.join Q) (Planar.Geometry.external f g) = val P f * val Q g)
+    (label :
+      ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] [Nonempty I] (p : I → Planar.Geometry.Point) (X : Type)
+        [inst_3 : Fintype X] [Nonempty X],
+        val (Planar.Geometry.Board.each fun i => Planar.Geometry.Board.node (p i)) (Planar.Geometry.diagonal I X) =
+          Real.exp (Planar.Geometry.width (Finset.image p Finset.univ) * Planar.dim X))
+    (directSum :
+      ∀ {X I : Type} [inst : Fintype X] [inst_1 : Fintype I] (P : Planar.Geometry.Board X) (f : I → X → ℂ),
+        0 < Planar.Geometry.width P.sites →
+          val (Planar.Geometry.bundled P I) (Planar.Geometry.blocks P f) ^ (1 / Planar.Geometry.width P.sites) =
+            ∑ i, val P (f i) ^ (1 / Planar.Geometry.width P.sites)) :
+    Planar.Geometry.Ordinary
+def Planar.Geometry.AngleLaw : {Ω : Type} → (Ω → Planar.Geometry.Ordinary) → Prop :=
+fun {Ω} S =>
+  ∀ {X : Type} [inst : Fintype X] {P : Planar.Geometry.Board X} {f : X → ℂ} {w : ℝ},
+    Planar.Geometry.Labels P f w →
+      0 < w →
+        0 < Planar.Geometry.width P.sites →
+          ∀ (g : X → ℂ),
+            0 < Planar.Geometry.cosineSq f g →
+              w ≤
+                sSup (Set.range fun i => Real.log ((S i).val P g)) +
+                  Planar.Geometry.width P.sites * Real.log (Planar.Geometry.cosineSq f g)⁻¹
+def Planar.Geometry.CodeFormula : Planar.Geometry.Ordinary → Prop :=
+fun S =>
+  ∀ {L X Y Z U : Type} [inst : Fintype L] [inst_1 : Fintype X] [inst_2 : Fintype Y] [inst_3 : Fintype Z]
+    [inst_4 : Fintype U] [inst_5 : AddCommGroup L] [inst_6 : AddCommGroup X] [inst_7 : AddCommGroup Y]
+    [inst_8 : AddCommGroup Z] [inst_9 : AddCommGroup U] (a : L →+ X) (b : L →+ Y) (c : L →+ Z) (d : L →+ U),
+    (Function.Injective fun i => (a i, b i, c i, d i)) →
+      ∀ (p q r s : Planar.Geometry.Point),
+        S.val (Planar.Geometry.quad p q r s) (Planar.Geometry.indicator4 ⇑a ⇑b ⇑c ⇑d) =
+          Real.exp (Planar.Geometry.gaussian (Planar.Geometry.price (Planar.Geometry.flattenings a b c d) p q r s))
+def Planar.Geometry.width : Finset Planar.Geometry.Point → ℝ :=
+fun s =>
+  √(2 * Real.pi) *
+    ∫ (g : Planar.Geometry.Plane2), Planar.Geometry.high s g ∂ProbabilityTheory.stdGaussian Planar.Geometry.Plane2
+def Planar.Geometry.gaussian : Planar.Geometry.Test → ℝ :=
+fun f =>
+  Planar.Geometry.factor *
+    ∫ (g : Planar.Geometry.Plane2), ∫ (t : ℝ), f g t ∂ProbabilityTheory.stdGaussian Planar.Geometry.Plane2
+inductive Planar.Geometry.Labels : {X : Type} → Planar.Geometry.Board X → (X → ℂ) → ℝ → Prop
+number of parameters: 0
+constructors:
+Planar.Geometry.Labels.padding : ∀ (X : Type) [Nonempty X] [Subsingleton X] (a b : Planar.Geometry.Point),
+  Planar.Geometry.Labels (Planar.Geometry.duo a b) (Planar.Geometry.link X) 0
+Planar.Geometry.Labels.pair : ∀ (X : Type) [inst : Fintype X] [Nontrivial X] (a b : Planar.Geometry.Point),
+  a ≠ b →
+    Planar.Geometry.Labels (Planar.Geometry.duo a b) (Planar.Geometry.link X) (Planar.Geometry.dist2 a b * Planar.dim X)
+Planar.Geometry.Labels.prod : ∀ {X Y : Type} {P : Planar.Geometry.Board X} {Q : Planar.Geometry.Board Y} {f : X → ℂ}
+  {g : Y → ℂ} {r s : ℝ},
+  Planar.Geometry.Labels P f r →
+    Planar.Geometry.Labels Q g s → Planar.Geometry.Labels (P.join Q) (Planar.Geometry.external f g) (r + s)
+inductive Planar.Geometry.Board.Local : {X Y : Type} →
+  Planar.Geometry.Board X → Planar.Geometry.Board Y → (X → Y → ℂ) → Prop
+number of parameters: 4
+constructors:
+Planar.Geometry.Board.Local.atPoint : ∀ {X Y : Type} {P : Planar.Geometry.Board X} {Q : Planar.Geometry.Board Y}
+  (z : Planar.Geometry.Point) {k : X → Y → ℂ},
+  (∀ (x x' : X) (y y' : Y), P.agree z x x' → Q.agree z y y' → k x y = k x' y') → P.Local Q k
+Planar.Geometry.Board.Local.mul : ∀ {X Y : Type} {P : Planar.Geometry.Board X} {Q : Planar.Geometry.Board Y}
+  {k l : X → Y → ℂ}, P.Local Q k → P.Local Q l → P.Local Q fun x y => k x y * l x y
+Planar.Geometry.Ordinary.spectrum (S : Planar.Geometry.Ordinary) : Planar.Spectrum
+Planar.Geometry.quadrature (r : Planar.Geometry.Cuts) (a b : Planar.Geometry.Point) :
+  Planar.Geometry.Evaluates (Planar.Geometry.price r a b (-a) (-b))
+    ((r.a + r.b - r.h) / 2 * Planar.Geometry.dist2 a b + (r.b + r.c - r.v) / 2 * Planar.Geometry.dist2 b (-a) +
+            (r.c + r.d - r.h) / 2 * Planar.Geometry.dist2 (-a) (-b) +
+          (r.d + r.a - r.v) / 2 * Planar.Geometry.dist2 (-b) a +
+        (r.h + r.v - r.b - r.d) / 2 * Planar.Geometry.dist2 a (-a) +
+      (r.h + r.v - r.a - r.c) / 2 * Planar.Geometry.dist2 b (-b))
+Planar.Geometry.cut_ranks {L X Y Z U : Type} [Fintype L] [Fintype X] [Fintype Y] [Fintype Z] [Fintype U]
+  [AddCommGroup L] [AddCommGroup X] [AddCommGroup Y] [AddCommGroup Z] [AddCommGroup U] (a : L →+ X) (b : L →+ Y)
+  (c : L →+ Z) (d : L →+ U) (h : Function.Injective fun i => (a i, b i, c i, d i)) :
+  Planar.Geometry.flattenings a b c d = Planar.Geometry.projected ⇑a ⇑b ⇑c ⇑d
+Planar.Geometry.codes {Ω : Type} {S : Ω → Planar.Geometry.Ordinary} (h : ∀ (i : Ω), Planar.Geometry.CodeFormula (S i))
+  (p : ℕ) [Fact (Nat.Prime p)] : Planar.Graphs (Planar.Geometry.systems S) p
+Planar.Geometry.correlation {Ω : Type} [Nonempty Ω] {S : Ω → Planar.Geometry.Ordinary}
+  (H : Planar.Geometry.AngleLaw S) : Planar.WireCorrelation (Planar.rectangles (Planar.Geometry.systems S))
+Planar.Geometry.prime_products {Ω : Type} [Nonempty Ω] (S : Ω → Planar.Geometry.Ordinary) {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Planar.Geometry.AngleLaw S) (odd : 2 ≠ 0) :
+  ∃ c,
+    0 < c ∧
+      ∀ (I : Type) [inst : Fintype I] (V : I → Type) [inst_1 : (i : I) → AddCommGroup (V i)]
+        [inst_2 : (i : I) → Module (ZMod p) (V i)] [inst_3 : (i : I) → Fintype (V i)] (u : (i : I) → V i → ℂ),
+        (∀ (i : I), RankTransfer.mass (u i) = 1) →
+          (∀ (v : ((i : I) → V i) → ℂ),
+              v ≠ 0 →
+                Weyl.fidelity (Fidelity.joint u) v ≤ ↑(Weyl.rank p v) * Real.exp (-(c * ∑ i, Weyl.distance p (u i)))) ∧
+            ∀ (ε : ℝ),
+              0 ≤ ε →
+                ε < 1 →
+                  (1 - ε ^ 2) * Real.exp (c * ∑ i, Weyl.distance p (u i)) ≤ ↑(Weyl.approxRank p ε (Fidelity.joint u))
+Planar.Geometry.cubic_upper {Ω : Type} [Nonempty Ω] (S : Ω → Planar.Geometry.Ordinary) {p : ℕ} [Fact (Nat.Prime p)]
+  {n : ℕ} (h : Planar.Geometry.AngleLaw S) (g : ∀ (i : Ω), Planar.Geometry.CodeFormula (S i)) (odd : 2 ≠ 0)
+  (v : (Fin n → Postselect.Triple p) → ℂ) (hv : v ≠ 0) :
+  Weyl.fidelity (RankTransfer.copies n (Planar.cubicUnit p)) v ≤ ↑(Weyl.rank p v) * 2 ^ (-(Planar.approxBits p * ↑n))
+Planar.Geometry.cubic_lower {Ω : Type} [Nonempty Ω] (S : Ω → Planar.Geometry.Ordinary) {p : ℕ} [Fact (Nat.Prime p)]
+  (g : ∀ (i : Ω), Planar.Geometry.CodeFormula (S i)) (odd : 2 ≠ 0) (n : ℕ) :
+  2 ^ (↑n * Planar.exactBits p) ≤ ↑(Weyl.rank p (RankTransfer.copies n (Planar.cubicUnit p)))
+Planar.Geometry.cubic_three_upper {Ω : Type} [Nonempty Ω] (S : Ω → Planar.Geometry.Ordinary) {n : ℕ}
+  (h : Planar.Geometry.AngleLaw S) (g : ∀ (i : Ω), Planar.Geometry.CodeFormula (S i))
+  (v : (Fin n → Postselect.Triple 3) → ℂ) (hv : v ≠ 0) :
+  Weyl.fidelity (RankTransfer.copies n (Planar.cubicUnit 3)) v ≤ ↑(Weyl.rank 3 v) * 2 ^ (-(7 / 1000 * ↑n))
+Planar.Geometry.exact_blocks {Ω : Type} [Nonempty Ω] (S : Ω → Planar.Geometry.Ordinary) {p : ℕ} [Fact (Nat.Prime p)]
+  (g : ∀ (i : Ω), Planar.Geometry.CodeFormula (S i)) (odd : 2 ≠ 0) {I : Type} [Fintype I] {V : I → Type}
+  [(i : I) → AddCommGroup (V i)] [(i : I) → Module (ZMod p) (V i)] [(i : I) → Fintype (V i)] (u : (i : I) → V i → ℂ)
+  (hu : ∀ (i : I), RankTransfer.mass (u i) = 1) :
+  2 ^ (↑(Weyl.magicCount p u) / ↑(RegisterPath.count p) * Planar.exactBits p) ≤ ↑(Weyl.rank p (Fidelity.joint u))
+Planar.Geometry.strange_lower {Ω : Type} [Nonempty Ω] (S : Ω → Planar.Geometry.Ordinary)
+  (h : Planar.Geometry.AngleLaw S) (g : ∀ (i : Ω), Planar.Geometry.CodeFormula (S i)) (n : ℕ) (ε : ℝ) (hε : 0 ≤ ε)
+  (he : ε < 1) : (1 - ε ^ 2) * 2 ^ (874 / 1000000 * ↑n) ≤ ↑(Weyl.approxRank 3 ε (RankTransfer.copies n Qutrit.strange))
+Planar.Geometry.exact_residue {Ω : Type} [Nonempty Ω] (S : Ω → Planar.Geometry.Ordinary) {p : ℕ} [Fact (Nat.Prime p)]
+  (odd : 2 ≠ 0) (n : ℕ) : 2 ^ (↑n / 100) ≤ ↑(Weyl.rank p (RankTransfer.copies n (Planar.cubicUnit p)))
+Planar.Geometry.approx_residue {Ω : Type} [Nonempty Ω] (S : Ω → Planar.Geometry.Ordinary) {p : ℕ} [Fact (Nat.Prime p)]
+  {n : ℕ} (h : Planar.Geometry.AngleLaw S) (odd : 2 ≠ 0) (v : (Fin n → Postselect.Triple p) → ℂ) (hv : v ≠ 0) :
+  Weyl.fidelity (RankTransfer.copies n (Planar.cubicUnit p)) v ≤ ↑(Weyl.rank p v) * 2 ^ (-(22 / 10000 * ↑n))
+Planar.Geometry.exact_abelian {Ω : Type} [Nonempty Ω] (S : Ω → Planar.Geometry.Ordinary) {d : ℕ} (hd : 2 ≤ d) {I : Type}
+  [Fintype I] {V : I → Type} [(i : I) → AddCommGroup (V i)] [(i : I) → Fintype (V i)]
+  (h : ∀ (i : I) (x : V i), d • x = 0) (u : (i : I) → V i → ℂ) (hu : ∀ (i : I), RankTransfer.mass (u i) = 1) :
+  2 ^ (↑(AbelPauli.nonfree u) / (200 * ↑(AbelPauli.parts d) * ↑(AbelPauli.topCopies d))) ≤
+    ↑(AbelPauli.rank (Fidelity.joint u))
+Planar.Geometry.abelian_products {Ω : Type} [Nonempty Ω] (S : Ω → Planar.Geometry.Ordinary) {d : ℕ}
+  (h : Planar.Geometry.AngleLaw S) (hd : 2 ≤ d) :
+  ∃ c,
+    0 < c ∧
+      ∀ (I : Type) [inst : Fintype I] (V : I → Type) [inst_1 : (i : I) → AddCommGroup (V i)]
+        [inst_2 : (i : I) → Fintype (V i)],
+        (∀ (i : I) (x : V i), d • x = 0) →
+          ∀ (u : (i : I) → V i → ℂ),
+            (∀ (i : I), RankTransfer.mass (u i) = 1) →
+              (∀ (v : ((i : I) → V i) → ℂ),
+                  v ≠ 0 →
+                    Weyl.fidelity (Fidelity.joint u) v ≤
+                      ↑(AbelPauli.rank v) * Real.exp (-(c * ∑ i, AbelPauli.dist (u i)))) ∧
+                ∀ (ε : ℝ),
+                  0 ≤ ε →
+                    ε < 1 →
+                      (∀ (v : ((i : I) → V i) → ℂ),
+                          RankTransfer.distanceSq (Fidelity.joint u) v ≤ ε ^ 2 →
+                            (1 - ε ^ 2) * Real.exp (c * ∑ i, AbelPauli.dist (u i)) ≤ ↑(AbelPauli.rank v)) ∧
+                        (1 - ε ^ 2) * Real.exp (c * ∑ i, AbelPauli.dist (u i)) ≤
+                          ↑(AbelPauli.approxRank ε (Fidelity.joint u))
