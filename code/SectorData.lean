@@ -9,7 +9,7 @@ open scoped Classical
 /-- One family of systems at fixed exponent and a fixed allowance
     for extra factors. dist is stabilizer infidelity, gap is 1-alpha. -/
 structure Family where
-  S : Type
+  S : Type*
   dist : S → ℝ
   gap : S → ℝ
   rate : S → ℝ

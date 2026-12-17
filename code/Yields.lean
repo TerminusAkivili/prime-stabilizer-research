@@ -152,7 +152,7 @@ theorem regroup (x y : Rate γ) (k : ℕ) (hk : 0 < k)
 
 /-- Amplification by tensor powers from a positive bound away from
     stabilizers. No quantitative compactness is presupposed near gap zero. -/
-theorem amplify {S : Type} (r : S → Rate γ) (alpha : S → ℝ) (pow : S → ℕ → S)
+theorem amplify {S : Type*} (r : S → Rate γ) (alpha : S → ℝ) (pow : S → ℕ → S)
     (tensor : ∀ s k, 0 < k → alpha (pow s k) = alpha s ^ k)
     (can : ∀ s k, 0 < k → ∀ n m, (r (pow s k)).attainable n m →
       (r s).attainable (k*n) m)
