@@ -46,28 +46,28 @@ theorem FieldModel.normal_necessary (h : FieldModel s (K p))
   have g : Produce s c t true := ⟨I,i,F,D,h.raw.net,w,k⟩
   exact g.normal n u θ e le_rfl b
 
-theorem FieldModel.specified (h : FieldModel s (K p)) (a : Deaconu p)
+theorem FieldModel.specified (h : FieldModel s (K p))
     (e : Elementary p X) (d : Elementary p Y) (n : c≠0) (u : t a₀=1) :
     Protocol s c t true ↔ NormalTest (K p) c t :=
-  (protocol_iff h.test.choose d).trans (h.full a e d n u)
+  (protocol_iff h.test.choose d).trans (h.full e d n u)
 
 def Rows (s : Bench p) (t : Y → ℂ) :=
     (Protocol s (fun _ : Unit => 1) t false ↔ ∀ i,t i∈K p) ∧
     (Selectable s t false ↔ ∀ i,IsAlgebraic ℚ (t i)) ∧ (Selectable s t true ↔ Joint t)
 
-theorem FieldModel.rows (h : FieldModel s (K p)) (a : Deaconu p)
+theorem FieldModel.rows (h : FieldModel s (K p))
     (d : Elementary p Y) (u : t a₀=1) : Rows s t := by
   unfold Rows
   simp_rw [protocol_iff h.test.choose d,selectable_iff h.test.choose d]
-  exact h.summary a d u
+  exact h.summary d u
 
-theorem universal_rows [Nontrivial X] (e : Elementary p X) (a : Deaconu p)
+theorem universal_rows [Nontrivial X] (e : Elementary p X)
     (d : Elementary p Y) (u : t a₀=1) : Rows (universal e) t :=
-  (univ_field e).rows a d u
+  (univ_field e).rows d u
 
 theorem known_rows (e : Elementary p X) (m : mass f=1) (g : ¬Ray f) (h : Over (K p) f)
-    (a : Deaconu p) (d : Elementary p Y) (u : t a₀=1) : Rows (known e m g) t :=
-  (known_base e m g h).rows a d u
+    (d : Elementary p Y) (u : t a₀=1) : Rows (known e m g) t :=
+  (known_base e m g h).rows d u
 
 theorem known_ratios (e : Elementary p X) (m : mass f=1) (g : ¬Ray f) {i : X} (b : f i≠0)
     (d : Elementary p Y) (u : t a₀=1) :

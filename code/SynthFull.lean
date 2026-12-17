@@ -46,24 +46,24 @@ theorem normal_to_circuit (m : Implements s) (e : Elementary p X) (d : Elementar
   from_blocks m e d n u ((AllOutcomes.ring_return (K p) c t (ringP p) (fun _ => K_star)
     p (Fact.out:p.Prime).two_le (inverse_R p) (fun _ v => sub_K v) (clear_ring p) n a₀ u).mpr h)
 
-theorem FieldModel.full (h : FieldModel s (K p)) (a : Deaconu p)
+theorem FieldModel.full (h : FieldModel s (K p))
     (e : Elementary p X) (d : Elementary p Y) (n : c≠0) (u : t a₀=1) :
     Produce s c t true ↔ NormalTest (K p) c t := by
   obtain ⟨θ,b⟩ := h.test
-  exact ⟨fun q => q.normal n u θ e le_rfl b,normal_to_circuit (synthesis s a) e d n u⟩
+  exact ⟨fun q => q.normal n u θ e le_rfl b,normal_to_circuit (synthesis s) e d n u⟩
 
-theorem FieldModel.all_outcomes (h : FieldModel s (K p)) (a : Deaconu p)
+theorem FieldModel.all_outcomes (h : FieldModel s (K p))
     (d : Elementary p Y) (u : t a₀=1) : Choose s t true ↔ Joint t := by
   rw [← normal_choice t p]
   apply exists_congr;intro l
   apply exists_congr;intro c
-  exact and_congr_right fun n => h.full a (reg p l) d n u
+  exact and_congr_right fun n => h.full (reg p l) d n u
 
-theorem FieldModel.summary (h : FieldModel s (K p)) (a : Deaconu p)
+theorem FieldModel.summary (h : FieldModel s (K p))
     (d : Elementary p Y) (u : t a₀=1) :
     (Produce s (fun _ : Unit => 1) t false ↔ ∀ i,t i∈K p) ∧
     (Choose s t false ↔ ∀ i,IsAlgebraic ℚ (t i)) ∧ (Choose s t true ↔ Joint t) :=
-  ⟨h.none d u,h.algebraic_Q d u,h.all_outcomes a d u⟩
+  ⟨h.none d u,h.algebraic_Q d u,h.all_outcomes d u⟩
 
 end
 end Synthesis

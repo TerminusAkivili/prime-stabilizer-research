@@ -3,8 +3,8 @@ import SynthRay
 /-! # Exact conversion with heralded and all-outcome catalytic return
 
 The statements use primitive, finite protocols with one fixed supply of
-original source copies. Only the synthesis implication for p ≥ 5 is a
-hypothesis in the full-return sufficiency direction. See checks/field-lean.md
+original source copies. Exact rectangular synthesis is proved for
+all primes, including the full-return direction. See checks/field-lean.md
 for the definitions and the map from the manuscript to these declarations. -/
 
 #print axioms Synthesis.universal_rows
@@ -35,6 +35,9 @@ for the definitions and the map from the manuscript to these declarations. -/
 #print axioms Synthesis.protocol_iff
 #print axioms Synthesis.polynomial_squares
 #print axioms Synthesis.square_extension
+#print axioms Synthesis.Ancilla.rational
+#print axioms Synthesis.Ancilla.lift_square
+#print axioms Synthesis.Ancilla.odd_implements
 #print axioms Synthesis.synthesis
 #print axioms Synthesis.unconditional_two
 #print axioms Synthesis.unconditional_three

@@ -6,11 +6,12 @@ import SpecStrict
 /-! # Deterministic synthesis with chosen pure catalysts
 
 The two classification statements quantify over finite circuits with a
-bounded supply of cubic states. Their only remaining named theorem input
-is the large-prime unitary synthesis theorem, exposed as Deaconu p.
-The qubit size and probability statements have no such input.
+bounded supply of cubic states. Exact synthesis, real symmetric lifts,
+Hermitian completion and the squarefree three-square criterion are proved
+in the dependency graph.
 See checks/deterministic-lean.md for the statement and dependency map. -/
 
+#print axioms Synthesis.synthesis
 #print axioms Synthesis.deterministic_state
 #print axioms Synthesis.deterministic_channel
 #print axioms Synthesis.prepares_iff

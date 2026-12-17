@@ -70,10 +70,10 @@ theorem choi_sufficient [DecidableEq X] (a : Elementary p X) (b : Elementary p Y
   exact ⟨n,c,g,q.channel g ((gram_iff _).mp h)⟩
 
 theorem deterministic_channel [DecidableEq X] (a : Elementary p X) (b : Elementary p Y)
-    (d : Deaconu p) (h : Uᴴ*U=1) :
+    (h : Uᴴ*U=1) :
     (∃ (n : ℕ) (c : Register p n → ℂ),mass c=1 ∧ Channel p c (linear U)) ↔
       Admissible p (density (choiState U)) := by
-  refine ⟨?_,choi_sufficient a b (synthesis _ d) h⟩
+  refine ⟨?_,choi_sufficient a b (synthesis _) h⟩
   rintro ⟨n,c,m,t⟩
   exact choi_necessary a (reg p n) h m t
 

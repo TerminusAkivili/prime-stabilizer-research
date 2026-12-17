@@ -40,8 +40,9 @@ theorem CliffTof.gate (s : Bench p) (a : CliffTof p A) : Gate s A := by
   | seq _ _ a b => exact a.seq b
   | side _ a => exact a.side _
 
-/-- The external input for large primes is only the sufficient
-direction in Deaconu, Corollary 7.3, for square unitaries. -/
+/-- Optional comparison with the sufficient direction in Deaconu,
+Corollary 7.3. The classification theorems use Ancilla.odd_implements,
+which constructs all required circuits with clean ancillas. -/
 def Deaconu (p : ℕ) [Fact p.Prime] :=
   5≤p → ∀ n,3≤n → ∀ V : Matrix (Register p n) (Register p n) ℂ,InRing p V →
     Vᴴ*V=1 → (V.det=1 ∨ V.det= -1) → CliffTof p (linear V)

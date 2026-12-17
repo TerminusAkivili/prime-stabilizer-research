@@ -62,10 +62,10 @@ theorem prepare_of_admissible (b : Elementary p Y) (m : Implements (cubes p))
   rw [v] at r
   exact ⟨n,c,g,(prepares_iff g u).mpr r⟩
 
-theorem deterministic_state (b : Elementary p Y) (d : Deaconu p) (u : mass t=1) :
+theorem deterministic_state (b : Elementary p Y) (u : mass t=1) :
     (∃ (n : ℕ) (c : Register p n → ℂ),mass c=1 ∧ Prepares p c t) ↔
       Admissible p (density t) := by
-  refine ⟨?_,prepare_of_admissible b (synthesis _ d) u⟩
+  refine ⟨?_,prepare_of_admissible b (synthesis _) u⟩
   rintro ⟨n,c,g,h⟩
   exact ((prepares_iff g u).mp h).admissible (reg p n) (unit_ne g) u
 

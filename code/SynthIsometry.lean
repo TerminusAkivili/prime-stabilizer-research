@@ -1,4 +1,5 @@
 import SynthDescentSmall
+import AncImplementation
 open Finset Module ComplexConjugate
 open scoped Classical BigOperators
 namespace Synthesis
@@ -32,15 +33,11 @@ theorem small_columns (s : Bench p) (h : SmallPrime p) (d : Elementary p X) :
 theorem implements_small (s : Bench p) (h : SmallPrime p) : Implements s :=
   small s (fun n => small_columns s h (reg p n))
 
-theorem synthesis (s : Bench p) (h : Deaconu p) : Implements s := by
-  by_cases e : 5≤p
-  · exact large s e h
-  have v := (Fact.out:p.Prime).two_le
-  have k : p≠4 := by
-    rintro rfl
-    exact (by decide : ¬Nat.Prime 4) Fact.out
-  apply implements_small
-  unfold SmallPrime;omega
+/-- Exact isometry synthesis in every prime dimension with clean workspace. -/
+theorem synthesis (s : Bench p) : Implements s := by
+  by_cases h : p=2
+  · exact implements_small s (.inl h)
+  exact Ancilla.odd_implements s h
 
 theorem unconditional_two (s : Bench 2) : Implements s := implements_small s (.inl rfl)
 theorem unconditional_three (s : Bench 3) : Implements s := implements_small s (.inr rfl)

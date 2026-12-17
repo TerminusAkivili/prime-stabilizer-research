@@ -51,9 +51,9 @@ theorem implement_entries [DecidableEq X] (a : Elementary p X) (b : Elementary p
     (congrArg (z • ·) (Catalytic.act U S c f x))⟩
 
 theorem admissible_isometry [DecidableEq X] (a : Elementary p X) (b : Elementary p Y)
-    (d : Deaconu p) (e : Admissible p (fun u : Y×X => U u.1 u.2)) (h : Uᴴ*U=1) :
+    (e : Admissible p (fun u : Y×X => U u.1 u.2)) (h : Uᴴ*U=1) :
     ∃ (n : ℕ) (c : Register p n → ℂ),mass c=1 ∧ Catalyzes p c (linear U) :=
-  implement_entries a b (synthesis _ d) e h
+  implement_entries a b (synthesis _) e h
 
 theorem Catalyzes.discard {D : Op X (Z×Y)} (h : Catalyzes p c D)
     (r : Z → ℂ) (e : ∀ f,D f=pair r (A f)) : Catalyzes p c A := by
