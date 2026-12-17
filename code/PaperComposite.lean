@@ -1,4 +1,5 @@
 import PaperPrime
+import BinaryRank
 import AbelRealize
 import AbelApprox
 import AbelExact
@@ -60,6 +61,25 @@ theorem odd_exact (odd : ¬2∣d) : ExactInput d :=
 theorem odd_approx (corr : WireCorrelation (rectangles S)) (odd : ¬2∣d) :
     ApproxInput d := approx_from_residue S corr (fun h => False.elim (odd h))
 
+include S in
+/-- The exact rank input for all primes dividing d, including 2. -/
+theorem all_exact : ExactInput d :=
+  exact_from_residue S fun _ => Binary.exact_rank S
+
+theorem all_approx (corr : WireCorrelation (rectangles S)) : ApproxInput d :=
+  approx_from_residue S corr fun _ => Binary.fidelity S corr
+
+include S in
+theorem planar_exact_products (hd : 2≤d)
+    {V : I → Type} [∀ i,AddCommGroup (V i)] [∀ i,Fintype (V i)]
+    (h : ∀ i,∀ x:V i,d • x=0) (u : ∀ i,V i → ℂ) (hu : ∀ i,mass (u i)=1) :
+    (2:ℝ)^((nonfree u:ℝ)/(200*parts d*topCopies d)) ≤ rank (joint u) :=
+  exact_products hd (all_exact S) h u hu
+
+theorem planar_approx_products (corr : WireCorrelation (rectangles S)) (hd : 2≤d) :
+    ∃ c : ℝ, 0<c ∧ ProductEstimates d c :=
+  approx_products hd (all_approx S corr)
+
 end
 end AbelPauli
 #print axioms AbelPauli.one_copy_full
@@ -77,3 +97,11 @@ end AbelPauli
 #print axioms AbelPauli.approx_products
 #print axioms AbelPauli.exact_from_residue
 #print axioms AbelPauli.approx_from_residue
+#print axioms Binary.triple_representation
+#print axioms Binary.triangle
+#print axioms Binary.exact_rank
+#print axioms Binary.fidelity
+#print axioms AbelPauli.all_exact
+#print axioms AbelPauli.all_approx
+#print axioms AbelPauli.planar_exact_products
+#print axioms AbelPauli.planar_approx_products
