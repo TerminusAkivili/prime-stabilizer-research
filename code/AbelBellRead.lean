@@ -34,8 +34,12 @@ theorem scaled_checks (A : Op X Y) (z : ℂ) (n : z≠0) : checks (z • A)=chec
   have q := h.scale z⁻¹
   rwa [inv_smul_smul₀ n] at q
 
-theorem Live.transport (l : Live A) (x : Elementary p X) (y : Elementary p Y) :
-    Decodable p Y (checks A) := by
+/-- A single classical record of a complete schedule. -/
+def Branch (p : ℕ) (A : Op X Y) :=
+  ∃ (J : Type) (_ : Fintype J) (F : J → Op X Y),Schedule p F ∧ ∃ j,F j=A
+
+theorem Live.postselect (l : Live A) (x : Elementary p X) (y : Elementary p Y) :
+    ∃ c : ℂ,c≠0 ∧ Branch p (c • A) := by
   have m : Elementary p (X × Y) := fun t => Prod.ext (x _) (y _)
   let k := matrix A
   let b := Weyl.normalize k
@@ -47,14 +51,16 @@ theorem Live.transport (l : Live A) (x : Elementary p X) (y : Elementary p Y) :
   have t := v.seq (Schedule.read (X:=X) (Y:=Y))
   let z := normal X * (Weyl.amplitude k)⁻¹
   have n : z≠0 := mul_ne_zero (normal_ne X) (inv_ne_zero (Weyl.amp_ne l.ray.1))
-  have gen {L : Type} [Fintype L] {G : L → Op X Y} (s : Schedule p G)
-      (i : L) (e : G i=z • A) : Decodable p Y (checks A) := by
-    have b : G i≠0 := by rw [e];exact smul_ne_zero n l.ne
-    refine ⟨L,_,G,s,fun j hj => ?_⟩
-    rw [s.regular.parallel.checks_eq hj b,e,scaled_checks A z n]
-  apply gen t (((((),()),()),0),0)
+  refine ⟨z,n,_,_,_,t,(((((),()),()),0),0),?_⟩
   apply LinearMap.ext;intro f
   exact (tap_zero k f).trans (by rw [show kernel k=A from matrix_op A];rfl)
+
+theorem Live.transport (l : Live A) (x : Elementary p X) (y : Elementary p Y) :
+    Decodable p Y (checks A) := by
+  obtain ⟨z,n,J,m,G,s,i,e⟩ := l.postselect x y
+  have b : G i≠0 := by rw [e];exact smul_ne_zero n l.ne
+  refine ⟨J,m,G,s,fun j hj => ?_⟩
+  rw [s.regular.parallel.checks_eq hj b,e,scaled_checks A z n]
 
 end
 end AbelPauli
