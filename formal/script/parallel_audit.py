@@ -1,6 +1,8 @@
 """Compile from an empty directory and examine the kernel dependency graph.
 
 Example: PROOF_JOBS=4 python3 parallel_audit.py /path/to/mathlib formal/lean code
+Set PROOF_ROOTS="PaperStrange" for a single entry point and all its imports.
+By default all source files are built, including earlier independent checks.
 The source directories should be flat, with one Lean module per file.
 The final check includes compiler-generated theorem declarations, so the
 reported count is not the number of mathematical results in the papers.
@@ -46,7 +48,16 @@ def visit(n,stack=()):
     if n in order:return
     for x in imports[n]:visit(x,stack+(n,))
     order.append(n)
-for n in mods:visit(n)
+roots=os.environ.get("PROOF_ROOTS","").split()
+if roots:
+    for n in roots:
+        if n not in mods:raise SystemExit(f"Missing audit root {n}")
+        visit(n)
+    print("Selected transitive closure", *roots, flush=True)
+    mods={n:mods[n] for n in order}
+else:
+    for n in mods:visit(n)
+    print("Full audit of all sources",flush=True)
 print('Source modules',len(mods),flush=True)
 trace="""
 open Lean Elab Command
