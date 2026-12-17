@@ -1,5 +1,7 @@
 # Exact checks for the decision problems and the tilt inequality
 
+This page documents the supplementary checks introduced in v1.0.0. For the current bounds from physical schedules in Paper 3, see [the Strange proof index](../checks/strange-lean.md). [Rebuild instructions](../REPRODUCE.md#lean) cover all three revised manuscripts.
+
 Use Lean 4.29.1, with `lean` and `lake` on PATH, and a built mathlib checkout
 at commit `5e932f97dd25535344f80f9dd8da3aab83df0fe6`. Only the named imports
 are needed. From this directory run

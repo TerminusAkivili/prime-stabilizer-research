@@ -1,4 +1,5 @@
 batch,modules,theorem_declarations_including_generated,transitive_axioms,status
+trio,520,7984,propext Classical.choice Quot.sound,pass
 code,309,3725,propext Classical.choice Quot.sound,pass
 pair,282,3426,propext Classical.choice Quot.sound,pass
 v1.0.0-core,70,965,propext Classical.choice Quot.sound,pass

@@ -1,5 +1,7 @@
 # Extended kernel checks
 
+This page documents the supplementary checks introduced in v1.0.0. For the current bounds from physical schedules in Paper 3, see [the Strange proof index](../checks/strange-lean.md). [Rebuild instructions](../REPRODUCE.md#lean) cover all three revised manuscripts.
+
 The extended checks are distributed as source. They use the same Lean
 4.29.1 and mathlib checkout as the shorter checks in README.md. All
 three commands below start in the directory containing this file.

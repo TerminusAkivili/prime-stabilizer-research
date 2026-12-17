@@ -1,21 +1,28 @@
 \section{Measuring four Strange states}
-Consider the two qutrit states
+How much is it worth to learn one measurement result before
+choosing the next measurement? Consider the conversion
 \[
+ \ket S^{\otimes4}\longrightarrow\ket R,\qquad
  \ket S=\frac{\ket1-\ket2}{\sqrt2},\qquad
  \ket R=\frac{\ket0+\ket1-\ket2}{\sqrt3}.
 \]
-Each of the sixteen strings in $S^{\otimes4}$ has squared amplitude
-$1/16$. Measure the sum of its four coordinates modulo three without
-learning the individual coordinates. Six strings have sum zero and
-five have each of the other two sums.
+The sixteen strings in the support of the input have equal
+probabilities. Six have coordinate sum zero modulo three, and
+five have each of the two other sums. Measure the sum, leaving
+the individual coordinates unread.
 
-On the two nonzero outcomes the same two further Pauli measurements
-give six successful records, each of probability $1/16$. Every one
-can be corrected to $R$ by a Clifford. Retaining the zero outcome
-and using a different pair of measurements on it gives four more
-successful records of the same probability. Section~\ref{lower}
-specifies the two choices. We ask whether either total can be
-improved if arbitrary ancillas and Pauli measurements are available.
+On either nonzero sum, the same pair of further measurements
+succeeds with conditional probability $3/5$. On sum zero a
+different pair succeeds with probability $4/6$. The two
+contributions to the probability of preparing $R$ are therefore
+\[
+                  2\cdot\frac5{16}\cdot\frac35=\frac38,
+       \qquad     \frac6{16}\cdot\frac46=\frac14 .
+\]
+Section~\ref{lower} gives the measurements and the final corrections.
+Could a better choice of the first measurement recover the extra
+$1/4$ without feedback? We will see that even a fifth copy of $S$
+does not suffice.
 
 \subsection{The output condition}
 Write $\omega=\exp(2\pi i/3)$, $X\ket j=\ket{j+1}$ and
@@ -36,20 +43,20 @@ $|\xi|=1$ and $\xi+\bar\xi=2/7$. A root of unity and its
 inverse are algebraic integers. Their sum, if rational, must be an
 integer. Thus $\xi$ has infinite multiplicative order.
 
-\subsection{The measurement model}
-The input is $S^{\otimes n}$. We ask for one output qutrit, with a
-flag for success. We allow stabilizer ancillas, Clifford operations,
-Pauli measurements of any weight and discards. Success may depend
-on the full classical record. A specified target means its Clifford
-orbit, since the last qutrit may be corrected according to that record.
+\subsection{One batch of inputs}
+We start with $S^{\otimes n}$ and ask for one qutrit and a success
+flag. We allow any finite number of qutrit stabilizer ancillas,
+unitary Cliffords, Pauli measurements of arbitrary weight, classical
+randomness and discards. The record determines whether to accept.
+It may also determine a final one-qutrit Clifford. Consequently
+we specify a target by its Clifford orbit. Complex conjugation is
+not an allowed correction.
 
-In a \emph{fixed} protocol the quantum circuit through reduction to
-one qutrit is chosen in advance. In particular the intermediate
-Cliffords, measured observables and choice of retained wire are fixed.
-Equivalently, one can measure a fixed commuting family on the input
-and decode its eigenspaces, as we show in Section~\ref{normal}.
-An \emph{adaptive} protocol can also choose operations according to
-earlier outcomes. Both models charge all $n$ inputs at the start.
+A \emph{fixed} schedule specifies all quantum operations up to
+this last correction, including the wire to retain, before any
+outcome is known. An \emph{adaptive} schedule may use each outcome
+in choosing all subsequent operations. We charge the whole batch
+at the start. We do not assign a value to unused states on failure.
 
 \begin{thm}\label{main}
 Through three copies no equatorial output is possible with positive
@@ -73,29 +80,38 @@ $6$ & Any equatorial state & $41/96$ & $83/96$\\
 \end{center}
 \end{thm}
 
-Thus with feedback one may prescribe the orientation of the
-infinite-order phase without a loss in probability. With fixed
-measurements doing so costs a factor of two. The two columns optimize
-over different sets of protocols, and different rows need not have
-the same optimizer.
+The phase targets illustrate why the output condition matters.
+Taking either phase doubles the fixed optimum for a prescribed
+phase. With feedback one can specify the phase at no cost.
+The factor gained from feedback is therefore nine for a prescribed
+phase and $9/2$ for the union. Each entry is a separate maximum.
+Even the best fixed schedule for $R$ need not maximize the chance
+of obtaining any equatorial state.
 
 \subsection{Earlier projections}
-Anwar, Campbell and Browne~\cite[Sec.~V.B]{ACB} give a two-input
-equatorialization step. Prakash~\cite[Appendix A]{Prakash} applies
-a two-input projection twice to $S$, preparing two Norrell-type
-states with probability $(1/2)^2$. A specified further outcome of
-conditional probability $1/4$ gives the reflection orbit. These
-choices have joint probability $1/16$ in one batch. The appendix
-asks whether larger projections use the input resource more efficiently.
-See also the implementation~\cite{factory} and the discussion
+Anwar, Campbell and Browne~\cite[Sec.~V.B]{ACB} describe a two-input
+equatorialization step. In Prakash's construction~\cite[Appendix A]{Prakash},
+two disjoint pairs of Strange states give two Norrell-type states
+with probability $(1/2)^2$. A specified outcome on those states
+has conditional probability $1/4$ and gives the reflection orbit.
+The joint probability of these choices is $1/16$. See also
+the implementation in~\cite{factory} and the discussion
 in~\cite[Theorem~6 and Sec.~5]{LR}.
 
-We count every accepted record of one experiment. An optimization
-of expected cost with recycling would have to say which residual
-states are available after failure. Preparing the state also leaves
-open the cost of injecting a gate on data. Finally, the unknown-input
-question in~\cite{HH} requires a Norrell state for every pure
-nonstabilizer. Here the input ray is fixed throughout.
+Prakash asks about larger projections. Theorem~\ref{main} counts
+all accepted outcomes of a single batch, so the $1/16$ just computed
+for one sequence is not an upper bound on earlier methods.
+Optimizing an expected cost with recycling would also require a
+rule for reusing residual states. A different question,
+studied in~\cite{HH}, asks for a Norrell state from an unknown
+pure nonstabilizer. Here we know the input ray.
+
+For the upper bound we first keep track of the probability of
+a whole measurement record, including operations on auxiliary
+systems. This leads to a recursion in Section~\ref{normal}.
+Sections~\ref{phase} and~\ref{weyl} give two ways to evaluate it.
+In Section~\ref{checks} we prove completeness of the finite search
+by working directly with the commuting observables on the input.
 
 \section{Attaining the bounds}\label{lower}
 \subsection{Encoding convention}
@@ -110,8 +126,10 @@ The outcome $s$ has eigenvalue $\omega^{-s}$. Normalize every projective directi
 \end{equation}
 where $u$ inserts zero at $i$ into $y$. Indeed the summation runs over one orbit of the shift $q$ and the conjugate coefficients give the desired eigenvector by the one-step recurrence. The decoder is implementable by a linear change of computational variables, a quadratic phase and a one-site Fourier measurement. The order of the surviving sites is preserved. The formula fixes a logical frame, so a later direction refers to these decoded coordinates.
 
-\pagebreak[2]\subsection{The four-copy protocol}
-Measure \texttt{01010101}. The result $s_1$ selects the following two measurements. No second feedback step is needed.
+\subsection{The four-copy protocol}
+Measure \texttt{01010101}. With our convention for the eigenvalue,
+$s_1$ is the negative of the coordinate sum. Use it to choose a
+pair of further directions as follows.
 \begin{center}
 \begin{tabular}{@{}lccc@{}}
 \toprule
@@ -144,16 +162,19 @@ $\ket{11}+\ket{21}-\ket{22}$. Each term is in a different orbit of
 the last shift. For record $100$ the output before the final
 correction is proportional to $(1,-1,1)$.
 
-
-The ten listed branches give $5/8$. To get a fixed protocol use the second row of the measurement table for all $s_1$ and accept only $s_1\ne0,s_2=0$. These six records give $3/8$.
+The ten records give probability $10/16$. Using the second row
+for every $s_1$ and accepting only $s_1\ne0$, $s_2=0$ gives the
+six records of a fixed protocol. An unused fifth input may be
+discarded.
 
 \subsection{Six copies}
-Two fixed lists of directions are given in execution order. For an equatorial optimum use
+At six inputs one can prepare an equatorial state by measuring
+the following directions in order.
 \[
  \texttt{010100000000}\mid\texttt{0001010100}\mid
  \texttt{10202000}\mid\texttt{100101}\mid\texttt{1220}.
 \]
-For a reflection optimum use
+For the reflection state use instead
 \[
  \texttt{010100000000}\mid\texttt{0001010000}\mid
  \texttt{10100000}\mid\texttt{010101}\mid\texttt{1010}.
@@ -168,10 +189,18 @@ to the first list's success probability are
 \[
        54\frac{243}{46656}+12\frac{567}{46656}=\frac{41}{96}.
 \]
-The second list gives $5/12$ for the specified reflection.
+The second list has $76$ reflection records of probability
+$243/46656$ and one of probability $972/46656$. These give
+$(76\cdot243+972)/46656=5/12$.
 
-For the adaptive protocol the first direction is \texttt{010101010101}. On outcome zero use \texttt{0000011020}, and otherwise use \texttt{0000010102}. The full tree is supplied as \texttt{protocols.csv}. For any partial record, read the next direction on any row with that prefix in the selected protocol. The replay program checks that all such rows agree. Its 166 successful leaves all give $R$ after correction and each has
-probability $243/46656$.
+To obtain $R$ with feedback, begin with \texttt{010101010101}.
+On outcome zero use \texttt{0000011020}, and on either remaining
+outcome use \texttt{0000010102}. The file \texttt{protocols.csv}
+specifies the rest of the tree. At a given prefix one may read the
+next direction from any row of that protocol extending the prefix.
+All such rows agree. Each of the $166$ accepted records gives $R$
+after correction, for a total probability of
+$166\cdot243/46656=83/96$.
 
 For the prescribed phase $T_\xi$ one can start with the same first
 measurement. A successful example is the path \texttt{01000} with
@@ -188,33 +217,130 @@ $T_\xi$ gives one for $T_{\bar\xi}$ with equal success probability
 because the input is real and the conjugate of each allowed
 operation is allowed.
 
-\section{Reduction to a finite decision problem}\label{normal}
-We must exclude a possible gain from auxiliary qutrits and from
-measuring Paulis which do not commute with earlier ones. Represent the current logical input by a stabilizer encoding with isotropic code group $H$. Adding stabilizer ancillas and applying Cliffords preserves this form. 
+\section{Which measurements can improve a protocol?}\label{normal}
+The upper bound has to compare circuits with different numbers of
+ancillas. We put them in the same space by assigning a subspace of
+the \emph{input} to each record. A useful feature of this assignment
+is that one can account for several records supported on the same
+subspace without ever counting its probability twice.
 
-A Pauli label in $H$ gives a forced outcome. A label outside $H^\perp$ gives a uniform random outcome and a new Clifford encoding of the same number of logical qutrits. To see the latter, take a generator of $H$ that pairs with the measured label to one. Complete this pair to a symplectic basis, absorbing its components in the other generators. In that frame the measurement replaces a fixed clock eigenstate by a shift eigenstate, leaving the logical input intact. 
+\subsection{The effect of a record}
+Read discarded systems in the computational basis, retaining the
+extra results for the analysis. To justify this refinement, let
+$v_j$ be the unnormalized output vectors associated with a successful
+record. If $\sum_j v_jv_j^*$ is proportional to $yy^*$ for a
+nonzero vector $y$, then for $x\perp y$ we have
+$\sum_j|\langle x,v_j\rangle|^2=0$. Thus every nonzero $v_j$ is on
+the ray of $y$. We can use the original correction on every such
+refinement, and their probabilities add to the original probability.
 
-Only a label in $H^\perp\setminus H$ measures a nontrivial logical Pauli, removing one logical qutrit. These statements follow also from the usual stabilizer update rules~\cite{Gross,LG}.
+A refined history gives a linear map $A$ from the input to the
+current register. Suppose $A\ne0$. Let $H$ consist of those labels
+$u$ for which $A W_u$ is a scalar multiple of $A$. Commuting two
+such operators through $A$ shows that their commutator is trivial.
+Thus $H$ is isotropic. Its eigenvalues on the relevant input sector
+are specified by a character, written $s$ in a basis of $H$. Write
+$\Pi_{H,s}$ for the corresponding projector. We claim that
+\begin{equation}\label{effect}
+                       A^*A=c\Pi_{H,s},\qquad c>0.
+\end{equation}
 
-Independent coins cannot improve a maximum expected payoff. A trace-out can be refined by computational measurement, keeping the outcomes. A pure output on a declared success remains the same ray in every positive-probability refinement. At the end, a single output wire is either fixed to a stabilizer or encodes one remaining logical qutrit up to a Clifford. On a one-qutrit logical input any further informative measurement leaves a stabilizer, so it suffices to stop there. This proves the adaptive reduction, allowing intermediate ancillas and postselection. All directions are available by Clifford conjugation. A possible change of logical frame only permutes the remaining choices and their labels.
+Here is a way to see the claim using the Pauli update rule
+\cite{Gross,LG}. Initially $A$ is the identity. At each step it is
+a scalar times an isometry of the selected input sector onto a
+stabilizer code, identifying their logical Paulis. Clifford gates
+and stabilizer preparations preserve this description. A measured
+Pauli in the output stabilizer has a forced outcome. A Pauli
+commuting with the stabilizer but independent of it measures a
+logical Pauli. It adds a commuting check on the input, selecting
+one of the three sectors of the old code.
 
-In a fixed schedule the informative directions can be fixed independently of all outcomes. Keep measured wires until they can be discarded and apply the
-update rule successively. Refine each fixed discard by a fixed
-computational measurement. The stabilizer label space and the label map for the logical Paulis depend on the measured direction, irrespective of the eigenvalue. A random replacement has a fixed symplectic update with an outcome-dependent Pauli frame. It can change a later outcome label by an offset but does not change its direction. Thus the informative measurements lift to a fixed isotropic flag in the original input.
+There is one more case. If the measurement fails to commute with
+an output stabilizer generator, choose the generator so that the
+two labels pair to one. Subtract multiples of the generator from
+the others to make them commute with the measured label. In a
+symplectic basis beginning with this pair the measurement replaces
+a fixed clock eigenstate by a shift eigenstate. Each outcome
+multiplies the squared norm on the entire code by $1/3$, leaving
+the logical register intact. Reading out a wire is measurement
+followed by removal of a fixed basis vector. This proves
+\eqref{effect} and shows that a change of logical frame in the
+remaining register is Clifford.
 
- Conversely, the quotient decoder in~\eqref{amp} has a fixed
-symplectic action for a given direction. It realizes such a flag
-without making a conditional choice of basis. Any change in the
-final one-qutrit frame can be absorbed into the allowed correction.
+\subsection{Fixed operations}
+The preceding updates to the unsigned labels use only symplectic
+pairings. An eigenvalue can change a later outcome label, but the
+same updates of the logical labels apply to all nonzero records of
+a fixed schedule. In particular they have the same $H$. At a
+successful leaf the output cannot have a forced nonidentity Pauli,
+since the target is a nonstabilizer. Its code is therefore the
+whole one-qutrit space, and $\dim H=n-1$.
 
+If $n=0$, a stabilizer circuit starts with only stabilizer inputs
+and cannot produce a nonstabilizer even on a postselected record.
+Assume henceforth that $n\ge1$.
+
+For each character $s$, completeness of the measurement gives
+$\sum_{j:s_j=s}c_j=1$ by restricting $\sum_j A_j^*A_j=I$ to that
+sector. The total successful probability for this $s$ is at most
+$\|\Pi_{H,s} S^{\otimes n}\|^2$, and it is zero unless a decoding
+gives a target orbit. Conversely, measuring a basis of $H$ and
+using~\eqref{amp} decodes every sector in one schedule. The unsigned
+action of the decoder is fixed. The permitted final correction takes
+care of the remaining one-qutrit frame. Hence all the qualifying
+sectors can be accepted together.
+
+\subsection{Using the previous outcomes}
+Give a signed sector $(H,s)$ the largest unnormalized success
+probability $V(H,s)$ obtainable by adding independent commuting
+checks one at a time. For $\dim H=n-1$ use the qualifying mass
+just described. At smaller dimensions the value is
+\begin{equation}\label{sector}
+ V(H,s)=\max_{d\in H^\perp\setminus H}
+           \sum_{a\in\mathbb F_3} V(H+\langle d\rangle,(s,a)).
+\end{equation}
+The notation $(s,a)$ extends the old character by its new outcome
+on $d$. In particular the maximum is outside the sum over $a$.
+
+Consider a history with effect~\eqref{effect} and fix the next
+segment of operations, up to the next decision. All of its nonzero
+refinements have a common check space $K\supseteq H$. Completeness
+now reads
+\[
+                 \sum_j c_j\Pi_{K,t_j}=c\Pi_{H,s}.
+\]
+For each character $t$ of $K$ extending $s$ the coefficients of
+the records with $t_j=t$ sum to $c$. If $K=H$ the refinement merely
+splits the coefficient. If $H\subsetneq K$ and $\dim K\le n-1$,
+extend a basis of $H$ to one of $K$ and apply~\eqref{sector}
+successively. This gives $\sum_{t|_H=s}V(K,t)\le V(H,s)$. At
+dimension $n$ the logical space has dimension one and only
+stabilizer outputs are possible.
+
+Induction from the leaves bounds the total contribution below the
+history by $cV(H,s)$. Equality at the root is attainable by choosing
+a maximizing direction on each observed history. This also bounds a
+finitely branching adaptive protocol with no fixed time limit.
+Count only successes by depth $k$ and let $k$ increase. The finite
+bounds apply to every truncation and hence to the probability of
+eventual success.
 
 \section{An integer search in phase space}\label{phase}
-For $m$ qutrits take phase space $V=\mathbb F_3^{2m}$ with
-$[d,z]=\sum_i(q_i z_{r_i}-r_i z_{q_i})$. Use the discrete Wigner representation~\cite{Gross} with the convention
+One way to evaluate~\eqref{sector} is to remove a qutrit after each
+measurement. All computations can be made integral. On the phase
+space $\mathbb F_3^{2m}$ write
+$[d,z]=\sum_i(q_i z_{r_i}-r_i z_{q_i})$. Fix the convention for
+the discrete Wigner representation~\cite{Gross} by
 \[
- \tr(W_d\rho)=\sum_z w(z)\,\omega^{-[d,z]} .
+                 \tr(W_d\rho)=\sum_z w(z)\omega^{-[d,z]} .
 \]
-Fourier inversion gives existence and uniqueness and $\sum_z w(z)=\tr\rho$. The measure may be signed. For $S$, every nonidentity Weyl expectation is $-1/2$, obtained by substituting the two nonzero amplitudes. Thus $6w$ is $-2$ at the origin and one elsewhere. For $n$ copies use the product array scaled by $6^n$ and keep this denominator at every stage.
+Fourier inversion determines $w$ and $\sum_z w(z)=\tr\rho$.
+The two nonzero amplitudes of $S$ give
+$\langle S|W_d|S\rangle=-1/2$ for every nonzero one-site label.
+It follows that $6w$ is $-2$ at the origin and one elsewhere.
+Take the product of these integer arrays for the $n$ inputs.
+Throughout the computation a mass of one unit means probability
+$6^{-n}$.
 
 \subsection{One update}
 For a direction $d$ choose a partner $e$ with $[d,e]=1$ supported at the pivot $i$ of Section~\ref{lower}. Take its pair of digits to be $(0,1)$ if $q_i=1$ is the pivot digit and $(-1,0)$ if $r_i=1$ is the pivot digit. Write $L_d$ for the linear embedding of the other sites into $\langle d,e\rangle^\perp$, keeping their coordinates unchanged. The pivot condition is
@@ -238,8 +364,13 @@ With unnormalized integer masses the adaptive recurrence is
 \begin{equation}\label{dp}
  V_m(w)=\max_{[d]}\sum_{s=0}^2 V_{m-1}(B_{d,s}(w)).
 \end{equation}
-Here $[d]$ ranges over projective directions, with $(9^m-1)/2$ choices. A fixed flag instead sums all terminal scores for one sequence of directions before maximizing. Equivalently, keep the whole tuple of outcome arrays at each depth and require a common direction for the tuple. The recurrence is exact by conditioning, since all later actions available in the decoded coordinates may be chosen on the realized branch. For a fixed protocol, changing the basis of a commuting measured subspace just permutes the joint outcomes, up to a Clifford frame on the output. The same reasoning applies to every specified orbit in
-Theorem~\ref{main} because all the objectives are Clifford invariant.
+There are $(9^m-1)/2$ projective directions $[d]$. For a fixed
+schedule keep the tuple of arrays for all current outcomes and choose
+one direction for the entire tuple. This sums the scores for a
+single flag before maximizing. A change of basis in the measured
+subspace permutes the joint outcomes and changes the final logical
+frame by a Clifford. All the objectives of Theorem~\ref{main} are
+invariant under this change.
 
 The last two steps are small enough to enumerate without a group reduction. For three remaining qutrits enumerate 364 directions and three first outcomes. For each of those, enumerate 40 directions on the remaining two sites and evaluate all three last outcomes. For an adaptive continuation maximize over the 40 directions separately at each previous outcome, then sum and maximize over the 364 choices. For a fixed continuation choose a common pair from the $364\cdot40$ possibilities. This gives zero at one through three copies of $S$, including all the three-input flags. The symmetry $w(z)=w(-z)$ of the input identifies opposite full prefix syndromes, since inverting every phase point is a Clifford operation.
 
@@ -269,6 +400,14 @@ Use the $11,232$ invertible row matrices to classify these lists. For each repre
 \subhead{Order of decisions}
 A general row operation may mix the times of the first three measurements. It is used only to look up continuation values of a fully specified three-generator measurement and to transport them back to its original syndrome labels. In particular, for each first and second result we sum the three transported third-result values \emph{before} maximizing over third directions. We then sum over the second result and maximize over second directions separately at each first result. For fixed schedules we only transport the score summed over the entire prefix and optimized over one common continuation. No decision can use the value of a future outcome.
 
+The fourth row of Table~1 recovers the calculation in the
+introduction. In units of $1/1296$ the zero sum contributes
+$324$, and the other two sums contribute $243$ each. The best
+fixed continuation contributes $486$ in total. The first three
+rows rule out an improvement by measuring a direction of smaller
+weight. At five copies, three different weights attain the adaptive
+maximum. At six copies, attaining it requires a first direction of
+full weight.
 \begin{center}
 \small
 \begin{tabular}{@{}ccrrrrr@{}}
@@ -291,20 +430,24 @@ Inputs & First weight & Second choices & $s_1=0$ & $s_1=1$ & $s_1=2$ & Fixed max
 6&6&57&14094&13122&13122&19926\\ \bottomrule
 \end{tabular}
 \end{center}
-\noindent{\small\textbf{Table 1.} Integer equatorial scores. Sum the three middle outcome columns for an adaptive policy with that first weight. Divide the adaptive sum or the fixed maximum by $6^n$ for a probability. For example $(14094+13122+13122)/46656=83/96$. The second-choice counts for $n=5,6$ count the enumerated covering sets, which can contain equivalent choices.}
-
+\noindent{\small\textbf{Table 1.} Integer equatorial scores. Sum the three middle outcome columns for an adaptive policy with that first weight. Divide the adaptive sum or the fixed maximum by $6^n$ for a probability. Each outcome column gives a joint mass, before conditioning.
+For example, $(14094+13122+13122)/46656=83/96$. The second-choice counts for $n=5,6$ count the enumerated covering sets, which can contain equivalent choices.}
 
 \section{Distinguishing the output orbits}\label{weyl}
-For a normalized one-qutrit state let $P$ be the ordered list of squared
-Pauli expectation magnitudes in the directions $Z,X,XZ,XZ^2$. These
-are independent of the phases chosen for the Pauli representatives.
-Direct substitution gives
+The equatorial test so far does not distinguish the two phases.
+In fact they give the same four numbers if we forget which
+observable gave which number. For a normalized qutrit $y$ let
+$P(y)$ list the squared magnitudes of its Pauli expectations in the
+order $Z,X,XZ,XZ^2$. Direct substitution gives
+
 \begin{align*}
  P(R)&=(0,1,4,4)/9,\\
  P(T_\xi)&=(0,9,4,36)/49,\qquad
  P(T_{\bar\xi})=(0,9,36,4)/49 .
 \end{align*}
-We will need the order of these entries as well as their values.
+The transposition of the last two entries detects the difference
+between the conjugate orbits. The following argument also explains
+why the test suffices when two entries agree.
 
 \begin{lem}\label{classification}
 If two equatorial qutrits have the same unordered list $P$, then
@@ -354,7 +497,7 @@ In particular no antiunitary operation is permitted in the corrections.
 The inversion just used works for a single flat basis even if there is
 more than one zero entry in $P$.
 
-\subsection{A second calculation}
+\subsection{Computing the four expectations}
 Start with $2^n a_v$ for $a_v=\tr(W_v\rho)$ on the input state.
 These integers are products of local factors $2$ for a zero pair
 and $-1$ otherwise. At each measurement form
@@ -385,9 +528,17 @@ only the first list occurs. At six we use the sorting parity to record
 the two conjugate orbits separately.
 
 \subsection{What the first measurement can achieve}
-Here are the best adaptive numerators at six copies, in units of
-$1/46656$, when the weight of the first direction is prescribed.
-The last column applies to either one of the two specified targets.
+Fix any nonzero first direction on six copies. Its weight alone
+determines the best continuation. The table gives adaptive
+numerators with denominator $46656$. In the last column we choose
+one phase in advance. Both choices give the same value.
+
+The distinction already appears at weight four. For the union one
+can attain the global maximum using this weight. For a specified
+phase the first measurement must instead have weight six to attain
+that same probability. Thus a choice that costs nothing if we
+optimize the whole circuit can matter after we fix just one
+observable.
 \begin{center}
 \begin{tabular}{@{}rrrrr@{}}
 \toprule
@@ -404,122 +555,154 @@ For fixed flags the four column maxima are $19926,19440,6804,3402$.
 For example, the last fixed maximum divided by $46656$ is $7/96$.
 For the same target the gain from feedback is $30618/3402=9$.
 
-\section{Finite verification}\label{checks}
-The computation has three parts. We describe separately the coverage of
-the search space, the values in the recursion and the protocols attaining
-the bounds. All the scores are integers. The initial absolute Wigner
-mass sum is at most $10^6$ at the sizes considered here. A Weyl
-coefficient has modulus at most $2^6 3^5$ even at depth five.
-Both computations use signed 64-bit integers for squares and their
-comparisons.
+\section{Checking the finite search}\label{checks}
+The Wigner and Pauli computations use the same representatives and
+the same logical coordinates. Agreement of their final scores would
+not detect a direction missing from both lists. We give a separate
+proof of the upper bounds that stays in the original $2n$ phase
+coordinates. It is this proof, including the passage from circuits
+to signed subspaces, that we formalize in Lean.
 
-\paragraph{Coverage.}
-The programs \texttt{wigner.py} and \texttt{flags.py} construct the
-arrays and reduced lists. To check the lists, \texttt{coverage.py}
-enumerates all second directions for each first weight, $16400$ at
-five copies and $177144$ at six. For the third step it checks
-$256\cdot3280=839680$ lifted frames. It uses all 24 determinant-one
-local matrices to classify column pairs. A swap, a cycle and a
-transvection generate the row operations, since their conjugates
-and powers give all elementary additions and the swap supplies
-the other determinant. Traversal by these generators covers
-$318864$ sorted signatures. The checker compares values under
-multiple visits to the same signature and reconstructs the five
-tables of six-input bounds.
-
-\paragraph{Values.}
-The file \texttt{certificates.py} regenerates the equatorial tables
-including the $234$ three-plane representatives. For all five
-objectives \texttt{phase\_orbits.py} computes the line probabilities
-and \texttt{character.cpp} computes Pauli expectations.
-The comparison script \texttt{weyl\_check.py} compares a fixed optimum
-and the array of adaptive continuation values at every prefix in
-\texttt{orbit\_values.csv}. The number of adaptive entries per objective is
+\subsection{A certificate on the original input}
+At a node let the rows of $M$ be a basis of $H$ and let $s$ specify
+their outcomes. To evaluate a terminal node choose representatives
+of the two logical generators of $H^\perp/H$. For each of the four
+logical directions $v$, and also for $v=0$, form the sum
 \[
-                  1+4\cdot3+118\cdot9+234\cdot27=7393.
+ E_s(v)=\sum_{a\in\mathbb F_3^{n-1}}\omega^{a\cdot s}
+                  \prod_{i=1}^n b\bigl((v+a^t M)_i\bigr),
+ \qquad b(x)=
+ \begin{cases}2&x=0,\\-1&x\ne0.\end{cases}
 \]
-These programs use the same representatives and logical coordinates.
-The separate coverage check is needed precisely because an omission in
-the list could affect both calculations.
+Indeed the projector onto the sector is the average of its signed
+Weyl operators. Orthogonality of $v$ to the rows of $M$ removes
+the commutation phases. Thus the integer mass of the sector is
+$3E_s(0)$, and, when this is positive, the four entries of the
+logical list are $|E_s(v)|^2/E_s(0)^2$. The test in
+Section~\ref{weyl} either rules out an equatorial output or assigns
+it to one of the three orbits. The checker rejects any unlisted
+equatorial outcome, including one at a leaf that never occurs in
+an optimal strategy.
 
-\paragraph{Attainment.}
-The program \texttt{replay.py} starts with $S^{\otimes n}$ and evaluates
-\eqref{amp} in $\mathbb Z[\omega]$, keeping the exact normalization
-in rational branch probabilities. It checks every path, including those
-of zero probability, in the seven schedules of \texttt{protocols.csv}.
-There are 945 paths. For the two conjugate orbits and their union the
-file \texttt{phase\_replay.py} checks another $6\cdot243=1458$ paths
-from \texttt{phase\_protocols.csv}. Each prefix must determine a
-single next direction. For a fixed schedule the direction must also
-be constant at each depth. Successful records for a specified target
-include a Clifford correction which is applied to the actual amplitudes.
+At a nonterminal node encode vectors of $H^\perp/H$ by nonnegative
+integers using ternary coordinates. Every nonzero vector must either
+be represented by a checked edge or be carried to a strictly smaller
+integer by a verified symmetry of the node. This is a finite descent
+proof of coverage. The symmetry can act on the syndrome. We therefore
+store the value at \emph{every} syndrome, and verify the change of
+basis and the induced map on outcomes along each edge. For example, replacing a new row $v$ by $v+a^tM$ replaces its
+answer $b$ by $b+a\cdot s$. The three new answers are permuted
+at each old syndrome. Their sum is invariant, although a single
+entry of the table need not be.
 
-The file \texttt{StrangeFour.lean} checks the finite sums, corrections
-and two probability ratios for the four-copy construction by kernel
-reduction. This check starts with the decoded equations. An additional
-amplitude search in \texttt{strange.py} uses nonsymmetric Paulis and a
-different pivot convention through four inputs.
+To see why this suffices, suppose a local symplectic map and a
+permutation of sites take a measured space to a second one. Both
+preserve the input ray. They carry the available commuting
+extensions bijectively to one another. A row operation $A$ on
+the image then takes $s$ to $As$. Since the terminal test is
+Clifford invariant, descending induction on the rank proves
+equality of continuation values at corresponding syndromes.
+For a fixed schedule the sum over all characters is unchanged
+by the bijection $s\mapsto As$.
 
-By the reduction of Section~\ref{normal} and the exhaustive scores,
-no admissible protocol can exceed the table in Theorem~\ref{main}.
-The corrected paths give equality, and Lemma~\ref{classification}
-identifies all the equatorial outputs. This completes the
-computer-assisted argument.
+At six copies the numbers of nodes of ranks zero through five are
+\[
+                        1,\quad6,\quad47,\quad234,\quad545,\quad274.
+\]
+For feedback the checker takes the maximum in~\eqref{sector} at
+each old syndrome. For a fixed schedule it verifies a single value
+at the node, summing over the terminal syndromes before maximizing
+over flags. Induction on the remaining rank proves the two maxima.
+The construction in Section~\ref{normal} realizes the maximizing
+choices in each model. This proves Theorem~\ref{main}, including
+the impossibility of obtaining an equatorial state outside the list.
 
-For one through three inputs the Lean proof works directly with
-amplitudes. In the last case it visits all $364\cdot3\cdot40\cdot3$
-records and tests each of the four output bases. For four inputs,
-\texttt{FourOptimal} checks the maxima on 47 representatives of
-the second direction, running through all 40 final directions and
-27 outcome strings. The representative list covers the signatures
-of all 364 second directions at each first weight. The transport
-of a general continuation by the local symmetries is still used
-in interpreting this calculation.
+\subsection{Recomputing the scores}
+For a comparison with the calculation of Section~\ref{phase}, the
+program \texttt{coverage.py} considers $16400$ second directions
+over all first weights at five copies and $177144$ at six. The
+$256$ ordered second prefixes at six copies are a covering list
+before the further reductions above. They give
+$256\cdot3280=839680$ lifted triples. The program traverses
+$318864$ sorted signatures and compares the values whenever two
+paths lead to the same signature.
 
-All thirteen policies are checked from the input amplitudes, including
-the indicated corrections. For the larger searches the theorem about
-the $4301$ nodes of the reduced games in \texttt{StrangeTable} is
-conditional on those games. The proof preserves the distinction
-between choosing a direction before and after learning an outcome.
-The classification of a triple of phases in a common flat basis
-and the infinite order of $\xi$ are proved separately. The complete
-enumeration and transport of five- and six-input orbits, and the
-reduction of arbitrary physical circuits, are outside the kernel checks.
+The line sums in \texttt{phase\_orbits.py} and the expectations in
+\texttt{character.cpp} give a fixed maximum for each representative and
+\[
+                        1+4\cdot3+118\cdot9+234\cdot27=7393
+\]
+adaptive entries per objective across the representative lists
+used in the comparison. The file \texttt{weyl\_check.py} checks
+these entries individually. These calculations are useful for
+locating an error in a score or a frame convention. The certificate
+proof uses neither program.
+
+\subsection{Replaying the measurements}
+The two files \texttt{replay.py} and \texttt{phase\_replay.py}
+start at $S^{\otimes n}$ and evaluate~\eqref{amp} in
+$\mathbb Z[\omega]$, keeping the normalization separately. They
+check $945$ paths for the seven schedules in \texttt{protocols.csv}
+and $1458$ for the six in \texttt{phase\_protocols.csv}. These
+counts include zero-probability records. The next direction must
+agree on all rows with the same prefix and, for a fixed schedule,
+on every row at that depth. The final correction for a specified
+target is applied to the resulting amplitudes. In particular the
+protocols in Section~\ref{lower} can be checked without running
+either optimization.
+
+\subsection{Formal statements}
+The entry point \texttt{PaperStrange.lean} imports the two
+optimality theorems. The first, \texttt{strange\_optimal}, concerns
+nonzero refined outputs for $1\le n\le6$. The second,
+\texttt{coarse\_optimal}, includes the vacuum and the pure marginal
+criterion. Both assert that the displayed probabilities belong to
+the corresponding sets of attainable values and dominate every
+other member. The limiting assertion for a possibly unbounded
+record is \texttt{infinite\_records}. The formalization uses exact
+integer certificates for the search. The programs producing the
+certificates are not assumptions of these theorems.
 
 \section{Powers of the phase}
-A successful six-input record for $T_\xi$ also gives a direct
-postselected implementation of a gate of infinite order. For clarity,
-let $U=\operatorname{diag}(1,\xi,1)$. Given a data register and
-one copy of $T_\xi$, subtract the data index from the resource
-index and measure the latter. Outcome zero acts on the data by
-$U/\sqrt3$, also when the data are entangled with a reference.
-Thus the adaptive construction followed by this particular injection
-implements $U$ with probability $7/32$. This is a lower bound for
-gate implementation. Our optimization concerns the state.
+We finish with two consequences of the six-copy protocol. The
+first concerns a gate on an arbitrary input. Let
+$U=\operatorname{diag}(1,\xi,1)$. Given $T_\xi$, subtract the data
+index from the resource index and measure the resource. For data
+entangled with a reference the zero outcome acts by
+\[
+             \sum_j\ket j\otimes v_j
+       \longmapsto \frac1{\sqrt3}\sum_j U\ket j\otimes v_j .
+\]
+The probability of this outcome is $1/3$ for every normalized input.
+Combining it with the adaptive preparation gives success probability
+$(21/32)/3=7/32$. This construction gives a lower bound for the gate
+problem. The maximum in Theorem~\ref{main} concerns state preparation.
 
-For $k$ copies of $T_\xi$, project the computational indices to be
-equal by measuring their differences, accepting only zero
-differences. The accepted state is $T_{\xi^k}$ after erasing the
-zero registers. Its conditional probability is $3^{1-k}$.
-Consequently the rays attainable from finitely many Strange states
-are dense in the circle of rays $T_z$. Indeed the positive powers of
-an infinite-order element of the unit circle are dense there. To
-see this, two of the first $N+1$ powers occupy one of $N$ equal
-arcs. Their quotient, ordered to give a positive power, has a
-nonzero angle of absolute value at most $2\pi/N$. Its forward
-multiples approximate every angle to within that distance.
+Next take $k\ge1$ copies of $T_\xi$. Measure the differences of
+their computational indices and accept when all differences vanish.
+Exactly three of the $3^k$ equally likely strings remain. Erasing the
+zero registers gives $T_{\xi^k}$ with conditional probability
+$3^{1-k}$. Hence $6k$ Strange states suffice to attain this ray with
+positive probability.
 
-Neither observation supplies a lower bound uniform in $k$ on the
-success probability. The finite tables also leave open the first
-input size at which another equatorial Clifford orbit occurs.
+These rays are dense in the circle of states $T_z$. Indeed, among
+the first $N+1$ powers of $\xi$ two lie in the same one of $N$ equal
+arcs. Their quotient, taken in the order giving a positive power,
+has an angle of absolute value at most $2\pi/N$. This angle is
+nonzero since $\xi$ has infinite order. Forward multiples of the
+angle approximate any angle within $2\pi/N$. The argument provides
+no success bound uniform in $k$. The least input size beyond six
+at which a new equatorial orbit occurs remains open here.
 
-\section*{Contributions and status}
-zhong, xun zhe selected the problem area and guided the research
-direction. OpenAI Codex derived the orbit argument, designed and
-executed the searches, checked the witnesses, reviewed prior work
-and wrote the paper and software. There has been no independent
-human review or peer review. The computation uses no tensor
-geometry hypothesis.
+\section*{Contributions and verification}
+zhong, xun zhe selected the topic and directed the research.
+OpenAI Codex developed the arguments, carried out the searches,
+wrote the programs and the Lean proofs, reviewed the literature
+and drafted the manuscript. The
+\href{https://github.com/TerminusAkivili/prime-stabilizer-research/blob/v1.2.0/checks/strange-lean.md}{proof index}
+matches the results to their formal statements and gives instructions
+for checking them. The proof uses no tensor geometry hypothesis.
+There has been no independent human review or peer review.
 
 \begin{thebibliography}{9}\small
 \bibitem{ACB}

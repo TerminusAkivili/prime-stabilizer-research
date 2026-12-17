@@ -8,23 +8,25 @@
 \newcommand{\tr}{\operatorname{tr}}
 \newcommand{\subhead}[1]{\paragraph{#1.}}
 \PaperHeading{Exact conversion of Strange states}%
-  {Exact conversion of Strange states}{zhong, xun zhe}{December 17, 2026}
+  {Exact conversion of Strange states}{zhong, xun zhe}{December 17, 2026\quad (v1.2.0)}
 
 \begin{document}
 \begin{abstract}
-Four pure Strange states suffice to prepare a qutrit reflection state
-by Pauli measurements. If the measured subspace is fixed in advance,
-the largest success probability is $3/8$. Choosing the remaining
-measurements after the first outcome increases it to $5/8$.
-A fifth input changes neither number.
+Measure the sum of four qutrits prepared in the Strange state.
+On two of the three outcomes one can prepare a reflection state
+by the same two further Pauli measurements. Changing those
+measurements on the remaining outcome raises the probability of
+success from $3/8$ to $5/8$. We prove that both probabilities are
+optimal, even with a fifth copy and arbitrarily many stabilizer
+ancillas.
 
-We determine the equatorial output orbits through six inputs. At six
-there are two further orbits, represented by conjugate phases of
-infinite order. For either prescribed orbit a fixed measurement
-succeeds with probability at most $7/96$, whereas feedback attains
-$21/32$. The upper bounds are computer assisted. We reduce the search
-to isotropic subspaces with recorded syndromes and evaluate it in
-both Wigner and Pauli coordinates.
+We determine all pure nonstabilizer outputs that are flat in a
+Pauli basis through six copies. At six copies two further Clifford
+orbits occur. For either prescribed orbit, feedback raises the
+optimum from $7/96$ to $21/32$. The two orbits give conjugate
+phases of infinite order. The proof in Lean reduces the circuit
+optimization to a recursion on commuting Pauli measurements and
+checks the recursion in the phase space of the input.
 \end{abstract}
 \MakePaperTitle
 

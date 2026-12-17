@@ -2,7 +2,7 @@
 
 [Proof audit](../REVIEW.md) · [Machine-readable index](claims.csv) · [Module checks](lean.csv)
 
-For the revised papers use [the 16 odd-prime results](prime-lean.md), [the seven finite abelian results](composite-lean.md) and [the new Lean output](statements.txt). The extra hypotheses on intermediate lemmas below are discharged in later files as specified there.
+For the revised papers use [the 16 odd-prime results](prime-lean.md), [the seven finite abelian results](composite-lean.md), [the two Strange results](strange-lean.md) and [the current Lean output](statements.txt). The new Strange upper bound has a separate proof from physical schedules through an original-input enumeration. The historical graph below is one of the supplementary checks.
 
 This historical index retains the 64 selected declarations from v1.0.0. Each link points to a proof. Expand a type to see the output of Lean 4.29.1 `#check` with its default pretty-printer. Follow the definitions in the linked source for implicit parameters, conventions and the contents of structures. The item numbers refer to the individual papers. Several rows can account for different steps of one theorem. A row may cover only a lemma used in a longer argument.
 

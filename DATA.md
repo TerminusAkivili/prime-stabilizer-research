@@ -26,6 +26,8 @@ The input names refer to deterministic amplitude recipes in [pauli.py](code/paul
 
 ## Qutrit Strange inputs
 
+[Paper 3](papers/03-strange.pdf) uses two enumerations. The CSV files below belong to the calculation with representatives in decoded coordinates. The [Lean proof](checks/strange-lean.md) checks a separate enumeration of signed subspaces in the original input coordinates. Its 1,107 nodes for six inputs count all ranks, including 47 rank-two nodes. The 256 ordered second prefixes of the first search and the 4,301 nodes of the historical decision graph count different objects. The [table check](formal/script/check_strange_tables.py) compares final scores, first outcomes and explicit records across the distributed files.
+
 Unnormalized integer masses are divided by the denominator on the same row. A mass of zero can be recorded explicitly. A syndrome beginning with `s` lists ordered trits. An output in Eisenstein coordinates uses pairs a,b for a + bω. The fields `accepted`, `correction` and `output_ray` let the replay code check the final output. For a fixed plan the directions cannot change between syndromes. Adaptive plans may use only outcomes already obtained. Table entries for different target objectives should never be summed as if they arose from the same policy.
 
 | File | Rows | Contents | Producer |

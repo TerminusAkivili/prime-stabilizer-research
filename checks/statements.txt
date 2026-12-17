@@ -288,3 +288,132 @@ AbelPauli.approx_from_residue {d : ℕ} {Ω : Type} [Nonempty Ω] (S : Ω → Pl
   AbelPauli.ApproxInput d
 AbelPauli.odd_approx {d : ℕ} {Ω : Type} [Nonempty Ω] (S : Ω → Planar.Spectrum)
   (corr : Planar.WireCorrelation (Planar.rectangles S)) (odd : ¬2 ∣ d) : AbelPauli.ApproxInput d
+def Ternary.fixedTable : ℕ → Ternary.Aim → ℝ :=
+fun n q =>
+  match n, q with
+  | 4, Ternary.Aim.any => 3 / 8
+  | 4, Ternary.Aim.ref => 3 / 8
+  | 5, Ternary.Aim.any => 3 / 8
+  | 5, Ternary.Aim.ref => 3 / 8
+  | 6, Ternary.Aim.any => 41 / 96
+  | 6, Ternary.Aim.ref => 5 / 12
+  | 6, Ternary.Aim.pos => 7 / 96
+  | 6, Ternary.Aim.neg => 7 / 96
+  | 6, Ternary.Aim.phase => 7 / 48
+  | x, x_1 => 0
+def Ternary.adaptiveTable : ℕ → Ternary.Aim → ℝ :=
+fun n q =>
+  match n, q with
+  | 4, Ternary.Aim.any => 5 / 8
+  | 4, Ternary.Aim.ref => 5 / 8
+  | 5, Ternary.Aim.any => 5 / 8
+  | 5, Ternary.Aim.ref => 5 / 8
+  | 6, Ternary.Aim.any => 83 / 96
+  | 6, Ternary.Aim.ref => 83 / 96
+  | 6, Ternary.Aim.pos => 21 / 32
+  | 6, Ternary.Aim.neg => 21 / 32
+  | 6, Ternary.Aim.phase => 21 / 32
+  | x, x_1 => 0
+Ternary.strange_optimal {n : ℕ} (lo : 1 ≤ n) (hi : n ≤ 6) (q : Ternary.Aim) :
+  IsGreatest (Ternary.fixedChances (Ternary.task n q) (Ternary.strange n)) (Ternary.fixedTable n q) ∧
+    IsGreatest (Ternary.adaptiveChances (Ternary.task n q) (Ternary.strange n)) (Ternary.adaptiveTable n q)
+Ternary.coarse_optimal {n : ℕ} (hi : n ≤ 6) (q : Ternary.Aim) :
+  IsGreatest (Ternary.fixedChances (Ternary.coarse n q) (Ternary.strange n)) (Ternary.fixedTable n q) ∧
+    IsGreatest (Ternary.adaptiveChances (Ternary.coarse n q) (Ternary.strange n)) (Ternary.adaptiveTable n q)
+Ternary.exhaustive {n : ℕ} {A : AbelPauli.Op (Ternary.W n) Ternary.Q} (lo : 1 ≤ n) (hi : n ≤ 6) (h : AbelPauli.Safe A)
+  (g : Ternary.equatorial (A (Ternary.strange n))) :
+  ∃ i, Ternary.inList n i ∧ AbelPauli.Orbit (A (Ternary.strange n)) (Ternary.ket (Ternary.goal i))
+Ternary.reaches_iff {n : ℕ} (lo : 1 ≤ n) (hi : n ≤ 6) (i : StrangeOrbits.Target) :
+  Ternary.Reaches n (Ternary.ket (Ternary.goal i)) ↔ Ternary.inList n i
+Ternary.separate {i j : StrangeOrbits.Target}
+  (h : AbelPauli.Orbit (Ternary.ket (Ternary.goal i)) (Ternary.ket (Ternary.goal j))) : i = j
+Ternary.calibrated (n : ℕ) (q : Ternary.Aim) :
+  Ternary.Calibrated (Ternary.reward n q) (Ternary.strange n) (Ternary.task n q)
+Ternary.infinite_records {n : ℕ} (hi : n ≤ 6) {q : Ternary.Aim} {u : ℕ → (Ternary.W n → ℂ) → ℝ}
+  (h : AbelPauli.Stream 3 (Ternary.coarse n q) LinearMap.id u) :
+  AbelPauli.eventual u (Ternary.strange n) ≤ Ternary.adaptiveTable n q
+Ternary.flags {n : ℕ} (lo : 1 ≤ n) (hi : n ≤ 6) (q : Ternary.Aim) :
+  (Ternary.reward n q).fixed (n - 1) (Ternary.zeroRows n) = Ternary.read q (Ternary.schedules n) ∧
+    (Ternary.reward n q).adaptive (n - 1) (Ternary.zeroRows n) 0 = Ternary.read q (Ternary.feedback n)
+Ternary.no_others {n : ℕ} (lo : 1 ≤ n) (hi : n ≤ 6) :
+  (Ternary.reward n Ternary.Aim.other).adaptive (n - 1) (Ternary.zeroRows n) 0 = 0
+AbelPauli.Stream.limit {X Y : Type} [AddCommGroup X] [Fintype X] [AddCommGroup Y] [Fintype Y] {A : AbelPauli.Op X Y}
+  {T : Type} [AddCommGroup T] [Fintype T] {p : ℕ} {ok : AbelPauli.Op X T → Prop} {v' : ℕ → (X → ℂ) → ℝ}
+  (h : AbelPauli.Stream p ok A v') (f : X → ℂ) :
+  Filter.Tendsto (fun n => v' n f) Filter.atTop (nhds (AbelPauli.eventual v' f))
+AbelPauli.Static.sectors {X : Type} [AddCommGroup X] [Fintype X] {T : Type} [AddCommGroup T] [Fintype T] {p : ℕ}
+  {ok : AbelPauli.Op X T → Prop} {a : (X → ℂ) → ℝ} (r : AbelPauli.Static p ok a) (o : AbelPauli.Unlocked ok) :
+  a = 0 ∨
+    ∃ K ≤ AbelPauli.perp K,
+      Fintype.card ↥K * Fintype.card T = Fintype.card X ∧
+        (∃ A, AbelPauli.Live A ∧ ok A ∧ AbelPauli.checks A = K) ∧
+          ∀ {I : Type} [inst : Fintype I] {t : I → AbelPauli.Code X},
+            AbelPauli.Resolution K t →
+              ∀ (f : X → ℂ) (v : I → ℝ),
+                (∀ (i : I), 0 ≤ v i) →
+                  (∀ (i : I) (A : AbelPauli.Op X T),
+                      AbelPauli.GoodRecord ok (t i) A → A f ≠ 0 → RankTransfer.mass ((t i).proj f) ≤ v i) →
+                    a f ≤ ∑ i, v i
+AbelPauli.Barrier.bound {X : Type} [AddCommGroup X] [Fintype X] {f : X → ℂ} {T : Type} [AddCommGroup T] [Fintype T]
+  {p : ℕ} {ok : AbelPauli.Op X T → Prop} {a : (X → ℂ) → ℝ} {s : AbelPauli.Code X} {C : AbelPauli.Code X → ℝ → Prop}
+  {weight : ℝ} (h : AbelPauli.Barrier ok f C) (r : AbelPauli.Adaptive p ok a) (u : C s weight) (e : s.group = ⊥) :
+  a f ≤ weight
+AbelPauli.Decodable.fixed {X : Type} [AddCommGroup X] [Fintype X] {T : Type} [AddCommGroup T] [Fintype T] {p : ℕ}
+  {I : Type} [Fintype I] {t : I → AbelPauli.Code X} {K : AddSubgroup (AbelPauli.Label X)}
+  (d : AbelPauli.Decodable p T K) (r : AbelPauli.Resolution K t) (ok : AbelPauli.Op X T → Prop) :
+  ∃ a,
+    AbelPauli.Static p ok a ∧
+      ∀ (f : X → ℂ) (v : I → ℝ),
+        (∀ (i : I), v i = 0 ∨ AbelPauli.Wins ok (t i) ∧ v i = RankTransfer.mass ((t i).proj f)) → ∑ i, v i ≤ a f
+Ternary.prescribed {n : ℕ} {v : Ternary.V n} (lo : 4 ≤ n) (hi : n ≤ 6) (h : v ≠ 0) (q : Ternary.Aim) :
+  IsGreatest (Ternary.fixedAfter ⋯ (Ternary.task n q) (Ternary.strange n))
+      (Ternary.chance n (Ternary.read q (Ternary.initial n (Ternary.weight v)).preset)) ∧
+    IsGreatest (Ternary.feedbackAfter ⋯ (Ternary.task n q) (Ternary.strange n))
+      (Ternary.chance n (Ternary.read q (Ternary.initial n (Ternary.weight v)).adapt))
+Ternary.first_syndromes {n : ℕ} {v : Ternary.V n} (lo : 4 ≤ n) (hi : n ≤ 6) (h : v ≠ 0) (c : Ternary.F) :
+  IsGreatest (Ternary.onAnswer ⋯ (Ternary.wire c) (Ternary.task n Ternary.Aim.any) (Ternary.strange n))
+    (Ternary.chance n
+      (if c = 0 then (Ternary.initial n (Ternary.weight v)).at0 else (Ternary.initial n (Ternary.weight v)).atN))
+Ternary.initial_ok {n l : ℕ} (lo : 4 ≤ n) (hi : n ≤ 6) (z : 1 ≤ l) (b : l ≤ n) :
+  ∃ t,
+    Ternary.Verified n 1 t ∧
+      Ternary.weight (t.f.H n 1 0) = l ∧
+        t.fixed = (Ternary.initial n l).preset ∧
+          Ternary.triplePay t.adaptive = (Ternary.initial n l).adapt ∧
+            (Ternary.score t.adaptive 0).any = (Ternary.initial n l).at0 ∧
+              (Ternary.score t.adaptive 1).any = (Ternary.initial n l).atN ∧
+                (Ternary.score t.adaptive 2).any = (Ternary.initial n l).atN
+Ternary.flat_stabilizer {y : Ternary.Q → ℂ} (n : y ≠ 0) (l : Ternary.level y) : ¬Ternary.magic y ↔ Ternary.clockPhases y
+Ternary.flat_iff {y : Ternary.Q → ℂ} (h : y ≠ 0) : (∃ T, Ternary.level (T.map y)) ↔ ∃ v, v ≠ 0 ∧ Ternary.profile y v = 0
+Ternary.magic_iff {y : Ternary.Q → ℂ} (h : y ≠ 0) : Ternary.magic y ↔ ∀ (v : Ternary.L), v ≠ 0 → Ternary.profile y v ≠ 1
+Ternary.goal_values (i : StrangeOrbits.Target) :
+  Ternary.profile (Ternary.ket (Ternary.goal i)) Ternary.dz = 0 ∧
+    Ternary.profile (Ternary.ket (Ternary.goal i)) Ternary.dx = (Ternary.goalP i).x ∧
+      Ternary.profile (Ternary.ket (Ternary.goal i)) Ternary.dy = (Ternary.goalP i).y ∧
+        Ternary.profile (Ternary.ket (Ternary.goal i)) Ternary.dw = (Ternary.goalP i).z
+Ternary.classification {y y' : Ternary.Q → ℂ} (a : Ternary.equatorial y) (b : Ternary.equatorial y')
+  (h : (Ternary.P y).Perm (Ternary.P y')) : AbelPauli.Orbit y y' ∨ AbelPauli.Orbit (AbelPauli.bar y) y'
+Ternary.sorting_formula {y : Ternary.Q → ℂ} (h : (Ternary.P y).Nodup) :
+  Ternary.sortingSign y = (-1) ^ Ternary.inversions y
+Ternary.sorting_invariant {y y' : Ternary.Q → ℂ} (h : AbelPauli.Orbit y y') :
+  Ternary.sortingSign y = Ternary.sortingSign y'
+Ternary.sorting_flip (y : Ternary.Q → ℂ) : Ternary.sortingSign (AbelPauli.bar y) = -Ternary.sortingSign y
+Ternary.parity_separates {y : Ternary.Q → ℂ} (h : (Ternary.P y).Nodup) : ¬AbelPauli.Orbit y (AbelPauli.bar y)
+StrangePhase.infinite_order (n : ℕ) (hn : 0 < n) : StrangePhase.ξ ^ n ≠ 1
+Ternary.phase_protocol :
+  ∃ J x A L c,
+    AbelPauli.Transcript 3 LinearMap.id A ∧
+      (∀ (i : J), c i ≠ 0 ∧ (L i).map ((A i) (Ternary.strange 6)) = c i • Ternary.ket (Ternary.tilted StrangePhase.ξ)) ∧
+        ∀ (R : Type) [inst : AddCommGroup R] [inst_1 : Fintype R] (u : Ternary.Q × R → ℂ),
+          (∀ (i : J),
+              (Ternary.inject R) (AbelPauli.pair ((L i).map ((A i) (Ternary.strange 6))) u) =
+                c i • Ternary.dataPhase StrangePhase.ξ u) ∧
+            ∑ i, RankTransfer.mass ((Ternary.inject R) (AbelPauli.pair ((L i).map ((A i) (Ternary.strange 6))) u)) =
+              7 / 32 * RankTransfer.mass u
+Ternary.tilted_powers (l : ℕ) :
+  (Ternary.agree l) (Fidelity.power (Fin (l + 1)) (Ternary.phaseState StrangePhase.ξ)) =
+      Ternary.normal3 ^ l • Ternary.phaseState (StrangePhase.ξ ^ (l + 1)) ∧
+    RankTransfer.mass ((Ternary.agree l) (Fidelity.power (Fin (l + 1)) (Ternary.phaseState StrangePhase.ξ))) =
+      (1 / 3) ^ l
+Ternary.phase_density (z : ℂ) (u : ‖z‖ = 1) {ε : ℝ} (h : 0 < ε) :
+  ∃ n w, 0 < n ∧ ‖w‖ = 1 ∧ ‖z - w‖ < ε ∧ Ternary.Reaches n (Ternary.phaseState w)

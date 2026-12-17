@@ -1,7 +1,8 @@
 import PaperPrime
 import PaperComposite
+import PaperStrange
 
-/- Each line group follows the numbering in the two papers.
+/- Each line group follows the numbering in the three papers.
 The declarations themselves are imported from the proofs. -/
 
 -- Odd prime dimension
@@ -86,3 +87,40 @@ The declarations themselves are imported from the proofs. -/
 #check AbelPauli.approx_products
 #check AbelPauli.approx_from_residue
 #check AbelPauli.odd_approx
+
+-- Strange states
+-- Theorem 1.1 and the physical models
+#print Ternary.fixedTable
+#print Ternary.adaptiveTable
+#check Ternary.strange_optimal
+#check Ternary.coarse_optimal
+#check Ternary.exhaustive
+#check Ternary.reaches_iff
+#check Ternary.separate
+#check Ternary.calibrated
+#check Ternary.infinite_records
+#check Ternary.flags
+#check Ternary.no_others
+#check AbelPauli.Stream.limit
+#check AbelPauli.Static.sectors
+#check AbelPauli.Barrier.bound
+#check AbelPauli.Decodable.fixed
+-- Prescribed first measurement
+#check Ternary.prescribed
+#check Ternary.first_syndromes
+#check Ternary.initial_ok
+-- Lemma 5.1 and the flatness tests
+#check Ternary.flat_stabilizer
+#check Ternary.flat_iff
+#check Ternary.magic_iff
+#check Ternary.goal_values
+#check Ternary.classification
+#check Ternary.sorting_formula
+#check Ternary.sorting_invariant
+#check Ternary.sorting_flip
+#check Ternary.parity_separates
+-- Section 7
+#check StrangePhase.infinite_order
+#check Ternary.phase_protocol
+#check Ternary.tilted_powers
+#check Ternary.phase_density

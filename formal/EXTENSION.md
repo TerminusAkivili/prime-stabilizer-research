@@ -1,5 +1,7 @@
 # Direct amplitude and arithmetic checks
 
+This page documents the supplementary checks introduced in v1.0.0. For the current bounds from physical schedules in Paper 3, see [the Strange proof index](../checks/strange-lean.md). [Rebuild instructions](../REPRODUCE.md#lean) cover all three revised manuscripts.
+
 Run after merging these files into the same folder as SevenGame and StrangePlan.
 
 * `SevenLinear.lean` derives the two-column expression and the real Born
@@ -32,4 +34,3 @@ Run after merging these files into the same folder as SevenGame and StrangePlan.
 
 An operational completeness proof for arbitrary stabilizer circuits, as well
 as certified generation of the large orbit tables, remains outside these files.
-

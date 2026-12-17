@@ -1,8 +1,8 @@
 # Proof audit
 
-**Version 1.1.0, 17 December 2026.** This is a map of the proposed arguments and the limits of the accompanying evidence. The review, including the separate computational passes, was carried out by AI. No independent human referee has certified the results.
+**Version 1.2.0, 17 December 2026.** This is a map of the proposed arguments and the limits of the accompanying evidence. The review, including the separate computational passes, was carried out by AI. No independent human referee has certified the results.
 
-The first two manuscripts have Lean proofs for their numbered statements in the specified models. The indices for [odd primes](checks/prime-lean.md) and [finite abelian systems](checks/composite-lean.md) describe 23 results. The [types printed by Lean](checks/statements.txt) show the quantifiers and hypotheses. Formal results for papers 3–6 in this tag are unchanged from v1.0.0. The [earlier selection](checks/CLAIMS.md) records intermediate results for all six.
+The first three manuscripts have Lean proofs for their numbered statements in the specified models. The indices for [odd primes](checks/prime-lean.md), [finite abelian systems](checks/composite-lean.md) and [Strange states](checks/strange-lean.md) cover 25 results. The [result index](checks/RESULTS.md) links each numbered statement to the paper, TeX source, query and printed output. The [printed types](checks/statements.txt) display the quantifiers and outstanding hypotheses. The partial proofs for papers 4–6 in this tag are unchanged from v1.0.0. The [earlier selection](checks/CLAIMS.md) records intermediate results for all six.
 
 <a id="odd"></a>
 ## 1. Odd primes
@@ -57,24 +57,33 @@ For Theorems 7.1 and 7.2 the two inputs of (7.1) are separate. The exact bound a
 <a id="strange"></a>
 ## 3. Strange states
 
-[Paper](papers/03-strange.pdf) · [finite models](formal/DEEP.md) · [outcome replay](code/replay.py) · [phase replay](code/phase_replay.py)
+[Paper](papers/03-strange.pdf) · [proofs and hypotheses](checks/strange-lean.md) · [entry point](code/PaperStrange.lean) · [outcome replay](code/replay.py) · [phase replay](code/phase_replay.py)
 
 Theorem 1.1 counts success in a single batch. An accepted output can be corrected using its classical record. A fixed experiment fixes its measurements before the record is known. In an adaptive experiment later measurements may depend on that record. Expected cost with recycling is a different optimization.
 
 | Inputs | Accepted orbit | Fixed | Adaptive |
 | --- | --- | --- | --- |
-| 1–3 | Any equatorial nonstabilizer | 0 | 0 |
+| 0–3 | Any equatorial nonstabilizer | 0 | 0 |
 | 4 or 5 | Reflection | 3/8 | 5/8 |
 | 6 | Reflection | 5/12 | 83/96 |
 | 6 | One specified orientation of the new phase | 7/96 | 21/32 |
 | 6 | Either orientation | 7/48 | 21/32 |
 | 6 | Any equatorial nonstabilizer | 41/96 | 83/96 |
 
-The rows are optimized separately. For example, the last fixed value is not the sum of the best reflection and oriented-phase values.
+Each row optimizes a separate objective. A fixed protocol achieving 5/12 for reflection need not attain 41/96 for an unrestricted equatorial output. The ratio for a prescribed phase is (21/32)/(7/96) = 9. If either conjugate phase suffices, it is (21/32)/(7/48) = 9/2.
 
-* [StrangeNoEquator](formal/lean/StrangeNoEquator.lean) works from complex amplitudes in the pivot model through three inputs. At three there are 364 × 3 × 40 × 3 = 131,040 records. [FourOptimal](formal/lean/FourOptimal.lean) proves the two greatest values on 47 representatives from amplitudes, with 50,760 paths and a signature check of the 364 second directions for each first weight. Transporting the whole continuation under symmetries is a separate step.
-* [StrangeBorn](formal/lean/StrangeBorn.lean) verifies the replay convention. [StrangeMatch](formal/lean/StrangeMatch.lean) pairs 13 explicit policies with 18 objectives. The upper bounds in [StrangeTable](formal/lean/StrangeTable.lean) optimize on the supplied 4,301-node diagram. A greatest value on that graph cannot establish that every physical strategy appears in it.
-* [StrangeClassify](formal/lean/StrangeClassify.lean) starts from a common flat basis and handles unordered spectra and orientation. [StrangeWigner](formal/lean/StrangeWigner.lean) proves a single update. The other checks include 729 local column pairs and 11,232 invertible row changes. The full orbit transport and coverage at five and six inputs, the global identification of all terminal tests and the reduction of general ancillary circuits still require the paper arguments.
+### What the new proof checks
+
+* [The schedule](code/AbelSchedule.lean) allows unitary Cliffords, stabilizer preparations on elementary ternary registers, Pauli checks, coins and readouts. The output is one qutrit. The [refinement lemma](code/AbelPartial.lean) retains the success weight on reading out a discarded environment when the accepted marginal is pure. A final record-dependent one-qutrit Clifford is free for both models. Antiunitary conjugation is excluded.
+* [The input effect](code/AbelEffect.lean) is a positive multiple of a signed code projector for each nonzero branch. [Fixed schedules](code/AbelResolution.lean) have a common unsigned check group. [Adaptive schedules](code/AbelPotential.lean) can change the next measurement after learning a result. The proof charges all their child branches to the parent together. [The decoding construction](code/AbelWinning.lean) realizes the bounds. With no fixed runtime bound, [finite truncations](code/AbelStream.lean) control eventual success for finitely branching protocols.
+* [Coverage](code/TernaryCover.lean) uses verified descent on encoded quotient vectors. [Transport](code/TernaryRelation.lean) and [optimization](code/TernaryGame.lean) keep the syndrome attached to the correct node. At six copies, the original-input computation uses 1, 6, 47, 234, 545 and 274 nodes in successive ranks. The [terminal test](code/TernaryLeaf.lean) computes exact Fourier sums. [The physical optimum](code/TernaryMain.lean) and [the version with pure marginals](code/TernaryDiscard.lean) are greatest-value statements. The orbit [classification](code/TernaryClassify.lean) includes repeated spectral entries. When entries are distinct the [parity test](code/TernarySign.lean) distinguishes the two conjugates.
+* Section 7 proves a [specific injection](code/TernaryInjection.lean) with probability 7/32 even for entangled data, and [density](code/TernaryAttain.lean) of the postselected phases. It leaves open optimal gate synthesis and expected cost with recycling.
+
+### Independent checks and shared assumptions
+
+The Wigner and Pauli programs share a list of representatives and logical coordinates. Agreement alone could miss a common omission. The original-input proof above does not use that list. [The table check](formal/script/check_strange_tables.py) compares the five TeX tables with the integer rows, directions and corrections. It does not prove the optimum. The two replay programs evaluate all 2,403 records, including null events.
+
+The older [three-copy check](formal/lean/StrangeNoEquator.lean) uses 131,040 records. [FourOptimal](formal/lean/FourOptimal.lean) evaluates 50,760 paths on 47 representatives. [StrangeMatch](formal/lean/StrangeMatch.lean) compares 13 policies to the [4,301-node game](formal/lean/StrangeTable.lean). Those results remain available as cross-checks. The new upper bound has its own proof of coverage and does not identify a supplied game with the set of physical circuits.
 
 **Correction.** For ω = exp(2πi/3) and ξ = (−3−8ω)/7, the real part is 1/7 and the sum with the complex conjugate is 2/7. [StrangePhase.infinite_order](formal/lean/StrangePhase.lean) uses the corrected trace. This correction leaves the orbit and all Born weights unchanged.
 
