@@ -82,7 +82,8 @@ theorem up{p} : log {p} ≤ {f(U)} := by
     make('RateLogs',text+end+'#print axioms Planar.Bounds.up37\n')
 
 def witness(p,params,mode='shear',high=0,lam='.005'):
-    switched=mode!='shear'
+    binary=p==2
+    switched=mode!='shear' and not binary
     exact=mode=='exact'
     m=5 if switched else 1
     typ=('Exact' if exact else '')+('Coin' if switched else 'Diff')
@@ -100,13 +101,13 @@ def witness(p,params,mode='shear',high=0,lam='.005'):
     if high==-1: assert x==u==v
     X,U,V=[2*t/(1+t*t) for t in params]
     Y,Yu,Yv=[(1-t*t)/(1+t*t) for t in params]
-    C=dn(float((4 if switched else 2)*(1-Yu)*L/(2*(U+Yu))))
+    C=dn(float((4 if switched or binary else 2)*(1-Yu)*L/(2*(U+Yu))))
     if switched:
         rho=Q(p*p-1,2*p*p)
         rhohi=Q(p2*p2-1,2*p2*p2) if high!=-1 else Q(1,2)
         rhoExpr='coin p'
     else:
-        rho=rhohi=Q(2,p)
+        rho=rhohi=Q(1,2) if binary else Q(2,p)
         rhoExpr=f'2/({p}:ℝ)'
     a1=(10*a+1)/9 if switched else a
     if not exact:
@@ -145,19 +146,27 @@ def witness(p,params,mode='shear',high=0,lam='.005'):
     ns=' {p : ℕ} [Fact p.Prime]' if rng else ''
     if rng: ns+=f' (hp : {p} ≤ p)'
     if high>0: ns+=f' (hp\' : p ≤ {p2})'
-    if not switched: rhoExpr=f'2/({p}:ℝ)'
+    if binary: rhoExpr='1/(2:ℝ)'
+    elif not switched: rhoExpr=f'2/({p}:ℝ)'
     elif not rng: rhoExpr=f'coin {p}'
     testArgs='' if exact else f' {f(s)} {f(d)} {f(a)} {f(E)}'
     assumption='' if exact else ' (corr : WireCorrelation (rectangles S))'
-    if not switched: assumption+=f' (graph : Graphs S {p})'
+    if not switched and not binary: assumption+=f' (graph : Graphs S {p})'
     pos='' if exact else ' (hn : 0 < n)'
     odd=f' (odd : (2:ZMod {pExpr}) ≠ 0)'
     text=head.replace('import RateRules','import RateLogs')
-    if not rng and p!=3: text+=f"private instance : Fact (Nat.Prime {p}) := ⟨by decide⟩\n\n"
+    if binary:
+        odd=''
+        entry='BinaryExactCost' if exact else 'BinaryApprox'
+        text=f'import {entry}\n'+text
+        name='Binary.exact_shear' if exact else 'Binary.shear_estimate'
+        flag='Binary.ExactCase' if exact else 'Binary.ShearCase'
+        theorem='Binary.ExactRate' if exact else 'Binary.Estimate2'
+    if not rng and p not in (2,3): text+=f"private instance : Fact (Nat.Prime {p}) := ⟨by decide⟩\n\n"
     text+=f"""set_option maxHeartbeats 2800000 in
 theorem bound{key} {{Ω : Type}} [Nonempty Ω] (S : Ω → Spectrum){ns}
     {{n : ℕ}}{pos}{odd}{assumption} :
-    {theorem} {pExpr} n ({f(rate)}*log 2) := by
+    {theorem}{'' if binary else ' '+pExpr} n ({f(rate)}*log 2) := by
   let x := {arcproof(params[0])}
   let u := {arcproof(params[1])}
   let v := {arcproof(params[2])}
@@ -187,8 +196,8 @@ theorem bound{key} {{Ω : Type}} [Nonempty Ω] (S : Ω → Spectrum){ns}
             text+=f"""  have hhi : {rhoExpr} ≤ {f(rhohi)} := by norm_num{(' [coin]' if switched else '')}
 """
     htop='(coin_range hp₁).2.1' if rng else ('by norm_num [coin]' if switched else 'by norm_num')
-    hsav='swapSaving' if switched else 'shearSaving'
-    hname="saving'" if switched else 'saving'
+    hsav='swapSaving' if switched or binary else 'shearSaving'
+    hname="saving'" if switched or binary else 'saving'
     text+=f"""  have ht : {rhoExpr} < 1 := {htop}
   have hsave : {f(C)} ≤ {hsav} u (log ({pExpr}:ℕ)) := by
     apply {hname} hl
@@ -218,7 +227,7 @@ theorem bound{key} {{Ω : Type}} [Nonempty Ω] (S : Ω → Spectrum){ns}
     apply decay_bound (lo:={f(rho)}) (b:={f(b2)}) ht (by norm_num) hlo (by norm_num)
     · exact {hc2}
     · exact {cert(rho*b2+1-rho,-D)}
-  have test : {flag} {pExpr} x u v {f(r)} {f(g)}{testArgs} := by
+  have test : {flag}{'' if binary else ' '+pExpr} x u v {f(r)} {f(g)}{testArgs} := by
 """
     if exact:
         text+='    refine ⟨lt_of_lt_of_le (by norm_num) hlo,ht,?_⟩\n'
@@ -230,8 +239,8 @@ theorem bound{key} {{Ω : Type}} [Nonempty Ω] (S : Ω → Spectrum){ns}
     · {('exact Or.inr ⟨rfl,rfl⟩' if high==-1 else 'exact Or.inl hu')}
     all_goals {norm.replace('arc, Design.multiple','x, u, v, arc, Design.multiple')}
 """
-    args='' if exact else ('corr ' if switched else 'corr graph ')
-    text+=f"  apply {name} S {args}odd {('' if exact else 'hn ')}test\n"
+    args='' if exact else ('corr ' if switched or binary else 'corr graph ')
+    text+=f"  apply {name} S {args}{'' if binary else 'odd '}{('' if exact else 'hn ')}test\n"
     if not exact:
         bcount=m*a
         text+=f"""  · exact ⟨{bcount.numerator},{bcount.denominator},by decide,by norm_num⟩
@@ -242,6 +251,8 @@ theorem bound{key} {{Ω : Type}} [Nonempty Ω] (S : Ω → Spectrum){ns}
 
 if __name__=='__main__':
     check_constants()
+    witness(2,'.6 .6 .6 1/18 2/3 .02',lam='1/5000')
+    witness(2,'.6 .6 .6 .07','exact',lam='1/200')
     witness(3,'.644 .76655 .631 .07572 .793 .03945',lam='.007')
     for p,X in [
         (5, ".63056 .69544 .623 .0888 .61 .0327"),
