@@ -32,7 +32,7 @@ theorem fourth_lower (f : X → ℂ) : best f ^ 4 ≤ alpha f := by
   convert h using 1
   ring
 
-theorem compare_upper (hf : mass f=1) : 1-alpha f ≤ 4*dist f := by
+theorem compare_upper (f : X → ℂ) : 1-alpha f ≤ 4*dist f := by
   have hx := fourth_lower f
   have t : 0 ≤ ((best f)^2+2*best f+3)*(1-best f)^2 :=
     mul_nonneg (by have := best_nn f; positivity) (sq_nonneg _)
@@ -42,7 +42,7 @@ theorem compare_upper (hf : mass f=1) : 1-alpha f ≤ 4*dist f := by
 theorem metric {d : ℕ} (hd : 2 ≤ d) (h : ∀ x : X, d • x=0) (hf : mass f=1) :
     sin (π/d)^2/16 * dist f ≤ 1-alpha f ∧ 1-alpha f ≤ 8*dist f := by
   letI : NeZero d := ⟨by omega⟩
-  exact ⟨compare hd h hf,by linarith [compare_upper hf,(dist_range hf).1]⟩
+  exact ⟨compare hd h hf,by linarith [compare_upper f,(dist_range hf).1]⟩
 
 theorem pure_gap (hf : mass f=1) : alpha f=1 ↔ Ray f := by
   have h : ∀ x : X, (2*Fintype.card X) • x = 0 := by
