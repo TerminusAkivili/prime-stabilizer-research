@@ -16,7 +16,7 @@ variable {T : Type} [AddCommGroup T] [Fintype T] {J : Type} [Fintype J]
 /-- The vector y is a refined record of a possibly coarser pure
 outcome z. An unseen environment is allowed without a dimension bound. -/
 def Hidden {M : Type} (y z : M → ℂ) :=
-  ∃ (J : Type) (_ : Fintype J) (v : J → M → ℂ) (i : J), y=v i ∧ Reduced v z
+  ∃ (J : Type) (_ : Fintype J) (v : J → M → ℂ) (i : J), y=v i ∧ PureMarginal v z
 
 theorem Hidden.self {M : Type} (y : M → ℂ) : Hidden y y := by
   exact ⟨Unit,inferInstance,fun _ => y,(),rfl,1,by simp [PureRefinement.density]⟩

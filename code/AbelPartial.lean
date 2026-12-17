@@ -14,16 +14,16 @@ variable {A : Op X Y} {B : Op Y Z} {u a : Label X} {v b : Label Y} {w : Label Z}
 variable {T : Type} [AddCommGroup T] [Fintype T] {J : Type} [Fintype J]
     {p : ℕ} {ok : Op X T → Prop} {a : (X → ℂ) → ℝ}
 
-def Reduced {J : Type} [Fintype J] {M : Type} (v : J → M → ℂ) (y : M → ℂ) :=
+def PureMarginal {J : Type} [Fintype J] {M : Type} (v : J → M → ℂ) (y : M → ℂ) :=
   ∃ t : ℂ, ∀ i j, PureRefinement.density v i j = t * y i * conj (y j)
 
-theorem Reduced.refine {M : Type} {y : M → ℂ} {v : J → M → ℂ}
-    (h : Reduced v y) (n : y≠0) (j : J) : ∃ c : ℂ,v j=c • y := by
+theorem PureMarginal.refine {M : Type} {y : M → ℂ} {v : J → M → ℂ}
+    (h : PureMarginal v y) (n : y≠0) (j : J) : ∃ c : ℂ,v j=c • y := by
   obtain ⟨t,e⟩ := h
   obtain ⟨c,d⟩ := PureRefinement.refine_pure v y t e (Function.ne_iff.mp n)
   exact ⟨c j,funext (d j)⟩
 
-theorem Reduced.orbit {y : T → ℂ} {v : J → T → ℂ} (h : Reduced v y) (n : y≠0)
+theorem PureMarginal.orbit {y : T → ℂ} {v : J → T → ℂ} (h : PureMarginal v y) (n : y≠0)
     (j : J) : v j=0 ∨ Orbit y (v j) := by
   obtain ⟨c,q⟩ := h.refine n j
   rw [q]
@@ -62,6 +62,6 @@ theorem Static.trim (r : Static p weak a) (h : Erases D weak ok) :
 
 end
 end AbelPauli
-#print axioms AbelPauli.Reduced.orbit
+#print axioms AbelPauli.PureMarginal.orbit
 #print axioms AbelPauli.Run.trim
 #print axioms AbelPauli.Static.trim

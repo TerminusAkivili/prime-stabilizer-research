@@ -60,7 +60,7 @@ theorem prepares_iff (m : mass c=1) (u : mass t=1) :
   rw [certain_iff]
   constructor
   · rintro ⟨r,I,i,F,h,e⟩
-    have a : Reduced (fun j => F () j c) (pair t c) :=
+    have a : PureMarginal (fun j => F () j c) (pair t c) :=
       ⟨1,fun x y => by rw [one_mul];exact e x y⟩
     exact ⟨I,i,F,h.raw,a.refine (pair_ne (unit_ne u) (unit_ne m))⟩
   rintro ⟨I,i,F,h,e⟩

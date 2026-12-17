@@ -33,7 +33,7 @@ def Certain (p : ℕ) [Fact p.Prime] (c : X → ℂ) (t : Y → ℂ) :=
 
 omit [Fintype X] [AddCommGroup X] [AddCommGroup Y] in
 theorem return_of_pure {y : Y×X → ℂ} (n : c≠0)
-    (h : Reduced (fun i j => y (i,j)) c) : ∃ v : Y → ℂ,y=pair v c := by
+    (h : PureMarginal (fun i j => y (i,j)) c) : ∃ v : Y → ℂ,y=pair v c := by
   choose v k using h.refine n
   exact ⟨v,funext fun ⟨i,j⟩ => congrFun (k i) j⟩
 

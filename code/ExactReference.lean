@@ -51,7 +51,7 @@ theorem Channel.catalyzes (h : Channel p c A) (n : mass c=1) (v : Preserves A) :
   have m : extendOp A (bell X)≠0 := by
     have g : A (point 0)≠0 := unit_ne ((v.mass _).trans (mass_point _))
     exact fun e => g (funext fun y => congrFun e (y,0))
-  have b : Reduced (fun j => observed (F () j) c (bell X)) (pair (extendOp A (bell X)) c) :=
+  have b : PureMarginal (fun j => observed (F () j) c (bell X)) (pair (extendOp A (bell X)) c) :=
     ⟨1,fun x y => by rw [one_mul];exact u X (bell X) (bell X) x y⟩
   refine ⟨r,I,i,F,q,fun j => ?_⟩
   obtain ⟨z,k⟩ := b.refine (pair_ne m (unit_ne n)) j
